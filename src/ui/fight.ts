@@ -1,4 +1,5 @@
 // FIGHT MODE: first-person, turn-based. Plays back combat events with animations.
+import { buzz } from './haptics';
 import { sfx } from '../audio/sfx';
 import { ITEMS, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
 import {
@@ -280,6 +281,7 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
     p.clams += clams;
     const jar = Math.floor(swearJar.count / 3);
     p.clams += jar;
+    buzz('ko');
     const b = el('div', 'banner', `K.O.!<small>${icon('clam')} +${clams} clams${jar ? ` &middot; swear jar +${jar}` : ''}</small>`);
     scene.ui.appendChild(b);
     sfx.fanfare();
@@ -323,6 +325,7 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
         if (i > 0) await wait(160);
         if (h.hit) {
           sfx.punch(!!m.heavy || h.crit);
+          buzz(m.heavy || h.crit ? 'heavy' : 'hit');
           scene.hitstop(m.heavy || h.crit ? 130 : 80, !!(m.heavy || h.crit));
           scene.comic(m.id === 'boom' ? 'KA-BOOM!' : pick(WORDS[m.type]), ex - 70 + Math.random() * 40, ey - 50, WORD_COLOR[m.type], !!(m.heavy || h.crit));
           const ix = ex + (Math.random() - 0.5) * 60, iy = ey + (Math.random() - 0.5) * 50;
@@ -366,6 +369,7 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
         if (i > 0) await wait(180);
         if (h.hit) {
           sfx.hurt();
+          buzz('hurt');
           scene.hitstop(90);
           scene.comic(pick(WORDS.ouch), sr.width * 0.38, sr.height * 0.55, WORD_COLOR.ouch, h.crit);
           scene.flash('rgba(200,72,60,.7)');

@@ -264,7 +264,6 @@ class Scene {
   // --- effects ---------------------------------------------------------------
 
   shake(strength: 'small' | 'big' = 'small'): void {
-    if (strength === 'big' && settings.haptics && navigator.vibrate) try { navigator.vibrate(60); } catch { /* ignore */ }
     if (settings.reduceMotion) return;
     this.stage.classList.remove('shake-small', 'shake-big');
     void this.stage.offsetWidth;

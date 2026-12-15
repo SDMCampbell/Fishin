@@ -1,5 +1,6 @@
 // Getting knocked out: the world tips over, your eyelids close, and Marge's
 // voice drifts in over the dark before the blackout card.
+import { buzz } from './haptics';
 import { audio, sfxOut } from '../audio/audio';
 import { sfx } from '../audio/sfx';
 import { stopMusic, victoryLick } from '../audio/music';
@@ -36,6 +37,7 @@ export async function knockout(): Promise<void> {
   const c = audio();
   if (c) for (let i = 0; i < 4; i++) heartbeat(c.currentTime + 0.2 + i * (0.8 + i * 0.25), 0.55 - i * 0.1);
   sfx.splash(true);
+  buzz('ko');
   await wait(waitScale(2600));
   const voice = el('div', 'ko-voice', '<small>A voice, far away</small><p></p>');
   stage.appendChild(voice);
@@ -61,6 +63,7 @@ export async function victory(): Promise<void> {
   stage.classList.add('dawn');
   await wait(waitScale(700));
   victoryLick();
+  buzz('win');
   const W = stage.clientWidth, H = stage.clientHeight;
   const bursts = debug.fast ? 2 : 7;
   for (let i = 0; i < bursts; i++) {

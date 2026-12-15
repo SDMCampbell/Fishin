@@ -1,5 +1,5 @@
 {
-  "current_best": 29,
+  "current_best": 30,
   "versions": [
     {
       "version": 0,
@@ -359,6 +359,18 @@
       "featured": false,
       "note": "ko.ts victory(): earl-dark lifts, original banjo/guitar victory tag, 7 firework bursts (22 colored embers each), title card, then the win screen. Shack shows a trophy strip and three new Marge lines once you've won. Fixed the shack header running under the gear/mute/fullscreen buttons. Screenshots checked, no errors.",
       "path": "versions/v29/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 30,
+      "cycle": 5,
+      "title": "Feel it in your hands",
+      "direction": "haptics",
+      "hypothesis": "Short vibration patterns on the bite, each duel tap (perfect, good, miss), a snapped line, hits (stronger for heavy/crit), getting hit, K.O., blackout and the victory give a tap-only phone game physical feedback, and switching Vibration off silences all of it.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "New ui/haptics.ts with named patterns and a 60 ms guard so rapid taps don't blur together; scene.shake no longer vibrates on its own. Checked with navigator.vibrate stubbed over 45 s of a sloppy autoplay run: bite, taps, misses, a heavy hit and a K.O. fired; with Vibration off in settings there were zero calls. No errors.",
+      "path": "versions/v30/index.html",
       "date": "2026-12-15"
     }
   ]

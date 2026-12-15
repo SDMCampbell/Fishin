@@ -1,4 +1,5 @@
 // LURE MODE: cast, wait for a bite, then win a banjo duel to reel the thing in.
+import { buzz } from './haptics';
 import { settings } from '../settings';
 import { audio, sfxOut, unlockAudio } from '../audio/audio';
 import { backingBar, LICKS, Layer, Lick, pluck, setBandOutput, warmPlucks } from '../audio/banjo';
@@ -116,6 +117,7 @@ export async function runLure(opts: LureOpts): Promise<ReelResult> {
       mark.style.left = `${tx}px`; mark.style.top = `${ty}px`;
       fx.appendChild(mark);
       sfx.bite();
+      buzz('bite');
       ripple(tx, ty);
       const tapPrompt = el('div', 'prompt', 'TAP!');
       ui.appendChild(tapPrompt);
@@ -263,8 +265,8 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
   const judge = (n: Note, dt: number) => {
     n.judged = true;
     const [zx, zy] = zoneScreen();
-    if (Math.abs(dt) <= PERFECT) { perfect++; n.el.classList.add('hit-perfect'); scene.pop('PERFECT', zx, zy + 46, 'small perfect'); }
-    else { good++; n.el.classList.add('hit-good'); scene.pop(dt < 0 ? 'EARLY' : 'LATE', zx, zy + 46, 'small good'); }
+    if (Math.abs(dt) <= PERFECT) { perfect++; n.el.classList.add('hit-perfect'); scene.pop('PERFECT', zx, zy + 46, 'small perfect'); buzz('perfect'); }
+    else { good++; n.el.classList.add('hit-good'); scene.pop(dt < 0 ? 'EARLY' : 'LATE', zx, zy + 46, 'small good'); buzz('tap'); }
     pluck(n.midi, c ? c.currentTime : 0, 'banjo', 0.9);
     zone.classList.remove('hit'); void zone.offsetWidth; zone.classList.add('hit');
     scene.armAnim('crank', 160);
@@ -272,6 +274,7 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
     updateMeters();
   };
   const fail = (n: Note | null) => {
+    buzz('miss');
     if (n) { n.judged = true; n.el.classList.add('missed'); miss++; }
     tension += n ? 22 : 9;
     sfx.miss();
@@ -341,6 +344,7 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
   if (snapped && bus && c) {
     bus.gain.setTargetAtTime(0, c.currentTime, 0.03);
     sfx.snap();
+    buzz('snap');
     scene.flash('#c8483c');
     scene.shake('big');
   }

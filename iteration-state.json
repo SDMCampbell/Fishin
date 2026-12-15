@@ -1,29 +1,30 @@
 {
-  "project": "FISHIN'",
-  "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
-  "settings": {
-    "rounds_per_cycle": 6,
-    "cycles_per_run": 6,
-    "viewports": [
-      "phone landscape 844x390",
-      "desktop 1280x800",
-      "portrait 390x844 (rotate prompt only)"
-    ],
-    "min_directions_per_cycle": 2
-  },
-  "run_number": 1,
-  "run_start_version": 0,
-  "target_version": 36,
-  "last_completed_version": 29,
-  "strongest_version": 29,
-  "in_progress_round": null,
-  "next_round_brief": "v29 strongest. Protect: win/lose beats. Weakness: phone haptics only fire on big shakes; bites, perfect taps and K.O.s give no buzz, and haptics matter on a tap-only phone game. Next: a small haptics layer (bite, perfect/miss in the duel, hit, crit, K.O.) honoring the Vibration setting.",
-  "last_cycle_review": "Cycle 4 (v19-v24): fight/boss/Earl/dock music (v19) filled the silence after the duel; mid-run save with Keep fishing (v20) and the settings sheet with tap-along timing calibration (v21) made the game livable on a phone; the sim learned about boat upgrades and the rebalance (v22) brought fresh runs to ~28% and a full boat to ~74%; profiling removed per-pick layout thrash from the duel (v23); and enemy intent plus Brace/counter (v24) added the first real read-the-enemy decision. Biggest difference: v24 intent+brace (fights became decisions, +7.5 pts win rate for players who use it) and v20 resume. Repetitive: overlay sheets again (settings joins shop/spots/events/tips). More ambitious next: an art pass on the weakest pieces via Designer subagents and real hit particles/juice. Directions tried: audio, structure, accessibility, balance, performance, core fight interaction. Foundation: v24.",
-  "unverified": [
-    "v19: Music mix and feel by ear (can't listen in the test environment)",
-    "v21: Calibration with real Bluetooth audio latency on a phone",
-    "v23: GPU raster cost on a real phone (headless Chromium composites in software)"
+ "project": "FISHIN'",
+ "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
+ "settings": {
+  "rounds_per_cycle": 6,
+  "cycles_per_run": 6,
+  "viewports": [
+   "phone landscape 844x390",
+   "desktop 1280x800",
+   "portrait 390x844 (rotate prompt only)"
   ],
-  "next_run_starting_brief": null,
-  "updated": "2026-12-15T08:58:05+00:00"
+  "min_directions_per_cycle": 2
+ },
+ "run_number": 1,
+ "run_start_version": 0,
+ "target_version": 36,
+ "last_completed_version": 30,
+ "strongest_version": 30,
+ "in_progress_round": null,
+ "next_round_brief": "v30 strongest. Cycle 5 review next. Protect: all juice and beats. Cycle 6 is polish and verification: a full real-speed run on phone size, accessibility pass (focus, labels, contrast), title screen polish, bundle size, and the final PR. Cycle 6 plan: v31 title screen polish (animated cover, music on first tap), v32 accessibility (focus order, aria labels, contrast, bigger tap targets), v33 real-speed full run at phone size and fix what it finds, v34 bundle size/load time, v35 final balance check, v36 wrap-up.",
+ "last_cycle_review": "Cycle 5 (v25-v30): a Designer redrew the crab (v25); hits throw type-coded particles (v26); loot cards deal face down and flip rarest-last (v27); losing became a knockout with Marge's voice in the dark (v28); beating Earl got fireworks and a banjo tag, and Marge's shack a trophy strip (v29); haptics everywhere (v30). Biggest difference: v26 particles (every hit now reads physically and teaches types) and v28 knockout (dying is funny now). Repetitive: lots of small juice rounds; the art pass only covered one asset. More ambitious next: real-speed end-to-end verification, accessibility, and polish of first impressions (title screen). Directions tried: visual style (art), juice, narrative beats, meta display, haptics. Foundation: v30.",
+ "unverified": [
+  "v19: Music mix and feel by ear (can't listen in the test environment)",
+  "v21: Calibration with real Bluetooth audio latency on a phone",
+  "v23: GPU raster cost on a real phone (headless Chromium composites in software)",
+  "v30: How the patterns feel on a real Android phone (iOS Safari ignores vibrate)"
+ ],
+ "next_run_starting_brief": null,
+ "updated": "2026-12-15T09:00:13+00:00"
 }
