@@ -1,5 +1,5 @@
 {
-  "current_best": 45,
+  "current_best": 46,
   "versions": [
     {
       "version": 0,
@@ -551,6 +551,18 @@
       "featured": false,
       "note": "CSS: shack plank wall (seams, grain, vignette), wood bank and trophy plaques, paper wares, spots and cards with red pins or tape, alternating tilt, tinted rare/epic paper, and a framed card back. Shack, rewards and spots screenshots on phone; no errors. Also the playtest 'auto' scenario now picks a fishing spot after rewards (it used to stall there).",
       "path": "versions/v45/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 46,
+      "cycle": 8,
+      "title": "CB radio, clipboard and torn notes",
+      "direction": "UI materials (dialogs)",
+      "hypothesis": "The last flat dialogs (Marge's tips, settings, lake events) will feel like objects in the world as a CB radio set, a clipboard and a torn paper note.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Tips: olive steel radio with bezel, speaker grille and blinking red light. Settings: paper on a wood clipboard with a steel clip. Events: paper note with a torn bottom edge (conic mask) and a red 'On the lake' label; the drop shadow moved to the parent because the mask clipped it. Screens captured on phone with no errors.",
+      "path": "versions/v46/index.html",
       "date": "2026-12-15"
     }
   ]
