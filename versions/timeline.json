@@ -1,5 +1,5 @@
 {
-  "current_best": 59,
+  "current_best": 60,
   "versions": [
     {
       "version": 0,
@@ -718,6 +718,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Designer-painted Marge (pencil in hair, cig behind ear, bobber earring, CB handset) as a pinned polaroid in the Bait & Tackle header and a round face on the CB radio tips. Fits phone and desktop headers without clipping. Fixed shack playtest selector.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 60,
+      "cycle": 10,
+      "title": "Cycle 10 review: painted world",
+      "direction": "review + performance",
+      "hypothesis": "Side-by-side with v54 in all three zones should show the Designer-painted shore, skies, splash and boat make the scene read as one painting, without extra cost.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Compared v54 and v59 in gold, dusk and toxic zones at phone size: the shore now has a BAIT shack, water tower, billboard and outhouse instead of grey blocks, skies have painted cloud banks and a cracked bandaged moon, the foam splash replaces the spiky ring and the rowboat deck has planks, a worm bucket and rope. Main-thread busy time at 4x throttle without WebGL is 30.4% (v54) vs 31.7% (v59), within noise. Published v59 as the single lean build. Remaining old-style art: boat-2, boat-3, lily pads.",
       "path": null,
       "date": "2026-12-15"
     }
