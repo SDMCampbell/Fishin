@@ -184,9 +184,14 @@ async function main(): Promise<void> {
     writeSave(save);
     opening = won ? 'Well I\'ll be. King of the lake. Drinks are NOT on the house.' : `Half your clams went on the tab. ${banked} made it to the bank.`;
     const stats = `${fmtTime(run.ms)} on the water${newBest ? ' (new record!)' : ''}. Beat up ${run.caught}, talked down ${run.talked}, finished with ${run.player.clams} clams.`;
+    // The end of a run is reported by the local rag, the Bait Shack Gazette.
+    const KO_HEADS = ['LOCAL ANGLER FOUND FACE-DOWN IN ROWBOAT', 'MAN LOSES FIST FIGHT TO LAKE', 'FISH 1, GUY 0', 'BAIT SHACK REGULAR NAPS IN BILGE WATER'];
+    const KO_PICS = ['PHOTO: TOO EMBARRASSING TO PRINT', 'PICTURED: NOTHING. HE ASKED US NOT TO.', 'PHOTO WITHHELD AT MARGE\'S REQUEST'];
+    const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+    const masthead = `<div class="mast"><span>Vol. ${save.runs}</span><b>The Bait Shack Gazette</b><span>Still 25&cent;</span></div>`;
     const screen = won
-      ? el('div', 'blackout win', `<div class="confetti">${'<i></i>'.repeat(40)}</div><h2>KING OF THE LAKE</h2><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p><button class="btn">Back to the dock</button>`)
-      : el('div', 'blackout', `<h2>YOU BLACKED OUT</h2><p>Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats} Marge took half your clams for the tab: ${icon('clam')} ${banked} banked for boat upgrades.</p><button class="btn">Back to the dock</button>`);
+      ? el('div', 'blackout win', `<div class="confetti">${'<i></i>'.repeat(40)}</div><div class="gazette">${masthead}<h2>KING OF THE LAKE</h2><div class="cols"><div class="pic win-pic"><span>EARL, MOMENTS AFTER. HE DID NOT WISH TO COMMENT.</span></div><div><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p></div></div><button class="btn">Back to the dock</button></div>`)
+      : el('div', 'blackout', `<div class="gazette">${masthead}<h2>${pick(KO_HEADS)}</h2><div class="cols"><div class="pic"><span>${pick(KO_PICS)}</span></div><div><p class="lede"><b>YOU BLACKED OUT.</b> Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats} Marge took half your clams for the tab: ${icon('clam')} ${banked} banked for boat upgrades.</p></div></div><button class="btn">Back to the dock</button></div>`);
     scene.ui.appendChild(screen);
     (screen.querySelector('button') as HTMLButtonElement).focus();
     await new Promise<void>(res => screen.querySelector('button')!.addEventListener('click', () => res()));

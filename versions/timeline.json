@@ -1,5 +1,5 @@
 {
-  "current_best": 46,
+  "current_best": 47,
   "versions": [
     {
       "version": 0,
@@ -563,6 +563,18 @@
       "featured": false,
       "note": "Tips: olive steel radio with bezel, speaker grille and blinking red light. Settings: paper on a wood clipboard with a steel clip. Events: paper note with a torn bottom edge (conic mask) and a red 'On the lake' label; the drop shadow moved to the parent because the mask clipped it. Screens captured on phone with no errors.",
       "path": "versions/v46/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 47,
+      "cycle": 8,
+      "title": "Bottle caps and the Bait Shack Gazette",
+      "direction": "UI materials + humor",
+      "hypothesis": "Crimped bottle-cap corner buttons and a tabloid front page for game over and victory ('FISH 1, GUY 0', photo withheld at Marge's request) will replace the last plain UI with on-theme objects and add a Double Fine-style laugh at the moment of failure.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Corner buttons: a brass cap made with a conic mask for the crimp. End screens: masthead with run number, random headline and photo-caption joke, halftone photo box, drop-cap lede and serif body; it spins in like a movie newspaper (off under reduce-motion). The h2 is kept so tests and screen readers still get the headline. A full sloppy run on phone (244 s, short mode) ended on 'FISH 1, GUY 0' with no console errors.",
+      "path": "versions/v47/index.html",
       "date": "2026-12-15"
     }
   ]

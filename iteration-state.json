@@ -14,10 +14,10 @@
   "run_number": 2,
   "run_start_version": 36,
   "target_version": 72,
-  "last_completed_version": 46,
-  "strongest_version": 46,
+  "last_completed_version": 47,
+  "strongest_version": 47,
   "in_progress_round": null,
-  "next_round_brief": "Next v47: corner buttons (gear/sound/fullscreen) as crimped bottle caps, and the knockout/win end screens as a local newspaper front page ('LOCAL ANGLER FOUND FACE-DOWN IN ROWBOAT') instead of plain text on black.",
+  "next_round_brief": "Next v48: cycle-8 review. Run a phone and desktop pass over every screen (title, spots, reel, fight, stash, talk, rewards, events, shack, settings, tips, end), check legibility and tap targets of the new materials, and compare with v42. Then publish.",
   "last_cycle_review": "Cycle 7 (v37-v42): world pass. Shader water with perspective and sun glitter (v37), one light per zone with bloom, rays, haze and grain (v38), a rolling boat camera with parallax (v39), enemies standing in the lake with a submerged base, rim light and foam churn (v40), ambient life such as fireflies, plips, fish jumps and a dragonfly (v41), and a review that fixed the shore haze and halved the overdraw (v42). Biggest difference: v37 water and v38 light. Cut: reflections and ripples hidden by the bow. Directions: rendering, lighting, camera, integration, ambient life, performance. Foundation: v42.",
   "unverified": [
     "v19: Music mix and feel by ear (can't listen in the test environment)",
@@ -28,6 +28,6 @@
     "v37-v42: Real phone GPU cost of WebGL water plus the atmosphere layers (headless only)"
   ],
   "next_run_starting_brief": "Strongest: v36 (default in site/). Protect: the banjo duel feel (timing windows, calibration, ResizeObserver-cached lane), intent + Brace/counter, Marge's shack meta loop and the KO/victory beats, the art style in art/STYLE.md. Open questions: (1) Does the duel feel fair on real phones with Bluetooth audio, and is calibration found? Needs real-device playtests with Samuel. (2) Is ~25-35 min the right run length, and is Chad/Earl the right difficulty wall (sim: fresh 22-30%, full boat ~80%)? (3) Which art reads weakest on a phone now that the crab is redone (net dancer, sponge, splash, Bass Boat)? Ambitious direction: a second biome set or an endless 'Night Fishing' mode after beating Earl, with new fish, a new boss and a new instrument, reusing the systems.",
-  "updated": "2026-12-15T12:26:03+00:00",
+  "updated": "2026-12-15T12:33:06+00:00",
   "run_focus": "Samuel (2026-12-15): 'make this game look significantly better than it does now. This looks more like a powerpoint presentation.' Visual run: painterly, cartoony, alive, like the cover art."
 }
