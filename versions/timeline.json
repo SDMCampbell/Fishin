@@ -1,5 +1,5 @@
 {
-  "current_best": 32,
+  "current_best": 33,
   "versions": [
     {
       "version": 0,
@@ -395,6 +395,18 @@
       "featured": false,
       "note": "Audit script over title, settings, spots, fight menus and talk: every control has a name and is at least 40 px; tab order runs menu then corner buttons. Added role=dialog + labels to rewards, events, tips, shack, spots and the bait shop; the duel's 'Their lick / Your turn' tag is announced; Escape closes settings. Auto playtest passes.",
       "path": "versions/v32/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 33,
+      "cycle": 6,
+      "title": "Real-speed run and a clock on the water",
+      "direction": "verification + meta",
+      "hypothesis": "Playing a whole run at real speed at phone size will show whether anything drags or breaks outside fast test mode and how long a run really takes against the one-hour goal; a visible run clock (end screen, resume label, fastest win at Marge's) makes that length something players can chase.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Real-speed run, phone 844x390, perfect reels + auto moves: zone 1 (4 catches + boss) took 3.4 min, no console errors, ended in a blackout in zone 2 at 5.8 min (the auto-move picker is weak, not a game bug). With human menu time that projects to roughly 25-35 minutes for a full win, inside the hour. Added time on the water: tracked across save/resume, shown on the end screen ('4:14 on the water'), in Keep fishing's label, and as Fastest win at Marge's.",
+      "path": "versions/v33/index.html",
       "date": "2026-12-15"
     }
   ]

@@ -71,6 +71,8 @@ async function earlIntro(): Promise<void> {
 async function playRun(save: Save, resumed: Run | null = null): Promise<{ won: boolean; run: Run }> {
   const run = resumed ?? newRun();
   const p = run.player;
+  let clock = performance.now();
+  const tick = () => { const n = performance.now(); run.ms += n - clock; clock = n; };
   const startZone = resumed ? resumed.zone : debug.zone;
   let startFight = resumed ? resumed.fightInZone : 0;
   if (!resumed) applyUpgrades(run, save);
@@ -86,6 +88,7 @@ async function playRun(save: Save, resumed: Run | null = null): Promise<{ won: b
     await zoneIntro(run);
     const from = startFight; startFight = 0;
     for (run.fightInZone = from; run.fightInZone <= z.catches; run.fightInZone++) {
+      tick();
       saveRun(run);
       const boss = run.fightInZone === z.catches;
       let key = boss ? z.boss : pick(z.pool);
@@ -122,9 +125,9 @@ async function playRun(save: Save, resumed: Run | null = null): Promise<{ won: b
         bb.remove();
       } else await reveal(key);
       const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure, fiddle: inst.has('fiddle'), band: [...inst] });
-      if (res === 'lose') return { won: false, run };
+      if (res === 'lose') { tick(); return { won: false, run }; }
       if (res === 'win') run.caught++; else run.talked++;
-      if (run.zone === ZONES.length - 1) return { won: true, run };
+      if (run.zone === ZONES.length - 1) { tick(); return { won: true, run }; }
       const h = breather(p);
       if (h > 0) { const [x, y] = [scene.stage.clientWidth / 2, scene.stage.clientHeight * 0.45]; scene.pop(`+${h} GUTS: half a cooler sandwich`, x, y, 'heal small'); sfx.heal(); await wait(900); }
       playMusic('dock', 1.5);
@@ -137,10 +140,15 @@ async function playRun(save: Save, resumed: Run | null = null): Promise<{ won: b
   return { won: true, run };
 }
 
+function fmtTime(ms: number): string {
+  const s = Math.round(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
 function runLabel(r: Run): string {
   const z = ZONES[Math.min(r.zone, ZONES.length - 1)];
   const where = r.fightInZone >= z.catches ? 'the boss' : `catch ${r.fightInZone + 1} of ${z.catches}`;
-  return `${z.name}, ${where}`;
+  return `${z.name}, ${where}${r.ms ? ` \u00b7 ${fmtTime(r.ms)}` : ""}`;
 }
 
 async function main(): Promise<void> {
@@ -169,9 +177,11 @@ async function main(): Promise<void> {
     const banked = won ? run.player.clams : Math.ceil(run.player.clams / 2);
     save.bank += banked; save.runs++; if (won) save.wins++;
     save.bestZone = Math.max(save.bestZone, run.zone);
+    const newBest = won && (!save.bestMs || run.ms < save.bestMs);
+    if (newBest) save.bestMs = run.ms;
     writeSave(save);
     opening = won ? 'Well I\'ll be. King of the lake. Drinks are NOT on the house.' : `Half your clams went on the tab. ${banked} made it to the bank.`;
-    const stats = `Beat up ${run.caught}, talked down ${run.talked}, finished with ${run.player.clams} clams.`;
+    const stats = `${fmtTime(run.ms)} on the water${newBest ? ' (new record!)' : ''}. Beat up ${run.caught}, talked down ${run.talked}, finished with ${run.player.clams} clams.`;
     const screen = won
       ? el('div', 'blackout win', `<div class="confetti">${'<i></i>'.repeat(40)}</div><h2>KING OF THE LAKE</h2><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p><button class="btn">Back to the dock</button>`)
       : el('div', 'blackout', `<h2>YOU BLACKED OUT</h2><p>Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats} Marge took half your clams for the tab: ${icon('clam')} ${banked} banked for boat upgrades.</p><button class="btn">Back to the dock</button>`);

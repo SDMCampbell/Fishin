@@ -15,10 +15,11 @@ export type Run = {
   finder: boolean;
   shopUsed: boolean;
   events: string[];
+  ms: number;             // time on the water (survives save/resume)
 };
 
 export function newRun(): Run {
-  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lure: null, instruments: [], caught: 0, talked: 0, taken: [], finder: false, shopUsed: false, events: [] };
+  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lure: null, instruments: [], caught: 0, talked: 0, taken: [], finder: false, shopUsed: false, events: [], ms: 0 };
 }
 
 import { INSTRUMENTS, LURES } from './data';

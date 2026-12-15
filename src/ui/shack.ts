@@ -24,6 +24,7 @@ function trophies(save: Save): string {
   const zones = ['The Golden Shallows', 'The Dusk Reeds', 'The Toxic Deep', "Earl's Hole"];
   const t = [`<span class="tro">${icon('anchor')}Runs: ${save.runs}</span>`, `<span class="tro">${icon('bobber')}Deepest: ${zones[Math.min(3, save.bestZone)]}</span>`];
   if (save.wins) t.push(`<span class="tro gold">${icon('skull')}Earl beaten ${save.wins === 1 ? 'once' : `${save.wins} times`}</span>`);
+  if (save.bestMs) { const s = Math.round(save.bestMs / 1000); t.push(`<span class="tro">${icon('rod')}Fastest: ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</span>`); }
   return save.runs ? `<div class="trophies">${t.join('')}</div>` : '';
 }
 

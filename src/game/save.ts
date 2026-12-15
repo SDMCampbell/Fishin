@@ -1,5 +1,5 @@
 // What survives a blackout: clams in the bank and the boat (and what's bolted to it).
-export type Save = { bank: number; boat: 1 | 2 | 3; upgrades: string[]; runs: number; wins: number; bestZone: number; seenIntro: boolean };
+export type Save = { bank: number; boat: 1 | 2 | 3; upgrades: string[]; runs: number; wins: number; bestZone: number; seenIntro: boolean; bestMs?: number };
 const KEY = 'fishin-save-v1';
 
 export function loadSave(): Save {
