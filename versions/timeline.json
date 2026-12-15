@@ -1,5 +1,5 @@
 {
-  "current_best": 54,
+  "current_best": 55,
   "versions": [
     {
       "version": 0,
@@ -659,6 +659,18 @@
       "featured": false,
       "note": "Reduce-motion holds: no blinks in 8 s, camera roll fixed at 0, kicks ignored, no plips or dragonflies. The rAF frame metric was flipping between 16.7 and 33 ms on vsync, so it moved to CDP TaskDuration at 4x throttle. Without WebGL, v36/v37/v38 idle at about 0.2% and the camera era rose to 34.5%. Camera style writes now go out at about 30 fps and only when the camera moved, and motes are 9 gradient halos instead of 14 animated glows: 21.7% busy. Software WebGL adds about 30% here; logged as unverified for real phone GPUs. Fight and reel playtests are clean.",
       "path": "versions/v54/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 55,
+      "cycle": 10,
+      "title": "Designer repaint: the lake shore",
+      "direction": "art (Designer agent)",
+      "hypothesis": "A Designer agent briefed with the cover and STYLE.md can turn the flat silhouette shore into a painted, three-depth lake edge with landmarks and jokes, raising the whole backdrop.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Designer agent rewrote art/generators/backgrounds/shore.js: hazy far hills, a slate tree line, warm near pines, plus the leaky water tower with a band-aid, Marge's crooked BAIT shack with a cat in the window, a dock, a canoe, a glowing outhouse and a fish billboard with a crow. It is 25.4 KB after svgo, and check-svg reports ok. In game it reads in gold and dusk, a touch pale under the horizon haze. Reel playtest is clean on phone and desktop. (The generators need a CommonJS copy to run because package.json is ESM; noted in the brief.)",
+      "path": "versions/v55/index.html",
       "date": "2026-12-15"
     }
   ]
