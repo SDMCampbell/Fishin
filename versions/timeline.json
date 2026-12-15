@@ -1,5 +1,5 @@
 {
-  "current_best": 34,
+  "current_best": 35,
   "versions": [
     {
       "version": 0,
@@ -419,6 +419,18 @@
       "featured": false,
       "note": "1.24 MB -> 945 KB raw, 453 KB -> 307 KB gzipped (-32%). Fonts: own @font-face with WOFF2 only (-82 KB). Art: svgo with cleanupIds/collapseGroups/mergePaths off, 1-decimal precision: 793 KB -> 635 KB, renders pixel-identical (max 136 of 578k pixels differ >40/255, all in filename labels), ids and face classes unchanged, lint ok. Cover: 95 KB JPEG -> 54 KB WebP. Also moved the title's lure glow onto the cover's light bulb. Added npm run art:opt and a STYLE.md note. Reel and fight playtests pass on phone and desktop.",
       "path": "versions/v34/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 35,
+      "cycle": 6,
+      "title": "Final balance and a new player's first five minutes",
+      "direction": "balance + onboarding check",
+      "hypothesis": "A last sim sweep with every system in, plus walking through the first catch exactly as a new player sees it (tips on, imperfect reeling), will catch any wall in the difficulty curve and any rough edge in the first minutes.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Sim: Chad the shark (zone 3 boss) caused 36% of all deaths, more than Earl; boss scale 1.45 -> 1.32 makes Earl the main wall while win rates hold (fresh 22/30/49% for skill 0.6/0.75/0.9, 37.5% if you Brace well, full boat ~78-84%, ~21-24 min per run). New-player walkthrough: the spot choice came before any explanation, so Marge now has a fifth tip there (types and bonuses). It also caught a v32 bug: an accessibility edit had leaked code text into the loot screen's clams/Guts line; fixed and rechecked (never published). Auto playtest passes on phone and desktop.",
+      "path": "versions/v35/index.html",
       "date": "2026-12-15"
     }
   ]

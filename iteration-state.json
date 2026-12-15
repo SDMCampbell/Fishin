@@ -14,10 +14,10 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 34,
-  "strongest_version": 34,
+  "last_completed_version": 35,
+  "strongest_version": 35,
   "in_progress_round": null,
-  "next_round_brief": "v34 strongest. Next: final balance check with every change since v22 (intent/brace, events) and a last look at the first five minutes as a new player (tips + first catch), fixing anything rough.",
+  "next_round_brief": "v35 strongest. Last round: wrap-up. Make v35 the default, verify the timeline's featured entries open and play, publish, write the run report and next-run brief, open the PR.",
   "last_cycle_review": "Cycle 5 (v25-v30): a Designer redrew the crab (v25); hits throw type-coded particles (v26); loot cards deal face down and flip rarest-last (v27); losing became a knockout with Marge's voice in the dark (v28); beating Earl got fireworks and a banjo tag, and Marge's shack a trophy strip (v29); haptics everywhere (v30). Biggest difference: v26 particles (every hit now reads physically and teaches types) and v28 knockout (dying is funny now). Repetitive: lots of small juice rounds; the art pass only covered one asset. More ambitious next: real-speed end-to-end verification, accessibility, and polish of first impressions (title screen). Directions tried: visual style (art), juice, narrative beats, meta display, haptics. Foundation: v30.",
   "unverified": [
     "v19: Music mix and feel by ear (can't listen in the test environment)",
@@ -27,5 +27,5 @@
     "v32: Real screen reader run (VoiceOver/TalkBack)"
   ],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T09:19:37+00:00"
+  "updated": "2026-12-15T09:26:34+00:00"
 }

@@ -8,10 +8,12 @@ export { applySpotBonus } from '../game/spots';
 import { debug } from '../debug';
 import { el } from './lure';
 import { scene } from './scene';
+import { tip } from './tips';
 
 const BONUS: Record<string, string> = { clams: '+8 clams floating here', lure: 'A lure snagged on a branch', beer: 'A beer bobbing in the reeds' };
 
-export function chooseSpot(run: Run, spots: Spot[]): Promise<Spot> {
+export async function chooseSpot(run: Run, spots: Spot[]): Promise<Spot> {
+  await tip('spots', 'Pick a spot', 'Every spot says what kind of thing bites there. Right now just pick one. Later, pick spots your weapon is good against: <b>Blunt</b> cracks Crunchy, <b>Sharp</b> cuts Squishy, <b>Hot</b> cooks Slimy. Some spots have a little bonus floating in the water, too.');
   return new Promise(res => {
     const box = el('div', 'spots', `<h2>Where to?</h2><div class="spot-row"></div>`);
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose where to fish');
