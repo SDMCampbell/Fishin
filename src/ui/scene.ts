@@ -33,6 +33,8 @@ class Scene {
   shoreEl!: HTMLDivElement;
   camRoll = 0;
   camHeave = 0;
+  /** Spring impulses on top of the idle swell: [roll deg, heave px] and their velocities. */
+  private kick = { r: 0, h: 0, vr: 0, vh: 0 };
   scale = 1;
   offX = 0;
   offY = 0;
@@ -98,6 +100,13 @@ class Scene {
     this.startBlinking();
   }
 
+  /** Shove the boat camera: roll in degrees, heave in world px. It springs back on its own. */
+  camKick(roll: number, heave: number): void {
+    if (settings.reduceMotion) return;
+    this.kick.vr += roll * 14;
+    this.kick.vh += heave * 14;
+  }
+
   /** Blink every few seconds while the enemy is idle (eyes found by markEyes). */
   private startBlinking(): void {
     const loop = () => {
@@ -114,11 +123,18 @@ class Scene {
   /** The camera rides the boat: the horizon slowly rolls and heaves, far layers move less. */
   private startCamera(): void {
     const t0 = performance.now();
+    let last = t0;
     const step = (now: number) => {
       const t = (now - t0) / 1000;
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
       const k = settings.reduceMotion || document.hidden ? 0 : 1;
-      this.camRoll = k * (Math.sin(t * 0.97) * 0.55 + Math.sin(t * 0.41 + 1) * 0.25);
-      this.camHeave = k * (Math.sin(t * 1.46) * 3.2 + Math.sin(t * 0.63) * 1.6);
+      // damped spring (about 2.2 Hz, settles in under a second)
+      const K = 190, D = 9, q = this.kick;
+      q.vr += (-K * q.r - D * q.vr) * dt; q.r += q.vr * dt;
+      q.vh += (-K * q.h - D * q.vh) * dt; q.h += q.vh * dt;
+      this.camRoll = k * (Math.sin(t * 0.97) * 0.55 + Math.sin(t * 0.41 + 1) * 0.25 + q.r);
+      this.camHeave = k * (Math.sin(t * 1.46) * 3.2 + Math.sin(t * 0.63) * 1.6 + q.h);
       this.cam.style.transform = `translate(0px, ${this.camHeave.toFixed(2)}px) rotate(${this.camRoll.toFixed(3)}deg) scale(${CAM_SCALE})`;
       this.sky.style.translate = `0 ${(-this.camHeave * 0.55).toFixed(2)}px`;
       this.shoreEl.style.translate = `0 ${(-this.camHeave * 0.35).toFixed(2)}px`;

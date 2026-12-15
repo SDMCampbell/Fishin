@@ -327,6 +327,7 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
           sfx.punch(!!m.heavy || h.crit);
           buzz(m.heavy || h.crit ? 'heavy' : 'hit');
           scene.hitstop(m.heavy || h.crit ? 130 : 80, !!(m.heavy || h.crit));
+          scene.camKick(m.heavy || h.crit ? -1.6 : -0.6, m.heavy || h.crit ? -5 : -2);
           scene.comic(m.id === 'boom' ? 'KA-BOOM!' : pick(WORDS[m.type]), ex - 70 + Math.random() * 40, ey - 50, WORD_COLOR[m.type], !!(m.heavy || h.crit));
           const ix = ex + (Math.random() - 0.5) * 60, iy = ey + (Math.random() - 0.5) * 50;
           scene.impact(ix, iy, m.type);
@@ -364,7 +365,9 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       ui.narrate(`${def.name} uses <b>${m.name}</b>!`);
       scene.setFace('talk');
       scene.enemyAnim('lunge', 800);
+      window.setTimeout(() => scene.camKick(-0.4, -3), 240); // the boat leans away from the wind-up
       await wait(520);
+      scene.camKick(2.2, 9);
       for (const [i, h] of ev.hits.entries()) {
         if (i > 0) await wait(180);
         if (h.hit) {

@@ -1,5 +1,5 @@
 {
-  "current_best": 52,
+  "current_best": 53,
   "versions": [
     {
       "version": 0,
@@ -635,6 +635,18 @@
       "featured": true,
       "note": "reveal(key, boss?) now does a crown and 16 WAAPI droplets, then an orange (or purple, for bosses) skewed grain stripe with an ink tag ('On the line' / 'Boss fish'), the name and the title. It holds for 1.05 s (1.5 s for a boss) while #stage.freeze pauses idle loops, then wipes off to the right. The boss path now uses the card instead of the old red banner, and the fullrun test waits for .intro-card.boss. The tag was hidden under the tilted name at first, so it is now an ink pill. Reveal frames for the crab and a boss look right; reel playtests are clean.",
       "path": "versions/v52/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 53,
+      "cycle": 9,
+      "title": "The boat feels every hit",
+      "direction": "camera reaction",
+      "hypothesis": "Spring impulses on the rolling boat camera (a lean away during an enemy wind-up, a hard roll when it lands, a forward nudge on heavy player hits, a jerk on a snapped line, a heave when the catch bursts out) will sell weight better than screen shake alone.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "scene.camKick(roll, heave) feeds a damped spring (K 190, D 9) added to the v39 idle swell; worldToScreen already includes it, so the line and particles still line up. Measured: a lunge kick peaks around +1.2\u00b0 above the swell and settles within about 0.5 s with one undershoot. Off under reduce-motion. Fight playtest is clean on phone and desktop.",
+      "path": "versions/v53/index.html",
       "date": "2026-12-15"
     }
   ]

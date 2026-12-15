@@ -294,7 +294,7 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
     if (n) ripple(parseFloat(shadow.style.left), parseFloat(shadow.style.top));
     scene.shake('small');
     updateMeters();
-    if (tension >= 100) snapped = true;
+    if (tension >= 100) { snapped = true; scene.camKick(-3, 12); }
   };
 
   const offTap = onTap((tMs) => {
@@ -394,6 +394,7 @@ export async function reveal(enemyKey: string, boss?: string): Promise<void> {
   e.classList.add('burst');
   splashCrown();
   scene.shake('big');
+  scene.camKick(1.2, 7);
   await wait(700);
   e.classList.remove('burst');
   const def = ENEMIES[enemyKey];
