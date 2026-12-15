@@ -134,7 +134,7 @@ const scenarios = {
     for (const name of ['Bass Boat', 'Fish Finder']) { await page.locator('.ware', { hasText: name }).first().click(); await sleep(250); }
     await sleep(300); await shot('shack-bought');
     await page.click('[data-go]');
-    await page.waitForSelector('.finder', { timeout: 15000 });
+    await page.waitForSelector('.spot .finder-tag', { timeout: 15000 });
     await sleep(300); await shot('finder');
   },
   async run(page, shot) {

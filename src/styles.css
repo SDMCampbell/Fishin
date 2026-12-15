@@ -861,3 +861,11 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 /* v54: cheaper motes: a soft gradient halo instead of an animated box-shadow */
 .motes i { box-shadow: none; width: 16px; height: 16px; margin: -8px; background: radial-gradient(circle, var(--mote, #fff3c8) 18%, var(--mote-glow, rgba(255, 230, 160, .5)) 32%, transparent 68%); }
 .zone-toxic .motes i { width: 13px; height: 13px; }
+/* --- v59 Marge shows her face: shop portrait and CB tips --------------------- */
+.shack-head { align-items: center; justify-content: flex-start; }
+.shack-title { flex: 1; min-width: 0; }
+.marge-portrait { flex: 0 0 auto; margin-top: 6px; width: clamp(54px, 17vh, 110px); aspect-ratio: 1; padding: 5px 5px 0; background: #f3ead2; border: 3px solid var(--ink); border-radius: 3px; rotate: -4deg; box-shadow: 0 5px 0 rgba(20, 10, 6, .45); position: relative; overflow: hidden; }
+.marge-portrait::before { content: ''; position: absolute; left: 50%; top: 2px; width: 14px; height: 14px; margin-left: -7px; background: var(--pin); z-index: 1; }
+.marge-portrait svg, .marge-face svg { display: block; width: 100%; height: 100%; }
+.marge-portrait svg { background: linear-gradient(#8fb5a8, #5f8f88); }
+.tip-icon.marge-face { width: clamp(56px, 20vh, 96px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--ink); background: radial-gradient(circle at 40% 30%, #7fa596, #3a5a50); box-shadow: inset 0 0 0 3px #a9b3b0; animation: radio-shake .5s steps(2) 3; }

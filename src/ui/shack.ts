@@ -1,5 +1,5 @@
 // Marge's Bait & Tackle: spend banked clams on boat upgrades that persist between runs.
-import { artEl, icon } from '../art';
+import { artEl, icon, svgMarkup } from '../art';
 import { sfx } from '../audio/sfx';
 import { pick } from '../game/rng';
 import { BOAT_UPGRADES, Save, writeSave } from '../game/save';
@@ -40,7 +40,7 @@ export function showShack(save: Save, opening: string | null = null): Promise<vo
     const render = (line: string) => {
       box.innerHTML = `
         <div class="shack-head">
-          <div><h2>Marge's Bait &amp; Tackle</h2><p class="marge">&ldquo;${line}&rdquo; <span>&mdash; Marge</span></p></div>
+          <div class="marge-portrait" aria-hidden="true">${svgMarkup('chars/marge')}</div><div class="shack-title"><h2>Marge's Bait &amp; Tackle</h2><p class="marge">&ldquo;${line}&rdquo; <span>&mdash; Marge</span></p></div>
           <div class="bank">${icon('clam')}<b>${save.bank}</b><small>clams in the bank</small></div>
         </div>
         ${trophies(save)}

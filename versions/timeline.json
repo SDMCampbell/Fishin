@@ -1,5 +1,5 @@
 {
-  "current_best": 58,
+  "current_best": 59,
   "versions": [
     {
       "version": 0,
@@ -706,6 +706,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Designer agent rewrote boat-1.js (boatgeo.js untouched, outline unchanged): a warm left wall and cool right, grain and knots, chipped teal and red paint, a patched plank with a bent nail, moss, the fish bite with a tooth left in it, a grumpy worm in the bucket, a gaff with grip tape, a crushed beer can, a cig butt in a puddle that reflects the sky, and a fish tally scratched in the breasthook. 26.5 KB after svgo; check-svg ok. Desktop fight playtest clean. Also, per Samuel: dropped per-version playable snapshots. round.py no longer copies builds, site/ is just the current best build, the old versions/vN folders are removed from the tree (still in git history), and the title's Dev timeline link is gone.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 59,
+      "cycle": 10,
+      "title": "Marge shows her face",
+      "direction": "art (Designer agent) + character",
+      "hypothesis": "A painted Marge portrait in the shop header and on the CB tip box gives the shack and tips a character instead of a text panel",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Designer-painted Marge (pencil in hair, cig behind ear, bobber earring, CB handset) as a pinned polaroid in the Bait & Tackle header and a round face on the CB radio tips. Fits phone and desktop headers without clipping. Fixed shack playtest selector.",
       "path": null,
       "date": "2026-12-15"
     }
