@@ -1,5 +1,5 @@
 {
-  "current_best": 5,
+  "current_best": 6,
   "versions": [
     {
       "version": 0,
@@ -71,6 +71,18 @@
       "featured": true,
       "note": "Reward cards: swap your fists for a beer bottle or brass knuckles, toughen up, restock beer and cigs, nap, or upgrade the rod so the banjo hit ring gets bigger. Weapon cards show their moves and types.",
       "path": "versions/v5/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 6,
+      "cycle": 1,
+      "title": "A real run: three zones, bosses and Earl",
+      "direction": "content",
+      "hypothesis": "Players understand where they are in a run and what they are working toward: zone banners, a progress chip, a boss at the end of each zone, and clear end screens.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The run takes shape: Golden Shallows (junk), Dusk Reeds (swearing fish people), Toxic Deep (mutants), each with 4 catches and a boss, then One-Eyed Earl himself. The sky changes per zone, a chip shows your progress, and blacking out explains why you lose your gear but keep your boat.",
+      "path": "versions/v6/index.html",
       "date": "2026-12-15"
     }
   ]

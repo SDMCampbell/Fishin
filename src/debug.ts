@@ -9,6 +9,10 @@ export const debug = {
   fast: params.has('fast'),
   /** Pick fight moves automatically. */
   automove: params.has('automove'),
+  /** Start the run in this zone (0-3). */
+  zone: params.get('zone') ? Number(params.get('zone')) : 0,
+  /** One catch per zone before the boss. */
+  short: params.has('short'),
   seed: params.get('seed') ? Number(params.get('seed')) : null,
 };
 

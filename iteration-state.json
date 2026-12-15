@@ -14,12 +14,16 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 5,
-  "strongest_version": 5,
-  "in_progress_round": null,
-  "next_round_brief": "v5 strongest. Protect: the 3-card pick with weapon move previews. Weakness: the run is an endless string of junk with no goal, zones or boss, so upgrades have nothing to aim at. Next: a real run: 3 zones (golden shallows, dusk reeds, toxic deep) of 4 catches plus a zone boss, then One-Eyed Earl; zone banners, sky changes, a progress chip, a victory screen and a blackout screen that explains what you lose.",
-  "last_cycle_review": null,
+  "last_completed_version": 6,
+  "strongest_version": 6,
+  "in_progress_round": {
+    "version": 7,
+    "started": "2026-12-15T09:30:00Z",
+    "step": 1
+  },
+  "next_round_brief": "v6 strongest. Protect: zone progression, boss banners, end screens. Weakness: rewards are thin for a 16-fight run (no lures, instruments or allies), dusk/toxic fights are untested for balance, and swearing is only visual. Next cycle: bleeped audio swearing + noisier fish people, then lures, instruments, allies, then balance with a simulator.",
+  "last_cycle_review": "Cycle 1 (v1-v6) built the whole skeleton: banjo duel reeling (v1), first-person typed combat (v2), beer/cig tradeoffs with drunk vision (v3), always-on Talk with gift odds (v4), 3-card rewards (v5) and a zoned run with bosses (v6). Biggest difference: v1's banjo duel and v2's PoV punch feedback; they define the game. Repetitive: every round added another menu layer to the same bottom-left panel. More ambitious next: real swearing audio, lures/instruments/allies so builds diverge, and a balance simulator. Directions tried: core-interaction (v1-v4) and content (v5-v6) plus a visual-style touch in v3; layout was never questioned, so cycle 2 opens with a layout experiment (two-thumb command layout). Foundation: v6.",
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:24:38+00:00"
+  "updated": "2026-12-15T07:29:18+00:00"
 }

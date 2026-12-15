@@ -80,6 +80,17 @@ const scenarios = {
     await page.waitForSelector('.fight .menu', { timeout: 60000 });
     await sleep(1500); await shot('fight2');
   },
+  async fullrun(page, shot) {
+    await sleep(400);
+    await page.keyboard.press('Enter');
+    const t0 = Date.now();
+    await sleep(600); await shot('zone-intro');
+    await page.waitForSelector('.banner.boss', { timeout: 600000 });
+    await sleep(900); await shot('boss');
+    await page.waitForSelector('.blackout', { timeout: 900000 });
+    await sleep(1500); await shot('end');
+    console.log('run took', Math.round((Date.now() - t0) / 1000), 's; result:', await page.$eval('.blackout h2', e => e.textContent));
+  },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
     await page.exposeFunction('__snap', async name => { await shot(name); });

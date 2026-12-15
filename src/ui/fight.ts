@@ -1,6 +1,6 @@
 // FIGHT MODE: first-person, turn-based. Plays back combat events with animations.
 import { sfx } from '../audio/sfx';
-import { ENEMIES, ITEMS, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
+import { ITEMS, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
 import {
   drink, smoke, talk, talkChance, Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
   enemyTurn, reelBonus, typeMult, weaponMoves,
@@ -155,9 +155,10 @@ export type Action = { kind: 'move'; id: string } | { kind: 'drink' } | { kind: 
 
 const ui = new FightUI();
 
-export async function runFight(p: Player, key: string, reel: ReelResult): Promise<FightResult> {
-  const e = newEnemy(key);
-  const def = ENEMIES[key];
+export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string } = {}): Promise<FightResult> {
+  const e = newEnemy(key, opts.scale ?? 1);
+  if (opts.boss) e.def = { ...e.def, name: opts.boss.split(',')[0], title: opts.boss.split(',')[1]?.trim() ?? e.def.title };
+  const def = e.def;
   ui.mount();
   ui.renderHud(p);
   const bonus = reelBonus(e, reel.score, reel.snapped);
