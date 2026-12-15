@@ -179,7 +179,7 @@ class Scene {
     this.enemySlot.innerHTML = '';
     this.enemyKey = key;
     const wrap = document.createElement('div');
-    wrap.className = 'enemy';
+    wrap.className = `enemy enemy-${key}`;
     const art = artEl(`enemies/${key}`, 'enemy-art', true);
     wrap.appendChild(art);
     const splash = artEl('bg/splash', 'enemy-splash', true);

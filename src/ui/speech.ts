@@ -48,12 +48,16 @@ export async function say(line: string, voice: number, opts: { hold?: number; si
   const c = audio();
   scene.talk(Math.min(2600, line.length * charMs + 200));
   let bleeps = 0;
+  let glue: HTMLSpanElement | null = null; // keeps "BLEEP-ing" on one line
   for (const p of pieces) {
     if (p.bleep) {
       const span = document.createElement('span');
       span.className = 'censor';
       span.setAttribute('aria-label', 'bleep');
-      bubble.appendChild(span);
+      glue = document.createElement('span');
+      glue.className = 'nowrap';
+      glue.appendChild(span);
+      bubble.appendChild(glue);
       const dur = Math.max(0.18, p.text.length * 0.065);
       if (c) sfx.bleep(dur);
       bleeps++;
@@ -63,7 +67,14 @@ export async function say(line: string, voice: number, opts: { hold?: number; si
       bubble.classList.remove('jolt'); void bubble.offsetWidth; bubble.classList.add('jolt');
     } else {
       const node = document.createTextNode('');
+      let text = p.text;
+      if (glue) {
+        const m = /^[\w'-]+/.exec(text);
+        if (m) { const suf = document.createTextNode(m[0]); glue.appendChild(suf); text = text.slice(m[0].length); }
+        glue = null;
+      }
       bubble.appendChild(node);
+      p.text = text;
       for (let i = 0; i < p.text.length; i++) {
         const ch = p.text[i];
         node.data += ch;

@@ -62,6 +62,27 @@ async function finder(run: Run, key: string, pool: string[]): Promise<string> {
   }
 }
 
+async function earlIntro(): Promise<void> {
+  scene.armAnim('yank', 500);
+  scene.stage.classList.add('cinema', 'earl-dark');
+  sfx.thunder();
+  await wait(700);
+  const e = scene.showEnemy('earl');
+  e.classList.add('rise');
+  sfx.splash(true);
+  await wait(400);
+  sfx.thunder();
+  scene.shake('big');
+  await wait(1500);
+  const card = el('div', 'title-card', `<small>King of the Lake</small>ONE-EYED EARL<em>30 years undefeated. 1 eye. 2 fists. 0 patience.</em>`);
+  scene.ui.appendChild(card);
+  sfx.fanfare();
+  await wait(2600);
+  card.remove();
+  e.classList.remove('rise');
+  scene.stage.classList.remove('cinema');
+}
+
 async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
   const run = newRun();
   const p = run.player;
@@ -88,7 +109,8 @@ async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
       c.remove();
       const lure = run.lure?.id ?? null;
       if (run.lure && --run.lure.casts <= 0) run.lure = null;
-      if (boss) {
+      if (key === 'earl') await earlIntro();
+      else if (boss) {
         const bb = el('div', 'banner boss', `BOSS FISH!<small>${z.bossName}</small>`);
         scene.ui.appendChild(bb);
         sfx.bad();
@@ -129,13 +151,14 @@ async function main(): Promise<void> {
     opening = won ? 'Well I\'ll be. King of the lake. Drinks are NOT on the house.' : `Half your clams went on the tab. ${banked} made it to the bank.`;
     const stats = `Beat up ${run.caught}, talked down ${run.talked}, finished with ${run.player.clams} clams.`;
     const screen = won
-      ? el('div', 'blackout win', `<h2>KING OF THE LAKE</h2><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p><button class="btn">Back to the dock</button>`)
+      ? el('div', 'blackout win', `<div class="confetti">${'<i></i>'.repeat(40)}</div><h2>KING OF THE LAKE</h2><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p><button class="btn">Back to the dock</button>`)
       : el('div', 'blackout', `<h2>YOU BLACKED OUT</h2><p>Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats} Marge took half your clams for the tab: ${icon('clam')} ${banked} banked for boat upgrades.</p><button class="btn">Back to the dock</button>`);
     scene.ui.appendChild(screen);
     (screen.querySelector('button') as HTMLButtonElement).focus();
     await new Promise<void>(res => screen.querySelector('button')!.addEventListener('click', () => res()));
     screen.remove();
     scene.clearEnemy();
+    scene.stage.classList.remove('earl-dark');
     await scene.setArm('none', true);
   }
 }

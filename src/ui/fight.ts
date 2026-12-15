@@ -374,7 +374,9 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       if (ev.who === 'enemy') scene.pop('★ DIZZY ★', ex, ey - 60, 'small');
       await wait(1000); break;
     case 'phase':
-      scene.shake('big'); sfx.bad();
+      scene.shake('big'); sfx.bad(); sfx.thunder();
+      scene.enemyEl()?.classList.add('phase2');
+      await say("You think I'm ####ing DONE? I'm just getting ####ing SWEATY.", def.voice, { hold: 500 }); clearBubble();
       ui.narrate(`${def.name} is sweating like crazy. Now he's <b>Slimy</b>!`);
       ui.renderPlate(e); await wait(1200); break;
     case 'drink': {

@@ -96,5 +96,11 @@ export const sfx = {
   heal() { const t = now(); [523, 659, 784, 1047].forEach((f, i) => tone(t + i * 0.07, 'triangle', f, f, 0.2, 0.15)); },
   bad() { const t = now(); [392, 330, 262].forEach((f, i) => tone(t + i * 0.12, 'triangle', f, f * 0.98, 0.25, 0.2)); },
   fanfare() { const t = now(); [392, 494, 587, 784].forEach((f, i) => tone(t + i * 0.1, 'square', f, f, i === 3 ? 0.5 : 0.12, 0.1)); },
+  thunder() {
+    const t = now();
+    noise(t, 1.8, 'lowpass', 400, 0.7, 0.9, 60);
+    noise(t + 0.05, 0.25, 'bandpass', 1200, 1, 0.4, 300);
+    tone(t, 'sine', 60, 30, 1.2, 0.5);
+  },
   tap() { tone(now(), 'sine', 900, 700, 0.04, 0.08); },
 };

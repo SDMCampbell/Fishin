@@ -1,5 +1,5 @@
 {
-  "current_best": 14,
+  "current_best": 15,
   "versions": [
     {
       "version": 0,
@@ -179,6 +179,18 @@
       "featured": true,
       "note": "Hits now land like a comic panel: a split-second freeze, a camera punch-in on heavy hits and crits, halftone bursts and words keyed to the attack type (WHAM and BONK for blunt, SHNK for sharp, FWOOSH for hot). Getting hit gives OOF and SPLAT; misses get WHIFF.",
       "path": "versions/v14/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 15,
+      "cycle": 3,
+      "title": "One-Eyed Earl gets an entrance",
+      "direction": "visual-style",
+      "hypothesis": "The final boss feels like an event: players notice the lake go dark, see the cover fish rise with his lure glowing, and feel phase 2 kick in.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Earl's Hole goes dark, letterbox bars slide in, thunder rolls and the cover fish himself rises out of the water with his lure glowing, under a title card. At half health he starts sweating slime and swearing about it, and beating him rains confetti. Bleeped words also stay glued to their suffixes now (BLEEP-ing never splits across lines).",
+      "path": "versions/v15/index.html",
       "date": "2026-12-15"
     }
   ]
