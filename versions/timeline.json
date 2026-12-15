@@ -1,5 +1,5 @@
 {
-  "current_best": 48,
+  "current_best": 49,
   "versions": [
     {
       "version": 0,
@@ -587,6 +587,18 @@
       "featured": true,
       "note": "Ran reel, fight, stash, talk, swear, rewards, shack, events, tips, settings and a full run on phone (and fight, stash, talk on desktop); no console errors. Fixed: the lane label was hard to read over the frets, so it gets a dark pill; a first try put it above the notes and hid them, so it now sits under them. The swear and auto test scenarios now pick a fishing spot. v42 vs v48 comparison saved.",
       "path": "versions/v48/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 49,
+      "cycle": 9,
+      "title": "Enemies blink, wind up and bob when they talk",
+      "direction": "character animation",
+      "hypothesis": "Idle blinks, a visible lean-back wind-up before a lunge and a little bob while talking will make enemies feel like cartoon characters instead of stickers.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "markEyes() finds eyeballs at runtime: light or *-eye gradient shapes with a dark pupil centred inside, using computed fill. A first pass with attribute fills missed Earl, the prawn, Roy and the sock; all 14 enemies are now detected. Eyes squash shut (scaleY .08, fill-box), sometimes as a double blink, only on the idle face, and not under reduce-motion. The lunge is now 800 ms with a squash-and-lean wind-up, and the hit lands at 520 ms (fight.ts waits match). Talk/hurt faces nudge the art. Fight playtest is clean on phone and desktop; combat logic is unchanged (sim).",
+      "path": "versions/v49/index.html",
       "date": "2026-12-15"
     }
   ]

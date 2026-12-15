@@ -363,8 +363,8 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       clearBubble();
       ui.narrate(`${def.name} uses <b>${m.name}</b>!`);
       scene.setFace('talk');
-      scene.enemyAnim('lunge', 550);
-      await wait(300);
+      scene.enemyAnim('lunge', 800);
+      await wait(520);
       for (const [i, h] of ev.hits.entries()) {
         if (i > 0) await wait(180);
         if (h.hit) {
@@ -525,8 +525,8 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       await say(ev.move.line ?? pick(def.lines.attack), def.voice, { hold: 250 });
       clearBubble();
       ui.narrate(`${def.name} uses <b>${ev.move.name}</b>... but <b>Backup Fish</b> takes the hit for you!`);
-      scene.enemyAnim('lunge', 550);
-      await wait(280);
+      scene.enemyAnim('lunge', 800);
+      await wait(500);
       scene.allyAnim(ev.who, 'hop', 500);
       sfx.punch();
       const [ax, ay] = scene.allyCenter(ev.who);

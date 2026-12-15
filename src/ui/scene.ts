@@ -95,6 +95,20 @@ class Scene {
     window.visualViewport?.addEventListener('resize', () => this.layout());
     this.layout();
     this.startCamera();
+    this.startBlinking();
+  }
+
+  /** Blink every few seconds while the enemy is idle (eyes found by markEyes). */
+  private startBlinking(): void {
+    const loop = () => {
+      window.setTimeout(loop, 2200 + Math.random() * 3200);
+      const el = this.enemyEl();
+      if (!el || el.dataset.face !== 'idle' || settings.reduceMotion || document.hidden) return;
+      el.classList.add('blink');
+      window.setTimeout(() => el.classList.remove('blink'), 130);
+      if (Math.random() < 0.25) window.setTimeout(() => { el.classList.add('blink'); window.setTimeout(() => el.classList.remove('blink'), 110); }, 260);
+    };
+    window.setTimeout(loop, 2000);
   }
 
   /** The camera rides the boat: the horizon slowly rolls and heaves, far layers move less. */
@@ -226,6 +240,7 @@ class Scene {
     wrap.appendChild(splash);
     this.enemySlot.appendChild(wrap);
     this.setFace('idle');
+    markEyes(art);
     return wrap;
   }
 
@@ -407,4 +422,39 @@ export const scene = new Scene();
 
 export function wait(ms: number): Promise<void> {
   return new Promise(r => window.setTimeout(r, ms));
+}
+
+/** Find the eyes in an enemy's idle face: light, roundish shapes with a darker
+ *  pupil centred inside. Tag them (and what sits inside them) so CSS can squash
+ *  them shut for a blink. Elements that carry their own transform are skipped. */
+function markEyes(art: HTMLElement): void {
+  const face = art.querySelector('.face-idle') as SVGGElement | null;
+  if (!face) return;
+  const shapes = Array.from(face.querySelectorAll('circle, ellipse, path')) as SVGGraphicsElement[];
+  const lum = (el: Element) => {
+    const f = getComputedStyle(el).fill || '';
+    if (/url\(.*eye/i.test(f)) return 0.95; // eyeball gradients are named *-eye
+    const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(f);
+    if (!m) return -1;
+    return (0.3 * +m[1] + 0.59 * +m[2] + 0.11 * +m[3]) / 255;
+  };
+  const box = (el: SVGGraphicsElement) => { try { return el.getBBox(); } catch { return null; } };
+  const tagged = new Set<Element>();
+  for (const s of shapes) {
+    if (lum(s) < 0.82) continue;
+    const b = box(s);
+    if (!b || b.width < 6 || b.height < 6) continue;
+    const ar = b.width / b.height;
+    if (ar < 0.55 || ar > 1.8) continue;
+    const inside = shapes.filter(o => {
+      if (o === s) return false;
+      const ob = box(o);
+      if (!ob) return false;
+      const cx = ob.x + ob.width / 2, cy = ob.y + ob.height / 2;
+      return cx > b.x && cx < b.x + b.width && cy > b.y && cy < b.y + b.height && ob.width < b.width * 0.95;
+    });
+    if (!inside.some(o => lum(o) >= 0 && lum(o) < 0.35)) continue; // needs a dark pupil
+    for (const el of [s, ...inside]) if (!el.getAttribute('transform')) tagged.add(el);
+  }
+  tagged.forEach(el => el.classList.add('eye-part'));
 }
