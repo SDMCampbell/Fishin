@@ -1,25 +1,27 @@
 {
- "project": "FISHIN'",
- "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
- "settings": {
-  "rounds_per_cycle": 6,
-  "cycles_per_run": 6,
-  "viewports": [
-   "phone landscape 844x390",
-   "desktop 1280x800",
-   "portrait 390x844 (rotate prompt only)"
+  "project": "FISHIN'",
+  "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
+  "settings": {
+    "rounds_per_cycle": 6,
+    "cycles_per_run": 6,
+    "viewports": [
+      "phone landscape 844x390",
+      "desktop 1280x800",
+      "portrait 390x844 (rotate prompt only)"
+    ],
+    "min_directions_per_cycle": 2
+  },
+  "run_number": 1,
+  "run_start_version": 0,
+  "target_version": 36,
+  "last_completed_version": 19,
+  "strongest_version": 19,
+  "in_progress_round": null,
+  "next_round_brief": "v19 strongest. Protect: music. Weakness: losing a run to a phone call or a closed tab throws away 20+ minutes. Next: save the run between catches and offer Continue on the title screen.",
+  "last_cycle_review": "Cycle 3 (v13-v18): Marge's Bait Shack with persistent boat upgrades (v13) gave runs a reason to repeat and explained the reset; comic hit feel with onomatopoeia and hitstop (v14) changed how fights feel more than any stat change; Earl's cinematic entrance and phase 2 (v15) made the final boss an event; choosing a fishing spot plus a bait-shop dock (v16) added the first real route decision; lake events (v17) and Marge's first-run radio tips (v18) added surprise and onboarding. Biggest difference: v16 spot choice (runs now have decisions between fights) and v14 hit feel. Repetitive: more overlay-card UIs (shop, spots, events, tips) all look alike. More ambitious next: sound and music (fights are silent), mid-run save so a phone call doesn't kill a run, and a settings/latency calibration screen for real phones. Directions tried: meta-progression, visual feel, structure/navigation, content, onboarding. Foundation: v18.",
+  "unverified": [
+    "v19: Music mix and feel by ear (can't listen in the test environment)"
   ],
-  "min_directions_per_cycle": 2
- },
- "run_number": 1,
- "run_start_version": 0,
- "target_version": 36,
- "last_completed_version": 18,
- "strongest_version": 18,
- "in_progress_round": null,
- "next_round_brief": "v18 strongest. Protect: onboarding, events, spots. Cycle 3 review next. Weakness: the fight has no music, so it goes quiet after the banjo duel, and the title is silent too. Next: a looping original fight groove (banjo + jug + stomp) that ramps up for bosses and Earl. Cycle 4 plan: fight music, mid-run save/resume, pause + settings with rhythm latency calibration, sim balance including boat upgrades, phone performance, and an experiment telegraphing enemy intent.",
- "last_cycle_review": "Cycle 3 (v13-v18): Marge's Bait Shack with persistent boat upgrades (v13) gave runs a reason to repeat and explained the reset; comic hit feel with onomatopoeia and hitstop (v14) changed how fights feel more than any stat change; Earl's cinematic entrance and phase 2 (v15) made the final boss an event; choosing a fishing spot plus a bait-shop dock (v16) added the first real route decision; lake events (v17) and Marge's first-run radio tips (v18) added surprise and onboarding. Biggest difference: v16 spot choice (runs now have decisions between fights) and v14 hit feel. Repetitive: more overlay-card UIs (shop, spots, events, tips) all look alike. More ambitious next: sound and music (fights are silent), mid-run save so a phone call doesn't kill a run, and a settings/latency calibration screen for real phones. Directions tried: meta-progression, visual feel, structure/navigation, content, onboarding. Foundation: v18.",
- "unverified": [],
- "next_run_starting_brief": null,
- "updated": "2026-12-15T08:08:27+00:00"
+  "next_run_starting_brief": null,
+  "updated": "2026-12-15T08:11:47+00:00"
 }

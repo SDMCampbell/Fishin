@@ -5,6 +5,7 @@ import { audio, midiToHz, musicOut as busOut, noiseBuffer } from './audio';
 // The band can be routed through a temporary bus (so a reel can be cut off mid-song).
 let bandDest: AudioNode | null = null;
 export function setBandOutput(node: AudioNode | null): void { bandDest = node; }
+export function bandOutput(): AudioNode | null { return bandDest; }
 const musicOut = (): AudioNode | null => bandDest ?? busOut();
 
 export type Timbre = 'banjo' | 'guitar';
@@ -163,7 +164,7 @@ function reed(midis: number[], when: number, dur: number, kind: 'harmonica' | 'f
   lfo.start(when); lfo.stop(when + dur + 0.05);
 }
 
-const CHORDS: Record<string, number[]> = {
+export const CHORDS: Record<string, number[]> = {
   G: [43, 50, 55, 59, 62, 67],
   C: [48, 52, 55, 60, 64],
   D: [50, 57, 62, 66],

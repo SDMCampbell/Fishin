@@ -1,4 +1,5 @@
 import './styles.css';
+import { playMusic, stopMusic } from './audio/music';
 import { icon } from './art';
 import { sfx } from './audio/sfx';
 import { pick } from './game/rng';
@@ -76,6 +77,7 @@ async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
   if (debug.zone >= 0 && dl && LURES[dl]) run.lure = { id: dl, casts: LURES[dl].casts };
   for (run.zone = debug.zone; run.zone < ZONES.length; run.zone++) {
     const z = debug.short ? { ...ZONES[run.zone], catches: Math.min(1, ZONES[run.zone].catches) } : ZONES[run.zone];
+    playMusic('dock');
     await zoneIntro(run);
     for (run.fightInZone = 0; run.fightInZone <= z.catches; run.fightInZone++) {
       const boss = run.fightInZone === z.catches;
@@ -94,6 +96,7 @@ async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
           if (got) { scene.pop(got, scene.stage.clientWidth / 2, scene.stage.clientHeight * 0.3, 'small heal'); sfx.coin(); }
         }
       }
+      stopMusic(0.6);
       const c = chip(run, boss);
       const inst = new Set(run.instruments);
       const r = await runLure({ tier: boss ? Math.min(2, z.tier + 1) : z.tier, windowMul: run.rodWindow * (inst.has('washboard') ? 1.15 : 1), exchanges: boss ? 4 : 3, layers: inst });
@@ -111,12 +114,13 @@ async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
         await wait(1200);
         bb.remove();
       } else await reveal(key);
-      const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure, fiddle: inst.has('fiddle') });
+      const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure, fiddle: inst.has('fiddle'), band: [...inst] });
       if (res === 'lose') return { won: false, run };
       if (res === 'win') run.caught++; else run.talked++;
       if (run.zone === ZONES.length - 1) return { won: true, run };
       const h = breather(p);
       if (h > 0) { const [x, y] = [scene.stage.clientWidth / 2, scene.stage.clientHeight * 0.45]; scene.pop(`+${h} GUTS: half a cooler sandwich`, x, y, 'heal small'); sfx.heal(); await wait(900); }
+      playMusic('dock', 1.5);
       await chooseReward(run, lure === 'stink' ? 4 : 3);
       const lakeEv = run.fightInZone < z.catches - 1 ? rollEvent(run, run.events) : null;
       if (lakeEv) { run.events.push(lakeEv.id); await playEvent(run, lakeEv); }
@@ -137,7 +141,7 @@ async function main(): Promise<void> {
   for (;;) {
     scene.setZone('gold');
     if (first) { await showTitle(); first = false; }
-    if (save.runs > 0) await showShack(save, opening);
+    if (save.runs > 0) { playMusic('dock'); await showShack(save, opening); }
     const { won, run } = await playRun(save);
     const banked = won ? run.player.clams : Math.ceil(run.player.clams / 2);
     save.bank += banked; save.runs++; if (won) save.wins++;

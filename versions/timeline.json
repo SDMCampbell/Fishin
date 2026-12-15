@@ -1,5 +1,5 @@
 {
-  "current_best": 18,
+  "current_best": 19,
   "versions": [
     {
       "version": 0,
@@ -227,6 +227,18 @@
       "featured": false,
       "note": "Tips show once each (saved in localStorage), with Got it / Skip all tips, Enter or Esc to dismiss. Checked on phone and desktop: all four show in order, none on the second catch, no errors. Fixed the radio icon size and kept the card clear of the mute/fullscreen buttons.",
       "path": "versions/v18/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 19,
+      "cycle": 4,
+      "title": "Fights get a soundtrack",
+      "direction": "audio: music",
+      "hypothesis": "A looping original bluegrass groove in fights (faster and darker for bosses, everything plus harmonica for Earl) and a lazy porch tune at the dock will make fights feel alive instead of going silent after the banjo duel.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "New src/audio/music.ts with a lookahead scheduler: fight 126 bpm in G, boss 140 bpm in Em with fiddle, Earl 152 bpm with harmonica, dock 88 bpm. Run instruments join the fight band. Music ducks while fish talk, fades out on K.O./talk-down/blackout, stops during the reel duel (which has its own band) and pauses when the tab is hidden. Measured: music bus has signal during dock and fight, silent during the reel; no errors.",
+      "path": "versions/v19/index.html",
       "date": "2026-12-15"
     }
   ]

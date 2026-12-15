@@ -11,6 +11,8 @@ import { debug } from '../debug';
 import { el, ReelResult } from './lure';
 import { clearBubble, mutter, say, swearJar } from './speech';
 import { tip } from './tips';
+import { playMusic, setMusicExtras, stopMusic } from '../audio/music';
+import type { Layer } from '../audio/banjo';
 import { scene, wait } from './scene';
 
 export type FightResult = 'win' | 'lose' | 'calm';
@@ -187,7 +189,7 @@ const ui = new FightUI();
 
 const MUTTERS = ['####.', '#### ####ing ####.', 'Come ON, ######.', 'Any ####ing day now.', '...######.', 'Oh for ####\'s sake.', 'Tick tock, ####face.', 'I got ####ing places to be.', '#### this lake.'];
 
-export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string; lure?: string | null; fiddle?: boolean } = {}): Promise<FightResult> {
+export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string; lure?: string | null; fiddle?: boolean; band?: Layer[] } = {}): Promise<FightResult> {
   const e = newEnemy(key, (opts.scale ?? 1) * (opts.lure === 'stink' ? 1.2 : 1));
   if (opts.lure === 'glow') e.statuses.push({ kind: 'stun', turns: 1 });
   if (opts.lure === 'hot') e.statuses.push({ kind: 'burn', turns: 3 });
@@ -202,6 +204,8 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
   const bonus = reelBonus(e, reel.score, reel.snapped, opts.fiddle);
   ui.renderPlate(e);
   await scene.setArm(WEAPONS[p.weapon].arm);
+  setMusicExtras(opts.band ?? []);
+  playMusic(key === 'earl' ? 'earl' : opts.boss ? 'boss' : 'fight');
   await say(pick(def.lines.intro), def.voice);
   if (opts.lure === 'glow') { ui.narrate(`The <b>Glow Worm</b> left it dizzy.`); await wait(1000); }
   if (opts.lure === 'hot') { ui.narrate(`The <b>Ghost Pepper Jig</b> set its mouth on fire!`); scene.pop('BURNING', ...scene.enemyCenter(), 'small bad'); await wait(1000); }
@@ -243,6 +247,7 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
     if (p.hp <= 0) { result = 'lose'; break; }
   }
 
+  stopMusic(result === 'win' ? 0.25 : 1.2);
   if (result === 'win') {
     scene.setFace('hurt');
     await say(pick(def.lines.lose), def.voice, { hold: 700 });

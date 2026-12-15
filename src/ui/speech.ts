@@ -1,5 +1,6 @@
 // Speech bubbles with gibberish voices. Swears (runs of #) become black censor
 // bars in the text and a 1 kHz bleep in the audio.
+import { duckMusic } from '../audio/music';
 import { audio } from '../audio/audio';
 import { sfx } from '../audio/sfx';
 import { el } from './lure';
@@ -39,6 +40,7 @@ let speaking = false;
 export async function say(line: string, voice: number, opts: { hold?: number; side?: 'enemy' | 'narrator' } = {}): Promise<void> {
   current?.remove();
   speaking = true;
+  duckMusic(true);
   const bubble = el('div', 'bubble', '');
   scene.ui.appendChild(bubble);
   current = bubble;
@@ -87,6 +89,7 @@ export async function say(line: string, voice: number, opts: { hold?: number; si
   scene.setFace('idle');
   await wait(opts.hold ?? Math.min(1600, 500 + line.length * 18 + bleeps * 150));
   speaking = false;
+  duckMusic(false);
 }
 
 /** A short muttered aside in a small bubble that doesn't block play. */
