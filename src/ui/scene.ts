@@ -26,6 +26,8 @@ class Scene {
   armR!: HTMLDivElement;
   armL!: HTMLDivElement;
   screenFx!: HTMLDivElement;
+  /** Above the UI: damage splats, ribbons and comic words must not hide under the enemy's sign. */
+  fxTop!: HTMLDivElement;
   ui!: HTMLDivElement;
   lineSvg!: SVGSVGElement;
   water: WaterGL | null = null;
@@ -69,6 +71,7 @@ class Scene {
         <div class="arm arm-r hidden"></div>
         <div class="screen-fx"></div>
         <div id="ui"></div>
+        <div class="screen-fx fx-top"></div>
       </div>
       <div id="rotate"><div class="phone"></div><p>Turn your phone sideways.<br><small>Fishin' is a landscape game.</small></p></div>`;
     this.stage = $('#stage', root);
@@ -82,6 +85,7 @@ class Scene {
     this.armR = $('.arm-r', this.stage);
     this.armL = $('.arm-l', this.stage);
     this.screenFx = $('.screen-fx', this.stage);
+    this.fxTop = $('.fx-top', this.stage);
     this.ui = $('#ui', this.stage);
     this.lineSvg = this.stage.querySelector('.line-layer') as SVGSVGElement;
 
@@ -381,7 +385,7 @@ class Scene {
     else p.innerHTML = text;
     p.style.left = `${x}px`;
     p.style.top = `${y}px`;
-    this.screenFx.appendChild(p);
+    (splat || ribbon ? this.fxTop : this.screenFx).appendChild(p);
     window.setTimeout(() => p.remove(), 1300);
   }
 
@@ -393,7 +397,7 @@ class Scene {
     c.style.setProperty('--c', color);
     c.style.setProperty('--r', `${Math.round((Math.random() - 0.5) * 24)}deg`);
     c.innerHTML = `<i></i><span>${word}</span>`;
-    this.screenFx.appendChild(c);
+    this.fxTop.appendChild(c);
     window.setTimeout(() => c.remove(), 700);
   }
 

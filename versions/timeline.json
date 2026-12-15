@@ -1,5 +1,5 @@
 {
-  "current_best": 66,
+  "current_best": 67,
   "versions": [
     {
       "version": 0,
@@ -802,6 +802,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Reviewed the painted jon boat and party barge, paint-splat damage and ribbons, iris wipe plus postcards in all four zones, the hurt burst and low-guts heartbeat, and the Gazette photos side by side (run2-cycle11-effects.png). Idle main-thread busy at 4x throttle without WebGL is 32-35% vs 30-32% at v60, within run-to-run noise (all new effects are transient or opacity-only). Smoke, fight, reel playtests clean; real KO and win runs reach the Gazette. Published v66 as the single build.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 67,
+      "cycle": 12,
+      "title": "Hit effects above the enemy's sign",
+      "direction": "polish (layering)",
+      "hypothesis": "Moving damage splats, effectiveness ribbons and comic words onto a layer above the UI keeps them readable on tall enemies, whose hit point sits right under the hanging enemy sign.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Touring the whole loop at phone size showed the damage splat and comic word on the tall sponge hidden under the paper enemy sign (screen effects sat below the UI layer). Added an fx-top layer above the UI (below the corner buttons) for splats, ribbons and comic words; sparks, impacts and flashes stay below. Also checked the reward-card 'overlap' seen in a screenshot: it was the pick animation dropping unpicked cards, not a layout bug, so no change there. Fight playtests clean.",
       "path": null,
       "date": "2026-12-15"
     }
