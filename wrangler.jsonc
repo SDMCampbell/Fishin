@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers Builds: `wrangler deploy` runs the game build, then serves dist/ as static assets.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fishin",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}

@@ -15,12 +15,16 @@ A full run takes roughly 25-35 minutes.
 ```bash
 npm install
 npm run dev        # local dev server
-npm run build      # type-check + single-file build in dist/index.html (~945 KB, ~307 KB gzipped)
+npm run build      # type-check + single-file build in dist/index.html (~1.1 MB)
 npm run sim -- 400 0.75 [--boat=all] [--brace]   # headless balance simulator
 npm run art:opt    # optimise SVGs after adding or changing art, then lint
 ```
 
 Everything is in one HTML file: TypeScript + DOM + inline SVG, fonts inlined, and all sound synthesised with Web Audio (no audio files). The banjo tunes are original.
+
+## Deploy (Cloudflare Workers)
+
+`wrangler.jsonc` makes Cloudflare Workers Builds run `npm run build` and serve `dist/` as static assets, so every push to the branch the Worker watches redeploys the game. No build command is needed in the dashboard; the deploy command stays `npx wrangler deploy`.
 
 ## Layout
 
