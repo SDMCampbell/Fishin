@@ -1,4 +1,5 @@
 import './styles.css';
+import { clearRun, loadRun, saveRun } from './game/runsave';
 import { playMusic, stopMusic } from './audio/music';
 import { icon } from './art';
 import { sfx } from './audio/sfx';
@@ -65,21 +66,25 @@ async function earlIntro(): Promise<void> {
   scene.stage.classList.remove('cinema');
 }
 
-async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
-  const run = newRun();
+async function playRun(save: Save, resumed: Run | null = null): Promise<{ won: boolean; run: Run }> {
+  const run = resumed ?? newRun();
   const p = run.player;
-  applyUpgrades(run, save);
+  const startZone = resumed ? resumed.zone : debug.zone;
+  let startFight = resumed ? resumed.fightInZone : 0;
+  if (!resumed) applyUpgrades(run, save);
   const dl = new URLSearchParams(location.search).get('lure');
   const di = new URLSearchParams(location.search).get('band');
   const da = new URLSearchParams(location.search).get('allies');
   if (da) run.player.allies = da.split(',');
   if (di) run.instruments = di.split(',') as Run['instruments'];
   if (debug.zone >= 0 && dl && LURES[dl]) run.lure = { id: dl, casts: LURES[dl].casts };
-  for (run.zone = debug.zone; run.zone < ZONES.length; run.zone++) {
+  for (run.zone = startZone; run.zone < ZONES.length; run.zone++) {
     const z = debug.short ? { ...ZONES[run.zone], catches: Math.min(1, ZONES[run.zone].catches) } : ZONES[run.zone];
     playMusic('dock');
     await zoneIntro(run);
-    for (run.fightInZone = 0; run.fightInZone <= z.catches; run.fightInZone++) {
+    const from = startFight; startFight = 0;
+    for (run.fightInZone = from; run.fightInZone <= z.catches; run.fightInZone++) {
+      saveRun(run);
       const boss = run.fightInZone === z.catches;
       let key = boss ? z.boss : pick(z.pool);
       if (run.fightInZone === 0) run.shopUsed = false;
@@ -130,6 +135,12 @@ async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
   return { won: true, run };
 }
 
+function runLabel(r: Run): string {
+  const z = ZONES[Math.min(r.zone, ZONES.length - 1)];
+  const where = r.fightInZone >= z.catches ? 'the boss' : `catch ${r.fightInZone + 1} of ${z.catches}`;
+  return `${z.name}, ${where}`;
+}
+
 async function main(): Promise<void> {
   const app = document.getElementById('app')!;
   scene.mount(app);
@@ -138,11 +149,19 @@ async function main(): Promise<void> {
   applyBoat(save);
   let first = true;
   let opening: string | null = null;
+  let resumed: Run | null = null;
   for (;;) {
     scene.setZone('gold');
-    if (first) { await showTitle(); first = false; }
-    if (save.runs > 0) { playMusic('dock'); await showShack(save, opening); }
-    const { won, run } = await playRun(save);
+    if (first) {
+      const saved = loadRun();
+      const choice = await showTitle(saved ? runLabel(saved) : null);
+      first = false;
+      if (choice === 'continue' && saved) resumed = saved; else clearRun();
+    }
+    if (!resumed && save.runs > 0) { playMusic('dock'); await showShack(save, opening); }
+    const { won, run } = await playRun(save, resumed);
+    resumed = null;
+    clearRun();
     const banked = won ? run.player.clams : Math.ceil(run.player.clams / 2);
     save.bank += banked; save.runs++; if (won) save.wins++;
     save.bestZone = Math.max(save.bestZone, run.zone);

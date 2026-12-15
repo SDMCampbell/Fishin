@@ -1,5 +1,5 @@
 {
-  "current_best": 19,
+  "current_best": 20,
   "versions": [
     {
       "version": 0,
@@ -239,6 +239,18 @@
       "featured": false,
       "note": "New src/audio/music.ts with a lookahead scheduler: fight 126 bpm in G, boss 140 bpm in Em with fiddle, Earl 152 bpm with harmonica, dock 88 bpm. Run instruments join the fight band. Music ducks while fish talk, fades out on K.O./talk-down/blackout, stops during the reel duel (which has its own band) and pauses when the tab is hidden. Measured: music bus has signal during dock and fight, silent during the reel; no errors.",
       "path": "versions/v19/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 20,
+      "cycle": 4,
+      "title": "Pick up where you left off",
+      "direction": "structure: save/resume",
+      "hypothesis": "Saving the run at the start of every catch and offering Keep fishing on the title screen means a phone call or a closed tab no longer throws away a 20-minute run.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Checkpoint in localStorage (fishin-run-v1) at the start of each catch; resume restarts that catch. Title shows Keep fishing with where you were (e.g. The Golden Shallows, catch 2 of 4) and New run, which needs a second tap to throw the run away. Tested: reload mid-run resumes at catch 2 with the bait-shop dock offered, double-tap New run clears the save, no errors. Also moved the title buttons out of the fight-menu style so they sit under the tagline.",
+      "path": "versions/v20/index.html",
       "date": "2026-12-15"
     }
   ]
