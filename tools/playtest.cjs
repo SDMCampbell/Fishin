@@ -97,7 +97,7 @@ const scenarios = {
     await page.keyboard.press('Enter');
     const t0 = Date.now();
     await sleep(600); await shot('zone-intro');
-    await page.waitForSelector('.banner.boss', { timeout: 600000 });
+    await page.waitForSelector('.intro-card.boss', { timeout: 600000 });
     await sleep(900); await shot('boss');
     await page.waitForSelector('.blackout', { timeout: 900000 });
     await sleep(1500); await shot('end');

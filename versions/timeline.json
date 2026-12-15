@@ -1,5 +1,5 @@
 {
-  "current_best": 51,
+  "current_best": 52,
   "versions": [
     {
       "version": 0,
@@ -623,6 +623,18 @@
       "featured": false,
       "note": "Bobber: a plop squash on landing and a cartoon dip on the bite. Shadow: always wags, thrashes at 6 Hz when tension is over 30. Line: a sine thrum scaled by tension. Arm: the existing strain loop when tension is over 55. A miss splashes a ripple at the fish. All of it resets when the reel ends, and reduce-motion stops the wag. A sloppy-autoplay run confirmed thrash and strain both trigger; perfect and sloppy reels are clean.",
       "path": "versions/v51/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 52,
+      "cycle": 9,
+      "title": "Every catch gets a title card",
+      "direction": "reveal / transitions",
+      "hypothesis": "A water crown with flying droplets when the catch breaks the surface, then a fighting-game title card that slams in while the world freezes and desaturates, will make each new enemy an event and show off its name and title joke.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "reveal(key, boss?) now does a crown and 16 WAAPI droplets, then an orange (or purple, for bosses) skewed grain stripe with an ink tag ('On the line' / 'Boss fish'), the name and the title. It holds for 1.05 s (1.5 s for a boss) while #stage.freeze pauses idle loops, then wipes off to the right. The boss path now uses the card instead of the old red banner, and the fullrun test waits for .intro-card.boss. The tag was hidden under the tilted name at first, so it is now an ink pill. Reveal frames for the crab and a boss look right; reel playtests are clean.",
+      "path": "versions/v52/index.html",
       "date": "2026-12-15"
     }
   ]

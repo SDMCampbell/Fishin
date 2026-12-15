@@ -9,6 +9,7 @@ import { nextTap, onTap } from './input';
 import { tip } from './tips';
 import { scene, wait } from './scene';
 import { icon } from '../art';
+import { ENEMIES } from '../game/data';
 
 export type ReelResult = { score: number; perfect: number; good: number; miss: number; total: number; snapped: boolean };
 export type LureOpts = {
@@ -384,14 +385,50 @@ export function el(tag: string, cls: string, html: string): HTMLDivElement {
   return e;
 }
 
-/** The catch bursts out of the water. */
-export async function reveal(enemyKey: string): Promise<void> {
+/** The catch bursts out of the water, then a title card slams in while the world holds its breath. */
+export async function reveal(enemyKey: string, boss?: string): Promise<void> {
   scene.armAnim('yank', 500);
   sfx.splash(true);
   await wait(200);
   const e = scene.showEnemy(enemyKey);
   e.classList.add('burst');
+  splashCrown();
   scene.shake('big');
-  await wait(800);
+  await wait(700);
   e.classList.remove('burst');
+  const def = ENEMIES[enemyKey];
+  const name = boss ? boss.split(',')[0] : def?.name ?? enemyKey;
+  const title = (boss ? boss.split(',')[1]?.trim() : undefined) ?? def?.title ?? '';
+  const card = el('div', `intro-card${boss ? ' boss' : ''}`, `<div class="stripe"></div><small>${boss ? 'Boss fish' : 'On the line'}</small><b>${name}</b><em>${title}</em>`);
+  card.setAttribute('role', 'status');
+  scene.ui.appendChild(card);
+  scene.stage.classList.add('freeze');
+  sfx.punch(true);
+  await wait(waitScale(boss ? 1500 : 1050));
+  scene.stage.classList.remove('freeze');
+  card.classList.add('out');
+  await wait(260);
+  card.remove();
+}
+
+/** A crown of water and flying droplets where the catch breaks the surface. */
+function splashCrown(): void {
+  if (settings.reduceMotion) return;
+  const fx = scene.worldFx;
+  const crown = el('div', 'splash-crown', '');
+  fx.appendChild(crown);
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement('i');
+    const a = Math.PI * (0.1 + 0.8 * (i / 15)) + rand(-0.12, 0.12);
+    const dist = rand(90, 190);
+    const dx = -Math.cos(a) * dist, top = -Math.sin(a) * dist * 1.25;
+    d.style.width = d.style.height = `${rand(9, 20).toFixed(0)}px`;
+    crown.appendChild(d);
+    d.animate([
+      { transform: 'translate(0, 0) scale(.6)', opacity: 1 },
+      { transform: `translate(${(dx * 0.7).toFixed(0)}px, ${top.toFixed(0)}px) scale(1)`, opacity: 1, offset: 0.45 },
+      { transform: `translate(${dx.toFixed(0)}px, ${(top * 0.2 + 40).toFixed(0)}px) scale(.7, 1.2)`, opacity: 0 },
+    ], { duration: rand(700, 1000), easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+  }
+  window.setTimeout(() => crown.remove(), 1200);
 }

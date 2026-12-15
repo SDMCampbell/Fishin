@@ -118,12 +118,8 @@ async function playRun(save: Save, resumed: Run | null = null): Promise<{ won: b
       if (run.lure && --run.lure.casts <= 0) run.lure = null;
       if (key === 'earl') await earlIntro();
       else if (boss) {
-        const bb = el('div', 'banner boss', `BOSS FISH!<small>${z.bossName}</small>`);
-        scene.ui.appendChild(bb);
         sfx.bad();
-        await reveal(key);
-        await wait(1200);
-        bb.remove();
+        await reveal(key, z.bossName);
       } else await reveal(key);
       const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure, fiddle: inst.has('fiddle'), band: [...inst] });
       if (res === 'lose') { tick(); return { won: false, run }; }
@@ -206,5 +202,6 @@ expose('scene', scene);
 expose('ko', knockout);
 expose('victory', victory);
 expose('event', (id: string) => { const r = newRun(); r.player.clams = 30; return playEvent(r, EVENTS.find(e => e.id === id)!); });
+expose('reveal', reveal);
 expose('shop', () => { const r = newRun(); r.player.clams = 30; r.player.hp = 20; return openShop(r); });
 main();
