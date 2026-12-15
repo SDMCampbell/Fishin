@@ -36,3 +36,14 @@ export const SHOP: ShopItem[] = [
   { id: 'lure', name: 'Mystery Lure', icon: 'lure-spoon', cost: 14, desc: 'A random lure', buy: r => { const l = pick(Object.values(LURES)); r.lure = { id: l.id, casts: l.casts }; } },
   { id: 'nap', name: 'Nap on the Dock', icon: 'anchor', cost: 12, desc: 'Heal 60% of max Guts', buy: r => { r.player.hp = Math.min(r.player.maxHp, r.player.hp + Math.ceil(r.player.maxHp * 0.6)); r.player.buzz = 0; }, ok: r => r.player.hp < r.player.maxHp },
 ];
+
+/** Applies a fishing spot's bonus; returns a short label for the pop-up. */
+export function applySpotBonus(run: Run, s: Spot): string | null {
+  if (s.kind !== 'fish' || !s.bonus) return null;
+  if (s.bonus === 'clams') { run.player.clams += 8; return '+8 clams'; }
+  if (s.bonus === 'beer') { run.player.items.beer++; return '+1 beer'; }
+  const l = Object.values(LURES)[Math.floor(rng() * 4)];
+  run.lure = { id: l.id, casts: l.casts };
+  return `Found a ${l.name}`;
+}
+

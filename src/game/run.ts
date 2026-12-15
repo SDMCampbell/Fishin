@@ -34,7 +34,7 @@ export function applyUpgrades(run: Run, save: Save): void {
   if (u.has('tackle')) { const l = pick(Object.values(LURES)); run.lure = { id: l.id, casts: l.casts }; }
   if (u.has('rack')) run.rodWindow += 0.25;
   if (u.has('radio')) run.instruments.push(pick(INSTRUMENTS).id);
-  if (u.has('boat2')) { p.maxHp += 10; p.hp += 10; }
-  if (u.has('boat3')) { p.maxHp += 10; p.hp += 10; p.allies.push('backupfish'); }
+  if (u.has('boat2')) { p.maxHp += 8; p.hp += 8; }
+  if (u.has('boat3')) p.allies.push('backupfish');
   if (u.has('finder')) run.finder = true;
 }

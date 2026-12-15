@@ -14,15 +14,15 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 21,
-  "strongest_version": 21,
+  "last_completed_version": 22,
+  "strongest_version": 22,
   "in_progress_round": null,
-  "next_round_brief": "v21 strongest. Protect: settings, resume, music. Weakness: balance has not been rechecked since boat upgrades, spots, events and shop changed the economy; the sim ignores them. Next: teach the sim about boat upgrades and spot bonuses, then tune so a fresh player wins ~25-35% and a fully upgraded boat ~60%.",
+  "next_round_brief": "v22 strongest. Protect: balance numbers. Weakness: phone performance is unmeasured; big inline SVGs, drop-shadow filters and many animations could stutter on a mid-range phone and wreck rhythm timing. Next: measure frame times with CPU throttling during the duel and a fight, then cut the expensive bits.",
   "last_cycle_review": "Cycle 3 (v13-v18): Marge's Bait Shack with persistent boat upgrades (v13) gave runs a reason to repeat and explained the reset; comic hit feel with onomatopoeia and hitstop (v14) changed how fights feel more than any stat change; Earl's cinematic entrance and phase 2 (v15) made the final boss an event; choosing a fishing spot plus a bait-shop dock (v16) added the first real route decision; lake events (v17) and Marge's first-run radio tips (v18) added surprise and onboarding. Biggest difference: v16 spot choice (runs now have decisions between fights) and v14 hit feel. Repetitive: more overlay-card UIs (shop, spots, events, tips) all look alike. More ambitious next: sound and music (fights are silent), mid-run save so a phone call doesn't kill a run, and a settings/latency calibration screen for real phones. Directions tried: meta-progression, visual feel, structure/navigation, content, onboarding. Foundation: v18.",
   "unverified": [
     "v19: Music mix and feel by ear (can't listen in the test environment)",
     "v21: Calibration with real Bluetooth audio latency on a phone"
   ],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T08:17:39+00:00"
+  "updated": "2026-12-15T08:24:55+00:00"
 }

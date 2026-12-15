@@ -15,6 +15,12 @@ const VIEWPORTS = {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Each scenario gets (page, shot, vpName) and drives the game.
+// Since v16 a catch starts with a fishing-spot choice; take the first one.
+async function skipSpots(page) {
+  const b = await page.waitForSelector('.spots button', { timeout: 5000 }).catch(() => null);
+  if (b) { await sleep(200); await page.locator('.spots button').first().click().catch(() => {}); }
+}
+
 const scenarios = {
   async smoke(page, shot) {
     await sleep(600); await shot('title');
@@ -22,6 +28,7 @@ const scenarios = {
   async reel(page, shot) {
     await sleep(500); await shot('title');
     await page.keyboard.press('Enter');
+    await skipSpots(page);
     await sleep(1500); await shot('cast');
     await page.waitForSelector('.lane', { timeout: 15000 });
     await sleep(4200); await shot('duel');
@@ -31,6 +38,7 @@ const scenarios = {
   async fight(page, shot) {
     await sleep(400);
     await page.keyboard.press('Enter');
+    await skipSpots(page);
     await page.waitForSelector('.fight .menu button', { timeout: 40000 });
     await sleep(300); await shot('fight-menu');
     let shots = 0;
@@ -44,6 +52,7 @@ const scenarios = {
   async stash(page, shot) {
     await sleep(400);
     await page.keyboard.press('Enter');
+    await skipSpots(page);
     for (let i = 0; i < 3; i++) {
       await page.waitForSelector('.root-menu button', { timeout: 40000 });
       await sleep(200);
@@ -58,6 +67,7 @@ const scenarios = {
   async talk(page, shot) {
     await sleep(400);
     await page.keyboard.press('Enter');
+    await skipSpots(page);
     for (let i = 0; i < 6; i++) {
       await page.waitForSelector('.root-menu button, .banner.peace, .banner', { timeout: 40000 });
       if (await page.$('.banner.peace')) { await shot('calmed'); return; }

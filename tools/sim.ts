@@ -9,12 +9,17 @@ import { rollRewards } from '../src/game/rewards';
 import { mulberry32, pick, setRng, rng } from '../src/game/rng';
 import { newRun, Run } from '../src/game/run';
 import { catchScale, ZONES } from '../src/game/zones';
-import { rollSpots, SHOP } from '../src/game/spots';
+import { applySpotBonus, rollSpots, SHOP } from '../src/game/spots';
 import { MOVES, CHART } from '../src/game/data';
+import { applyUpgrades } from '../src/game/run';
+import { BOAT_UPGRADES } from '../src/game/save';
+import { rollEvent } from '../src/game/events';
 
 const RUNS = Number(process.argv[2] ?? 400);
 const SKILL = Number(process.argv[3] ?? 0.75);
 const VERBOSE = process.argv.includes('-v');
+const BOAT = (process.argv.find(a => a.startsWith('--boat=')) ?? '--boat=').slice(7);
+const UPGRADES = BOAT === 'all' ? BOAT_UPGRADES.map(u => u.id) : BOAT ? BOAT.split(',') : [];
 
 function gauss(): number { let u = 0, v = 0; while (!u) u = rng(); while (!v) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
@@ -93,6 +98,8 @@ function simRun(seed: number) {
   setRng(mulberry32(seed));
   const run = newRun();
   const p = run.player;
+  applyUpgrades(run, { bank: 0, boat: 1, upgrades: UPGRADES, runs: 1, wins: 0, bestZone: 0, seenIntro: true });
+  let events = 0;
   const logs: FightLog[] = [];
   let seconds = 0;
   for (run.zone = 0; run.zone < ZONES.length; run.zone++) {
@@ -114,6 +121,7 @@ function simRun(seed: number) {
         const val = (t: string) => Math.max(...WEAPONS[p.weapon].moves.map(m => CHART[MOVES[m].type][t as 'crunchy']));
         fishSpots.sort((a, b) => val(b.type) - val(a.type));
         key = fishSpots[0].key;
+        applySpotBonus(run, fishSpots[0]);
         seconds += 4;
       }
       const inst = new Set(run.instruments);
@@ -132,18 +140,21 @@ function simRun(seed: number) {
       log.boss = boss;
       logs.push(log);
       seconds += 6 + log.turns * 12;
-      if (log.result === 'lose') return { won: false, logs, seconds, run };
-      if (run.zone === ZONES.length - 1) return { won: true, logs, seconds, run };
+      if (log.result === 'lose') return { won: false, logs, seconds, run, events };
+      if (run.zone === ZONES.length - 1) return { won: true, logs, seconds, run, events };
       breather(p);
       pickReward(run, lure === 'stink' ? 4 : 3);
       seconds += 6;
+      const ev = run.fightInZone < z.catches - 1 ? rollEvent(run, run.events) : null;
+      if (ev) { run.events.push(ev.id); const ok = ev.choices.filter(c => !c.ok || c.ok(run)); pick(ok).result(run); events++; seconds += 8; }
     }
   }
-  return { won: true, logs, seconds, run };
+  return { won: true, logs, seconds, run, events };
 }
 
 const res = Array.from({ length: RUNS }, (_, i) => simRun(1000 + i));
 const won = res.filter(r => r.won);
+console.log(`boat=[${UPGRADES.join(',')}] avg events ${(res.reduce((s, r) => s + (r.events ?? 0), 0) / RUNS).toFixed(1)}`);
 console.log(`runs=${RUNS} skill=${SKILL}  win rate ${(100 * won.length / RUNS).toFixed(1)}%`);
 console.log(`avg run length: all ${(res.reduce((s, r) => s + r.seconds, 0) / RUNS / 60).toFixed(1)} min, wins ${(won.reduce((s, r) => s + r.seconds, 0) / Math.max(1, won.length) / 60).toFixed(1)} min`);
 const deaths: Record<string, number> = {};
@@ -160,3 +171,5 @@ if (VERBOSE && w) console.log('sample winner:', w.run.player, w.run.instruments,
 const maxHp = res.reduce((s, r) => s + r.run.player.maxHp, 0) / RUNS;
 console.log(`avg final maxHp ${maxHp.toFixed(0)}, weapons: ${Object.entries(res.reduce((m, r) => (m[r.run.player.weapon] = (m[r.run.player.weapon] ?? 0) + 1, m), {} as Record<string, number>)).map(([k, v]) => k + ' ' + v).join(', ')}`);
 void WEAPONS;
+const bank = res.reduce((s, r) => s + (r.won ? r.run.player.clams : Math.ceil(r.run.player.clams / 2)), 0) / RUNS;
+console.log(`avg clams banked per run ${bank.toFixed(0)}`);

@@ -23,6 +23,6 @@ export const BOAT_UPGRADES: BoatUpgrade[] = [
   { id: 'rack', name: 'Rod Rack', icon: 'icons/rod', cost: 70, desc: 'Your rod starts with a Bigger Bobber: hit ring +25%.' },
   { id: 'finder', name: 'Fish Finder', icon: 'icons/finder', cost: 60, desc: 'Fishing spots show exactly what is biting, and you get a third spot to pick from.' },
   { id: 'radio', name: 'Busted Radio', icon: 'icons/radio', cost: 80, desc: 'Start every run with a random band member.' },
-  { id: 'boat2', name: 'Bass Boat', icon: 'icons/anchor', cost: 150, desc: 'A real aluminium boat. +10 max Guts every run.' },
-  { id: 'boat3', name: 'Party Barge', icon: 'icons/bobber', cost: 300, desc: 'Pontoon, string lights, flamingo. +10 more Guts and Backup Fish rides along.', needs: 'boat2' },
+  { id: 'boat2', name: 'Bass Boat', icon: 'icons/anchor', cost: 150, desc: 'A real aluminium boat. +8 max Guts every run.' },
+  { id: 'boat3', name: 'Party Barge', icon: 'icons/bobber', cost: 300, desc: 'Pontoon, string lights, flamingo. Backup Fish rides along on every run.', needs: 'boat2' },
 ];

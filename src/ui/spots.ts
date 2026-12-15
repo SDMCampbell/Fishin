@@ -4,6 +4,7 @@ import { sfx } from '../audio/sfx';
 import { ENEMIES, LURES, TYPE_INFO } from '../game/data';
 import { Run } from '../game/run';
 import { SHOP, Spot } from '../game/spots';
+export { applySpotBonus } from '../game/spots';
 import { debug } from '../debug';
 import { el } from './lure';
 import { scene } from './scene';
@@ -32,15 +33,6 @@ export function chooseSpot(run: Run, spots: Spot[]): Promise<Spot> {
     (row.firstElementChild as HTMLButtonElement).focus();
     if (debug.automove) window.setTimeout(() => { box.remove(); res(spots[0]); }, 400);
   });
-}
-
-export function applySpotBonus(run: Run, s: Spot): string | null {
-  if (s.kind !== 'fish' || !s.bonus) return null;
-  if (s.bonus === 'clams') { run.player.clams += 8; return '+8 clams'; }
-  if (s.bonus === 'beer') { run.player.items.beer++; return '+1 beer'; }
-  const l = Object.values(LURES)[Math.floor(Math.random() * 4)];
-  run.lure = { id: l.id, casts: l.casts };
-  return `Found a ${l.name}`;
 }
 
 export function openShop(run: Run): Promise<void> {

@@ -1,5 +1,5 @@
 {
-  "current_best": 21,
+  "current_best": 22,
   "versions": [
     {
       "version": 0,
@@ -263,6 +263,18 @@
       "featured": false,
       "note": "Gear button next to mute. Calibration plays 12 banjo notes; the median tap offset (first two ignored) becomes the duel's timing offset, with -/+ nudges. Less shaking turns off screen shake, punch-in zoom and idle bobbing; defaults on when the OS asks for reduced motion. Tested phone and desktop: simulated taps 80 ms late calibrated to +65/+70 ms (timer jitter), settings saved, no errors.",
       "path": "versions/v21/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 22,
+      "cycle": 4,
+      "title": "Rebalanced for boat upgrades",
+      "direction": "balance",
+      "hypothesis": "Teaching the simulator about boat upgrades, spot bonuses and lake events will show whether meta-progression trivialises the game, and tuning will give a first run a real chance (~25-30%) while a fully upgraded boat wins most runs (~70%) without being a sure thing.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Sim now applies boat upgrades (--boat=all|ids), spot bonuses and lake events. Before: fresh 50% at 0.75 skill, full boat 96%; the Party Barge's free Backup Fish alone was +37 points. Changes: zone HP x1.2/1.25/1.1 and damage x1.15/1.2/1.1 for zones 2-4; Bass Boat +8 Guts (was +10); Party Barge just brings Backup Fish (was +10 Guts too); Backup Fish pokes 65% for 2+ (was 75% for 3+), blocks 20% (was 25%). After: fresh 23/28/43% for skill 0.6/0.75/0.9, full boat 66/74%, ~21 min per run, ~90 clams banked per run so the full boat takes about 9 runs. Fixed the playtest scenarios to pick a fishing spot (they had been stuck since v16); fight, stash, talk pass.",
+      "path": "versions/v22/index.html",
       "date": "2026-12-15"
     }
   ]

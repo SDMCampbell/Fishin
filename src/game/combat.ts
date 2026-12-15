@@ -51,8 +51,8 @@ export function newPlayer(): Player {
 }
 
 /** Global tuning knobs per enemy tier (junk, fish people, mutants, Earl). Set from tools/sim.ts runs. */
-export const TIER_HP = [1, 1.15, 1.15, 1];
-export const TIER_DMG = [1, 1.1, 1.12, 1.05];
+export const TIER_HP = [1, 1.2, 1.25, 1.1];
+export const TIER_DMG = [1, 1.15, 1.2, 1.1];
 
 export function newEnemy(key: string, scale = 1): Enemy {
   const def = ENEMIES[key];
@@ -219,7 +219,7 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
   } else {
     const hits: Hit[] = [];
     const mul = TIER_DMG[e.def.tier] * (has(e.statuses, 'pumped') ? 1.5 : 1) * (e.angry ? 1.2 : 1) * (e.phase === 2 ? 1.15 : 1);
-    if (p.allies.includes('backupfish') && roll(0.25, r)) {
+    if (p.allies.includes('backupfish') && roll(0.2, r)) {
       out.push({ k: 'block', who: 'backupfish', move: m });
       tickDown(e.statuses);
       return out;
@@ -255,7 +255,7 @@ export function allyTurn(p: Player, e: Enemy, turn: number, r: Rng = defaultRng)
   for (const a of p.allies) {
     if (e.hp <= 0) break;
     if (a === 'backupfish') {
-      if (roll(0.75, r)) { const d = 3 + Math.floor(turn / 3); e.hp = Math.max(0, e.hp - d); out.push({ k: 'ally', who: a, action: 'poke', amount: d }); }
+      if (roll(0.65, r)) { const d = 2 + Math.floor(turn / 3); e.hp = Math.max(0, e.hp - d); out.push({ k: 'ally', who: a, action: 'poke', amount: d }); }
       else out.push({ k: 'ally', who: a, action: 'miss', amount: 0 });
     } else if (a === 'netdancer') {
       if (!has(e.statuses, 'tangled') && roll(0.3, r)) { add(e.statuses, 'tangled', 1); out.push({ k: 'ally', who: a, action: 'tangle', amount: 0 }); }

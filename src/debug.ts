@@ -1,5 +1,5 @@
 // Test hooks. Enabled with ?test in the URL; used by tools/playtest.cjs.
-export const params = new URLSearchParams(location.search);
+export const params = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
 export const TEST = params.has('test');
 
 export const debug = {
