@@ -36,7 +36,7 @@ if not a.no_snapshot:
     os.makedirs(d, exist_ok=True)
     shutil.copy(os.path.join(root, 'dist', 'index.html'), os.path.join(d, 'index.html'))
 rpc = state['settings']['rounds_per_cycle']
-cycle = math.ceil((a.v - state['run_start_version']) / rpc)
+cycle = math.ceil(a.v / rpc)  # absolute, so run 2 continues at cycle 7
 today = datetime.date.today().isoformat()
 tl['versions'] = [x for x in tl['versions'] if x['version'] != a.v]
 tl['versions'].append({

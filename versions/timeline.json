@@ -1,5 +1,5 @@
 {
-  "current_best": 36,
+  "current_best": 37,
   "versions": [
     {
       "version": 0,
@@ -443,6 +443,18 @@
       "featured": false,
       "note": "Settings has 'Show Marge's tips again', which clears the seen list (checked: list empties, no errors). README covers how to play, run length, dev commands, layout and test flags.",
       "path": "versions/v36/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 37,
+      "cycle": 7,
+      "title": "The lake gets depth: shader water",
+      "direction": "visual: world rendering",
+      "hypothesis": "Replacing the flat gradient water with a small WebGL toon-water shader (wave bands that shrink toward the horizon, a sun glitter column, a wobbly tree-line reflection, horizon haze, slow motion) will turn the lake from a flat slide band into a place with depth.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "New ui/water.ts: one fragment shader, 30 fps, backing store capped at 1.5x DPR, pauses when the tab is hidden, per-zone palettes (gold/dusk/toxic). The SVG lily pads and streaks stay on top; the SVG base fill and CSS sun glint are hidden when WebGL works, and the old SVG water is the fallback. First pass had big blobby strokes near the boat and a scalloped white horizon line; softened both. Checked in all three zones; reel and fight playtests pass.",
+      "path": "versions/v37/index.html",
       "date": "2026-12-15"
     }
   ]

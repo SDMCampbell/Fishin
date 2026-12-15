@@ -620,3 +620,8 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .logo b { display: inline-block; font-weight: inherit; animation: logodrop .6s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.25s + var(--i) * .07s); }
 @keyframes logodrop { from { transform: translateY(-80%) rotate(-12deg); opacity: 0; } }
 #stage.reduce-motion .title .poster, #stage.reduce-motion .lure-glow { animation: none; }
+/* WebGL water (v37) */
+.water-gl { position: absolute; left: 0; top: 186px; width: 1040px; height: 264px; display: block; }
+#stage.gl .water { filter: none !important; }
+#stage.gl .water .art svg > path:nth-of-type(1), #stage.gl .water .art svg > path:nth-of-type(2), #stage.gl .water .art svg > path:nth-of-type(3) { display: none; }
+#stage.gl .sun-glint { display: none; }

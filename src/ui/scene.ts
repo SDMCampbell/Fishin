@@ -1,5 +1,6 @@
 // The first-person lake: layered painted SVGs in a scaled "world", plus the
 // player's arms and effect layers in screen space.
+import { WaterGL } from './water';
 import { settings } from '../settings';
 import { artEl } from '../art';
 
@@ -25,6 +26,7 @@ class Scene {
   screenFx!: HTMLDivElement;
   ui!: HTMLDivElement;
   lineSvg!: SVGSVGElement;
+  water: WaterGL | null = null;
   scale = 1;
   offX = 0;
   offY = 0;
@@ -71,6 +73,8 @@ class Scene {
 
     $('.shore', this.world).appendChild(artEl('bg/shore'));
     $('.water', this.world).appendChild(artEl('bg/water'));
+    this.water = WaterGL.create();
+    if (this.water) { $('.water', this.world).prepend(this.water.canvas); this.stage.classList.add('gl'); this.water.start(); }
     $('.waves.a', this.world).appendChild(artEl('bg/waves', '', true));
     $('.waves.b', this.world).appendChild(artEl('bg/waves', '', true));
     this.setZone('gold');
@@ -89,6 +93,7 @@ class Scene {
     this.offY = H - WORLD_H * this.scale;
     this.world.style.transform = `translate(${this.offX}px, ${this.offY}px) scale(${this.scale})`;
     this.lineSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    this.water?.resize(WORLD_W * this.scale, (WORLD_H - 186) * this.scale);
     this.stage.style.setProperty('--vh', `${H / 100}px`);
   }
 
@@ -108,6 +113,7 @@ class Scene {
     this.sky.appendChild(artEl(`bg/sky-${z}`));
     this.stage.classList.remove('zone-gold', 'zone-dusk', 'zone-toxic');
     this.stage.classList.add(`zone-${z}`);
+    this.water?.setZone(z);
   }
 
   setBoat(n: 1 | 2 | 3): void {
