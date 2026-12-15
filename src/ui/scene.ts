@@ -233,6 +233,33 @@ class Scene {
     el.classList.remove(cls);
   }
 
+  // --- allies -------------------------------------------------------------
+
+  showAllies(ids: string[]): void {
+    this.world.querySelectorAll('.ally').forEach(a => a.remove());
+    ids.forEach((id, i) => {
+      const a = artEl(`allies/${id}`, `ally ally-${id} slot-${i}`, true);
+      a.dataset.ally = id;
+      this.world.insertBefore(a, this.boat);
+    });
+  }
+
+  async allyAnim(id: string, cls: string, ms: number): Promise<void> {
+    const a = this.world.querySelector(`.ally[data-ally="${id}"]`) as HTMLElement | null;
+    if (!a) return;
+    a.classList.remove(cls); void a.offsetWidth; a.classList.add(cls);
+    await wait(ms);
+    a.classList.remove(cls);
+  }
+
+  allyCenter(id: string): [number, number] {
+    const a = this.world.querySelector(`.ally[data-ally="${id}"]`);
+    const sr = this.stage.getBoundingClientRect();
+    if (!a) return [sr.width * 0.3, sr.height * 0.5];
+    const r = a.getBoundingClientRect();
+    return [r.left + r.width / 2 - sr.left, r.top + r.height * 0.3 - sr.top];
+  }
+
   // --- effects ---------------------------------------------------------------
 
   shake(strength: 'small' | 'big' = 'small'): void {

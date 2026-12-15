@@ -34,7 +34,9 @@ export type Ev =
   | { k: 'drink'; heal: number; buzz: number }
   | { k: 'smoke'; nerve: number; cost: number }
   | { k: 'talk'; gift: ItemId | null; success: boolean; reaction: 'liked' | 'hated' | 'meh' | 'none' }
-  | { k: 'phase'; type: EnemyDef['type'] };
+  | { k: 'phase'; type: EnemyDef['type'] }
+  | { k: 'ally'; who: string; action: 'poke' | 'tangle' | 'cheer' | 'heal' | 'slap' | 'miss'; amount: number }
+  | { k: 'block'; who: string; move: EnemyMove };
 
 export function newPlayer(): Player {
   return {
@@ -212,6 +214,11 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
   } else {
     const hits: Hit[] = [];
     const mul = (has(e.statuses, 'pumped') ? 1.5 : 1) * (e.angry ? 1.2 : 1) * (e.phase === 2 ? 1.15 : 1);
+    if (p.allies.includes('backupfish') && roll(0.25, r)) {
+      out.push({ k: 'block', who: 'backupfish', move: m });
+      tickDown(e.statuses);
+      return out;
+    }
     for (let i = 0; i < (m.hits ?? 1); i++) {
       const hit = roll(m.acc ?? 0.9, r);
       const crit = hit && roll(0.05, r);
@@ -228,6 +235,32 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
     out.push(ev);
   }
   tickDown(e.statuses);
+  return out;
+}
+
+export const ALLY_INFO: Record<string, { name: string; desc: string }> = {
+  backupfish: { name: 'Backup Fish', desc: 'Pokes the enemy every turn and sometimes takes a hit for you.' },
+  netdancer: { name: 'The Net Dancer', desc: 'Dances every turn. Sometimes tangles the fish in her nets (it loses a turn), sometimes fires you up (+1 Nerve).' },
+  mermaid: { name: 'The Mermaid', desc: 'Heals 3 Guts every turn and tail-slaps every third turn.' },
+};
+
+/** Allies act after the player, before the enemy. */
+export function allyTurn(p: Player, e: Enemy, turn: number, r: Rng = defaultRng): Ev[] {
+  const out: Ev[] = [];
+  for (const a of p.allies) {
+    if (e.hp <= 0) break;
+    if (a === 'backupfish') {
+      if (roll(0.75, r)) { const d = 3 + Math.floor(turn / 3); e.hp = Math.max(0, e.hp - d); out.push({ k: 'ally', who: a, action: 'poke', amount: d }); }
+      else out.push({ k: 'ally', who: a, action: 'miss', amount: 0 });
+    } else if (a === 'netdancer') {
+      if (!has(e.statuses, 'tangled') && roll(0.3, r)) { add(e.statuses, 'tangled', 1); out.push({ k: 'ally', who: a, action: 'tangle', amount: 0 }); }
+      else if (p.nerve < p.maxNerve && roll(0.4, r)) { p.nerve++; out.push({ k: 'ally', who: a, action: 'cheer', amount: 1 }); }
+    } else if (a === 'mermaid') {
+      const h = Math.min(3, p.maxHp - p.hp);
+      if (h > 0) { p.hp += h; out.push({ k: 'ally', who: a, action: 'heal', amount: h }); }
+      if (turn % 3 === 2) { const d = 9; e.hp = Math.max(0, e.hp - d); out.push({ k: 'ally', who: a, action: 'slap', amount: d }); }
+    }
+  }
   return out;
 }
 

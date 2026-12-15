@@ -41,6 +41,8 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
   const p = run.player;
   const dl = new URLSearchParams(location.search).get('lure');
   const di = new URLSearchParams(location.search).get('band');
+  const da = new URLSearchParams(location.search).get('allies');
+  if (da) run.player.allies = da.split(',');
   if (di) run.instruments = di.split(',') as Run['instruments'];
   if (debug.zone >= 0 && dl && LURES[dl]) run.lure = { id: dl, casts: LURES[dl].casts };
   for (run.zone = debug.zone; run.zone < ZONES.length; run.zone++) {

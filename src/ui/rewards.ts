@@ -23,7 +23,7 @@ export async function chooseReward(run: Run, n = 3): Promise<Reward> {
       const art = artEl(c.art, 'card-art', true);
       b.appendChild(art);
       const extra = c.kind === 'weapon' ? weaponLine(c.id.slice(2)) : '';
-      b.insertAdjacentHTML('beforeend', `<span class="kind">${c.kind === 'weapon' ? 'New weapon' : c.kind === 'rod' ? 'Rod upgrade' : c.kind === 'instrument' ? 'Join the band' : c.kind === 'item' ? 'Supplies' : c.kind === 'lure' ? `Lure &middot; ${c.desc.match(/\d+/)?.[0] ?? ''} casts` : c.kind === 'heal' ? 'Rest' : 'Upgrade'}</span><b>${c.name}</b><span class="desc">${c.desc}</span>${extra}`);
+      b.insertAdjacentHTML('beforeend', `<span class="kind">${c.kind === 'weapon' ? 'New weapon' : c.kind === 'rod' ? 'Rod upgrade' : c.kind === 'ally' ? 'New ally (max 2)' : c.kind === 'instrument' ? 'Join the band' : c.kind === 'item' ? 'Supplies' : c.kind === 'lure' ? `Lure &middot; ${c.desc.match(/\d+/)?.[0] ?? ''} casts` : c.kind === 'heal' ? 'Rest' : 'Upgrade'}</span><b>${c.name}</b><span class="desc">${c.desc}</span>${extra}`);
       b.addEventListener('click', () => res(c));
       row.appendChild(b);
     });

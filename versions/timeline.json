@@ -1,5 +1,5 @@
 {
-  "current_best": 10,
+  "current_best": 11,
   "versions": [
     {
       "version": 0,
@@ -131,6 +131,18 @@
       "featured": true,
       "note": "Washboard, moonshine jug, harmonica and fiddle can join your band from reward cards. Each adds a layer to the banjo duel (scratchy backbeat, jug bass, harmonica chords, fiddle line), bops along on the reel HUD, and gives a perk: bigger hit ring, healing perfects, Nerve from perfects, or nastier perfect reels.",
       "path": "versions/v10/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 11,
+      "cycle": 2,
+      "title": "Allies: Backup Fish, the Net Dancer and the Mermaid",
+      "direction": "content",
+      "hypothesis": "Picking up an ally changes how fights play out, and players can see each ally act at the edge of the fight.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Up to two allies can join from epic reward cards and stand in the water beside your catch. Backup Fish pokes eyes and sometimes takes a hit for you, the Net Dancer can tangle the fish so it loses a turn or fire you up with Nerve, and the Mermaid heals you every turn and tail-slaps.",
+      "path": "versions/v11/index.html",
       "date": "2026-12-15"
     }
   ]

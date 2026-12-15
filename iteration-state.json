@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 10,
-  "strongest_version": 10,
+  "last_completed_version": 11,
+  "strongest_version": 11,
   "in_progress_round": null,
-  "next_round_brief": "v10 strongest. Protect: band layers + perks. Weakness: allies (backup fish, net dancer, mermaid) from the pitch are still missing, and combat is a 1v1 every time. Next: allies as epic reward cards, shown at the screen edges in fights, each acting once per enemy turn (Backup Fish blocks a hit sometimes and pokes, Net Dancer can tangle the fish so it loses a turn, Mermaid heals you and slaps).",
+  "next_round_brief": "v11 strongest. Protect: allies acting visibly. Weakness: balance is unknown across 16 fights; zone 2 and 3 enemies may be impossible or trivial, and the run length is unmeasured. Next: a headless balance simulator using the real combat code (heuristic player, sampled reel scores) to measure win rate, deaths by zone and run time, then tune enemy HP/damage, rewards and the starting kit.",
   "last_cycle_review": "Cycle 1 (v1-v6) built the whole skeleton: banjo duel reeling (v1), first-person typed combat (v2), beer/cig tradeoffs with drunk vision (v3), always-on Talk with gift odds (v4), 3-card rewards (v5) and a zoned run with bosses (v6). Biggest difference: v1's banjo duel and v2's PoV punch feedback; they define the game. Repetitive: every round added another menu layer to the same bottom-left panel. More ambitious next: real swearing audio, lures/instruments/allies so builds diverge, and a balance simulator. Directions tried: core-interaction (v1-v4) and content (v5-v6) plus a visual-style touch in v3; layout was never questioned, so cycle 2 opens with a layout experiment (two-thumb command layout). Foundation: v6.",
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:37:23+00:00"
+  "updated": "2026-12-15T07:40:53+00:00"
 }

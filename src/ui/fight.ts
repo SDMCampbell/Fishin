@@ -2,7 +2,7 @@
 import { sfx } from '../audio/sfx';
 import { ITEMS, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
 import {
-  drink, smoke, talk, talkChance, Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
+  allyTurn, ALLY_INFO, drink, smoke, talk, talkChance, Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
   enemyTurn, reelBonus, typeMult, weaponMoves,
 } from '../game/combat';
 import { pick } from '../game/rng';
@@ -188,6 +188,8 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
   swearJar.count = 0;
   swearJar.onBleep = () => ui.bumpJar();
   ui.renderHud(p);
+  scene.showAllies(p.allies);
+  let turn = 0;
   const bonus = reelBonus(e, reel.score, reel.snapped, opts.fiddle);
   ui.renderPlate(e);
   await scene.setArm(WEAPONS[p.weapon].arm);
@@ -215,6 +217,10 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
       }
       playerTurnEnd(p);
       ui.renderHud(p);
+      if (e.hp <= 0) { result = 'win'; break; }
+      for (const ev of allyTurn(p, e, turn)) await play(ev, p, e);
+      turn++;
+      ui.renderHud(p); ui.renderPlate(e);
       if (e.hp <= 0) { result = 'win'; break; }
     }
     enemyFirst = false;
@@ -258,6 +264,7 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
     await say(pick(def.lines.win), def.voice, { hold: 600 });
   }
   swearJar.onBleep = null;
+  scene.showAllies([]);
   ui.unmount();
   return result;
 }
@@ -406,6 +413,53 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       }
       clearBubble();
       await scene.setArm(WEAPONS[p.weapon].arm);
+      break;
+    }
+    case 'ally': {
+      const name = ALLY_INFO[ev.who].name;
+      const [ax, ay] = scene.allyCenter(ev.who);
+      if (ev.action === 'poke' || ev.action === 'slap') {
+        ui.narrate(ev.action === 'poke' ? `${name} pokes ${def.name} in the eye!` : `${name} tail-slaps ${def.name}!`);
+        await scene.allyAnim(ev.who, 'lunge-ally', 380);
+        sfx.punch(ev.action === 'slap');
+        scene.impact(ex, ey, 'small');
+        scene.setFace('hurt'); scene.enemyAnim('hit', 400);
+        scene.pop(`${ev.amount}`, ex - 30, ey - 20, 'dmg small');
+        ui.renderPlate(e);
+      } else if (ev.action === 'heal') {
+        ui.narrate(`${name} sings you back together.`);
+        scene.allyAnim(ev.who, 'hop', 500); sfx.heal();
+        scene.pop(`+${ev.amount}`, ax, ay - 20, 'heal small');
+        ui.renderHud(p);
+      } else if (ev.action === 'tangle') {
+        ui.narrate(`${name} flings her nets! ${def.name} is <b>tangled</b> and loses a turn.`);
+        await scene.allyAnim(ev.who, 'spin', 700);
+        sfx.whoosh(); scene.enemyAnim('hit', 400);
+        ui.renderPlate(e);
+      } else if (ev.action === 'cheer') {
+        ui.narrate(`${name} shimmies. You feel unstoppable. <b>+1 Nerve</b>.`);
+        await scene.allyAnim(ev.who, 'spin', 700);
+        ui.renderHud(p);
+      } else {
+        ui.narrate(`${name} swings and misses.`);
+        await scene.allyAnim(ev.who, 'hop', 400);
+      }
+      await wait(550);
+      scene.setFace('idle');
+      break;
+    }
+    case 'block': {
+      await say(ev.move.line ?? pick(def.lines.attack), def.voice, { hold: 250 });
+      clearBubble();
+      ui.narrate(`${def.name} uses <b>${ev.move.name}</b>... but <b>Backup Fish</b> takes the hit for you!`);
+      scene.enemyAnim('lunge', 550);
+      await wait(280);
+      scene.allyAnim(ev.who, 'hop', 500);
+      sfx.punch();
+      const [ax, ay] = scene.allyCenter(ev.who);
+      scene.impact(ax, ay);
+      scene.pop('BLOCKED', ax, ay - 30, 'small good');
+      await wait(900);
       break;
     }
     case 'stumble':

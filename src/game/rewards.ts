@@ -1,11 +1,12 @@
 // Post-fight reward cards.
 import { INSTRUMENTS, LURES, WEAPONS } from './data';
+import { ALLY_INFO } from './combat';
 import { Run } from './run';
 import { pick, rng, shuffle, weighted } from './rng';
 
 export type Rarity = 'common' | 'rare' | 'epic';
 export type Reward = {
-  id: string; kind: 'weapon' | 'stat' | 'item' | 'rod' | 'heal' | 'lure' | 'instrument';
+  id: string; kind: 'weapon' | 'stat' | 'item' | 'rod' | 'heal' | 'lure' | 'instrument' | 'ally';
   name: string; desc: string; art: string; rarity: Rarity; weight: number;
   ok?: (r: Run) => boolean; apply: (r: Run) => void; once?: boolean;
 };
@@ -39,6 +40,12 @@ export const INSTRUMENT_REWARDS: Reward[] = INSTRUMENTS.map(i => ({
   apply: (r: Run) => { r.instruments.push(i.id); },
 }));
 
+export const ALLY_REWARDS: Reward[] = Object.entries(ALLY_INFO).map(([id, a]) => ({
+  id: `a-${id}`, kind: 'ally' as const, name: a.name, desc: a.desc, art: `allies/${id}`, rarity: 'epic' as Rarity, weight: 0.55,
+  ok: (r: Run) => !r.player.allies.includes(id) && r.player.allies.length < 2 && (id === 'backupfish' || r.zone >= 1),
+  apply: (r: Run) => { r.player.allies.push(id); },
+}));
+
 export function weaponRewards(r: Run): Reward[] {
   const cur = WEAPONS[r.player.weapon].rank;
   const maxRank = r.zone * 2 + 2;
@@ -51,7 +58,7 @@ export function weaponRewards(r: Run): Reward[] {
 
 /** Three different reward cards. At most one weapon. */
 export function rollRewards(r: Run, n = 3): Reward[] {
-  const pool = [...REWARDS, ...LURE_REWARDS, ...INSTRUMENT_REWARDS].filter(x => (!x.ok || x.ok(r)) && !(x.once && r.taken.includes(x.id)));
+  const pool = [...REWARDS, ...LURE_REWARDS, ...INSTRUMENT_REWARDS, ...ALLY_REWARDS].filter(x => (!x.ok || x.ok(r)) && !(x.once && r.taken.includes(x.id)));
   const out: Reward[] = [];
   const weapons = weaponRewards(r);
   if (weapons.length && rng() < 0.75) out.push(pick(weapons));
