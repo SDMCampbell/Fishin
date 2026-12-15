@@ -410,3 +410,11 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .finder .ft { display: inline-flex; align-items: center; gap: 3px; margin-top: 3px; padding: 2px 8px 2px 3px; border-radius: 99px; background: var(--c); color: var(--ink); font: 800 11px/1.2 var(--body); text-transform: uppercase; border: 2px solid var(--ink); }
 .finder .ft .icon { width: 16px; height: 16px; }
 .finder .fb { display: flex; gap: 10px; }
+.comic { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); pointer-events: none; animation: comic .65s cubic-bezier(.2, 1.6, .4, 1) forwards; z-index: 3; }
+.comic i { position: absolute; left: 50%; top: 50%; width: 180%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--c) 22%, transparent 24%) 0 0 / 12px 12px; -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%); mask: radial-gradient(circle, #000 25%, transparent 68%); opacity: .85; }
+.comic span { position: relative; display: block; font: clamp(26px, 9vh, 58px)/1 var(--display); color: var(--c); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--ink); letter-spacing: .02em; white-space: nowrap; }
+.comic.big span { font-size: clamp(36px, 13vh, 84px); }
+@keyframes comic { 0% { transform: translate(-50%, -50%) rotate(var(--r)) scale(.2); opacity: 0; } 18% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1.18); opacity: 1; } 35% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } 80% { opacity: 1; } 100% { transform: translate(-50%, -60%) rotate(var(--r)) scale(1.05); opacity: 0; } }
+#stage.hitstop .enemy, #stage.hitstop .enemy-art, #stage.hitstop .arm, #stage.hitstop .boat, #stage.hitstop .waves { animation-play-state: paused !important; }
+#stage.punchin #world { transform-origin: 50% 45%; scale: 1.05; transition: scale .06s; }
+#stage #world { transition: filter .5s, scale .2s ease-out; }

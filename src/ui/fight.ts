@@ -14,6 +14,14 @@ import { scene, wait } from './scene';
 
 export type FightResult = 'win' | 'lose' | 'calm';
 
+const WORDS: Record<string, string[]> = {
+  blunt: ['WHAM!', 'BONK!', 'THWACK!', 'POW!', 'KLONK!'],
+  sharp: ['SHNK!', 'SLICE!', 'STAB!', 'SHHK!'],
+  hot: ['FWOOSH!', 'SIZZLE!', 'KA-BOOM!', 'FOOM!'],
+  ouch: ['OOF!', 'SPLAT!', 'SMACK!', 'GLORP!', 'BLAM!'],
+};
+const WORD_COLOR: Record<string, string> = { blunt: '#ffd98a', sharp: '#cfe3f0', hot: '#ff8a5c', ouch: '#ff9a8a' };
+
 const ANIM_MS: Record<string, [number, number]> = { jab: [380, 170], haymaker: [620, 360], swing: [600, 360], shoot: [400, 70], toss: [600, 320] };
 
 class FightUI {
@@ -286,6 +294,8 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
         if (i > 0) await wait(160);
         if (h.hit) {
           sfx.punch(!!m.heavy || h.crit);
+          scene.hitstop(m.heavy || h.crit ? 130 : 80, !!(m.heavy || h.crit));
+          scene.comic(m.id === 'boom' ? 'KA-BOOM!' : pick(WORDS[m.type]), ex - 70 + Math.random() * 40, ey - 50, WORD_COLOR[m.type], !!(m.heavy || h.crit));
           scene.impact(ex + (Math.random() - 0.5) * 60, ey + (Math.random() - 0.5) * 50, m.type);
           scene.setFace('hurt');
           scene.enemyAnim('hit', 450);
@@ -294,6 +304,7 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
           if (h.crit) scene.pop('CRIT!', ex - 60, ey - 70, 'crit small');
         } else {
           sfx.whoosh();
+          scene.comic('WHIFF!', ex + 60, ey - 60, '#e6e0d0');
           scene.enemyAnim('dodge', 450);
           scene.pop('MISS', ex, ey - 40, 'miss');
         }
@@ -323,6 +334,8 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
         if (i > 0) await wait(180);
         if (h.hit) {
           sfx.hurt();
+          scene.hitstop(90);
+          scene.comic(pick(WORDS.ouch), sr.width * 0.38, sr.height * 0.55, WORD_COLOR.ouch, h.crit);
           scene.flash('rgba(200,72,60,.7)');
           scene.shake('big');
           scene.armAnim('recoil', 420);

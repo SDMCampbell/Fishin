@@ -290,6 +290,26 @@ class Scene {
     window.setTimeout(() => p.remove(), 1300);
   }
 
+  /** Comic-book onomatopoeia over a halftone burst. */
+  comic(word: string, x: number, y: number, color: string, big = false): void {
+    const c = document.createElement('div');
+    c.className = `comic ${big ? 'big' : ''}`;
+    c.style.left = `${x}px`; c.style.top = `${y}px`;
+    c.style.setProperty('--c', color);
+    c.style.setProperty('--r', `${Math.round((Math.random() - 0.5) * 24)}deg`);
+    c.innerHTML = `<i></i><span>${word}</span>`;
+    this.screenFx.appendChild(c);
+    window.setTimeout(() => c.remove(), 700);
+  }
+
+  /** Freeze every animation for a beat so hits land. */
+  hitstop(ms = 90, zoom = false): void {
+    this.stage.classList.add('hitstop');
+    if (zoom) this.stage.classList.add('punchin');
+    window.setTimeout(() => this.stage.classList.remove('hitstop'), ms);
+    if (zoom) window.setTimeout(() => this.stage.classList.remove('punchin'), 260);
+  }
+
   /** A comic impact burst at a screen point. */
   impact(x: number, y: number, cls = ''): void {
     const b = document.createElement('div');

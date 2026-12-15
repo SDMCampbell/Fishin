@@ -1,5 +1,5 @@
 {
-  "current_best": 13,
+  "current_best": 14,
   "versions": [
     {
       "version": 0,
@@ -167,6 +167,18 @@
       "featured": true,
       "note": "Between runs you land at Marge's Bait & Tackle. She keeps your gear for the bar tab (and half your clams), but the boat is in your name, so boat upgrades stay forever: cooler, ashtray, tackle box, rod rack, fish finder (see the catch and move spots), radio, and two new boats (Bass Boat, Party Barge) that change the view over the bow. Saved on the device.",
       "path": "versions/v13/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 14,
+      "cycle": 3,
+      "title": "Comic-book hits: WHAM, hitstop and punch-in",
+      "direction": "visual-style",
+      "hypothesis": "First-person moves feel fully animated and weighty when every hit freezes for a beat, punches the camera in, and slaps a typed onomatopoeia on screen.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Hits now land like a comic panel: a split-second freeze, a camera punch-in on heavy hits and crits, halftone bursts and words keyed to the attack type (WHAM and BONK for blunt, SHNK for sharp, FWOOSH for hot). Getting hit gives OOF and SPLAT; misses get WHIFF.",
+      "path": "versions/v14/index.html",
       "date": "2026-12-15"
     }
   ]
