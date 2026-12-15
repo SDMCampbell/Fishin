@@ -915,3 +915,21 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 @keyframes pc-in { from { transform: translate(-50%, 60vh) rotate(14deg); } to { transform: translate(-50%, -50%) rotate(-3deg); } }
 @keyframes pc-out { to { transform: translate(-30%, -90vh) rotate(-16deg); } }
 #stage.reduce-motion .postcard, #stage.reduce-motion .postcard.out { animation: none; }
+
+/* v64: getting hurt slaps red paint into the corners; low guts = a heartbeat at the edges */
+.hurt-edge { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 72% 80% at 50% 45%, transparent 50%, rgba(220, 50, 45, .42) 74%, rgba(170, 20, 30, .8)); animation: he-fade .75s ease-out forwards; }
+.hurt-edge span { position: absolute; width: clamp(110px, 34vh, 220px); aspect-ratio: 1.2; --sp: #b8352e; --sp2: #e0604f; }
+.hurt-edge.big span { width: clamp(140px, 44vh, 290px); }
+.hurt-edge svg { width: 100%; height: 100%; overflow: visible; }
+.hurt-edge .he-tl { left: 0; top: 0; transform: translate(-56%, -56%) rotate(20deg); }
+.hurt-edge .he-tr { right: 0; top: 0; transform: translate(56%, -56%) rotate(-30deg); }
+.hurt-edge .he-bl { left: 0; bottom: 0; transform: translate(-56%, 56%) rotate(160deg); }
+.hurt-edge .he-br { right: 0; bottom: 0; transform: translate(56%, 56%) rotate(-140deg); }
+.hurt-edge span svg { animation: he-slap .3s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes he-slap { from { transform: scale(.3); } to { transform: scale(1); } }
+@keyframes he-fade { 0%, 55% { opacity: .92; } 100% { opacity: 0; } }
+.vignette::after { content: ''; position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 70% 78% at 50% 45%, transparent 42%, rgba(215, 40, 40, .45) 68%, rgba(160, 14, 26, .92)); transition: opacity .5s; pointer-events: none; }
+#stage[data-low="1"] .vignette::after { opacity: .7; animation: heartbeat 1.15s ease-in-out infinite; }
+@keyframes heartbeat { 0% { opacity: .55; } 12% { opacity: 1; } 24% { opacity: .65; } 36% { opacity: .95; } 60%, 100% { opacity: .55; } }
+#stage.reduce-motion[data-low="1"] .vignette::after { animation: none; opacity: .7; }
+#stage.reduce-motion .hurt-edge span svg { animation: none; }

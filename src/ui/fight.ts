@@ -48,7 +48,7 @@ class FightUI {
     this.narr = this.root.querySelector('.narr')!;
   }
 
-  unmount(): void { this.root.remove(); clearBubble(); }
+  unmount(): void { this.root.remove(); clearBubble(); delete scene.stage.dataset.low; }
 
   renderHud(p: Player): void {
     const pct = Math.round((p.hp / p.maxHp) * 100);
@@ -59,6 +59,7 @@ class FightUI {
       <div class="row">${icon('cigs')}<b>NERVE</b><div class="pips">${pips}</div></div>`;
     const lvl = Math.min(4, Math.floor(p.buzz / 25));
     scene.stage.dataset.drunk = String(lvl);
+    if (pct < 30 && p.hp > 0) scene.stage.dataset.low = '1'; else delete scene.stage.dataset.low;
   }
 
   renderPlate(e: Enemy): void {
@@ -375,10 +376,11 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
           buzz('hurt');
           scene.hitstop(90);
           scene.comic(pick(WORDS.ouch), sr.width * 0.38, sr.height * 0.55, WORD_COLOR.ouch, h.crit);
-          scene.flash('rgba(200,72,60,.7)');
+          scene.flash('rgba(200,72,60,.45)');
+          scene.hurtEdge(h.crit);
           scene.shake('big');
           scene.armAnim('recoil', 420);
-          scene.pop(`-${h.dmg}`, sr.width * 0.5, sr.height * 0.62, 'dmg bad');
+          scene.pop(`-${h.dmg}`, sr.width * 0.5, sr.height * 0.76, 'dmg bad');
         } else {
           sfx.whoosh();
           scene.pop('DODGED', sr.width * 0.5, sr.height * 0.6, 'miss');

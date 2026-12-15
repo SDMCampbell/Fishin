@@ -359,6 +359,15 @@ class Scene {
     window.setTimeout(() => f.remove(), ms + 50);
   }
 
+  /** Red paint slapped into the screen corners when you get hit. */
+  hurtEdge(big = false): void {
+    const h = document.createElement('div');
+    h.className = `hurt-edge ${big ? 'big' : ''}`;
+    h.innerHTML = ['tl', 'tr', 'bl', 'br'].map(c => `<span class="he-${c}">${splatSvg()}</span>`).join('');
+    this.screenFx.appendChild(h);
+    window.setTimeout(() => h.remove(), 760);
+  }
+
   /** Floating text at a screen position (px relative to the stage). */
   pop(text: string, x: number, y: number, cls = ''): void {
     const p = document.createElement('div');
