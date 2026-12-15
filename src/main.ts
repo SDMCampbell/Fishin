@@ -5,7 +5,8 @@ import { pick } from './game/rng';
 import { applyUpgrades, newRun, Run } from './game/run';
 import { loadSave, Save, writeSave } from './game/save';
 import { applyBoat, showShack } from './ui/shack';
-import { ENEMIES, TYPE_INFO } from './game/data';
+import { applySpotBonus, chooseSpot, openShop } from './ui/spots';
+import { rollSpots } from './game/spots';
 import { breather } from './game/combat';
 import { catchScale, ZONES } from './game/zones';
 import { LURES } from './game/data';
@@ -38,28 +39,6 @@ async function zoneIntro(run: Run): Promise<void> {
   sfx.fanfare();
   await wait(2400);
   b.remove();
-}
-
-/** Fish finder: see the catch before casting, and move spots once per zone. */
-async function finder(run: Run, key: string, pool: string[]): Promise<string> {
-  for (;;) {
-    const d = ENEMIES[key]; const t = TYPE_INFO[d.type];
-    const box = el('div', 'finder', `<div class="screen">${icon('finder')}<div><small>Fish finder</small><b>${d.name}</b><span class="ft" style="--c:${t.color}">${icon(t.icon)}${t.label}</span></div></div>
-      <div class="fb"><button class="btn" data-cast type="button">Fish here</button><button class="btn teal" data-move type="button" ${run.recasts ? '' : 'disabled'}>Move spot (${run.recasts})</button></div>`);
-    scene.ui.appendChild(box);
-    (box.querySelector('[data-cast]') as HTMLButtonElement).focus();
-    const move = await new Promise<boolean>(res => {
-      box.querySelector('[data-cast]')!.addEventListener('click', () => res(false));
-      box.querySelector('[data-move]')!.addEventListener('click', () => res(true));
-      if (debug.automove) window.setTimeout(() => res(false), 300);
-    });
-    box.remove();
-    if (!move) return key;
-    run.recasts--;
-    sfx.whoosh();
-    const others = pool.filter(k => k !== key);
-    key = pick(others.length ? others : pool);
-  }
 }
 
 async function earlIntro(): Promise<void> {
@@ -99,8 +78,20 @@ async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
     for (run.fightInZone = 0; run.fightInZone <= z.catches; run.fightInZone++) {
       const boss = run.fightInZone === z.catches;
       let key = boss ? z.boss : pick(z.pool);
-      if (run.fightInZone === 0) run.recasts = 1;
-      if (run.finder && !boss) key = await finder(run, key, z.pool);
+      if (run.fightInZone === 0) run.shopUsed = false;
+      if (!boss) {
+        let spot = await chooseSpot(run, rollSpots(run, z.pool, !run.shopUsed && run.fightInZone > 0));
+        if (spot.kind === 'shop') {
+          run.shopUsed = true;
+          await openShop(run);
+          spot = await chooseSpot(run, rollSpots(run, z.pool, false));
+        }
+        if (spot.kind === 'fish') {
+          key = spot.key;
+          const got = applySpotBonus(run, spot);
+          if (got) { scene.pop(got, scene.stage.clientWidth / 2, scene.stage.clientHeight * 0.3, 'small heal'); sfx.coin(); }
+        }
+      }
       const c = chip(run, boss);
       const inst = new Set(run.instruments);
       const r = await runLure({ tier: boss ? Math.min(2, z.tier + 1) : z.tier, windowMul: run.rodWindow * (inst.has('washboard') ? 1.15 : 1), exchanges: boss ? 4 : 3, layers: inst });
@@ -164,4 +155,5 @@ async function main(): Promise<void> {
 }
 
 expose('scene', scene);
+expose('shop', () => { const r = newRun(); r.player.clams = 30; r.player.hp = 20; return openShop(r); });
 main();

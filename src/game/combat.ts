@@ -50,9 +50,13 @@ export function newPlayer(): Player {
   };
 }
 
+/** Global tuning knobs per enemy tier (junk, fish people, mutants, Earl). Set from tools/sim.ts runs. */
+export const TIER_HP = [1, 1.15, 1.15, 1];
+export const TIER_DMG = [1, 1.1, 1.12, 1.05];
+
 export function newEnemy(key: string, scale = 1): Enemy {
   const def = ENEMIES[key];
-  const hp = Math.round(def.hp * scale);
+  const hp = Math.round(def.hp * scale * TIER_HP[def.tier]);
   return { def, hp, maxHp: hp, statuses: [], type: def.type, phase: 1, angry: false };
 }
 
@@ -214,7 +218,7 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
     out.push({ k: 'ebuff', move: m, kind: m.buff });
   } else {
     const hits: Hit[] = [];
-    const mul = (has(e.statuses, 'pumped') ? 1.5 : 1) * (e.angry ? 1.2 : 1) * (e.phase === 2 ? 1.15 : 1);
+    const mul = TIER_DMG[e.def.tier] * (has(e.statuses, 'pumped') ? 1.5 : 1) * (e.angry ? 1.2 : 1) * (e.phase === 2 ? 1.15 : 1);
     if (p.allies.includes('backupfish') && roll(0.25, r)) {
       out.push({ k: 'block', who: 'backupfish', move: m });
       tickDown(e.statuses);

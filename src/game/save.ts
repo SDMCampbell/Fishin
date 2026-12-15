@@ -21,7 +21,7 @@ export const BOAT_UPGRADES: BoatUpgrade[] = [
   { id: 'ashtray', name: 'Clamshell Ashtray', icon: 'icons/ashtray', cost: 40, desc: 'Start with 2 extra cigs. Smoke breaks cost 1 Guts instead of 2.' },
   { id: 'tackle', name: 'Tackle Box', icon: 'icons/lure-spoon', cost: 50, desc: 'Start every run with a random lure.' },
   { id: 'rack', name: 'Rod Rack', icon: 'icons/rod', cost: 70, desc: 'Your rod starts with a Bigger Bobber: hit ring +25%.' },
-  { id: 'finder', name: 'Fish Finder', icon: 'icons/finder', cost: 60, desc: 'See what is biting before you reel, and re-cast once per zone.' },
+  { id: 'finder', name: 'Fish Finder', icon: 'icons/finder', cost: 60, desc: 'Fishing spots show exactly what is biting, and you get a third spot to pick from.' },
   { id: 'radio', name: 'Busted Radio', icon: 'icons/radio', cost: 80, desc: 'Start every run with a random band member.' },
   { id: 'boat2', name: 'Bass Boat', icon: 'icons/anchor', cost: 150, desc: 'A real aluminium boat. +10 max Guts every run.' },
   { id: 'boat3', name: 'Party Barge', icon: 'icons/bobber', cost: 300, desc: 'Pontoon, string lights, flamingo. +10 more Guts and Backup Fish rides along.', needs: 'boat2' },

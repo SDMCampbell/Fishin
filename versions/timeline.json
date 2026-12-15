@@ -1,5 +1,5 @@
 {
-  "current_best": 15,
+  "current_best": 16,
   "versions": [
     {
       "version": 0,
@@ -191,6 +191,18 @@
       "featured": true,
       "note": "Earl's Hole goes dark, letterbox bars slide in, thunder rolls and the cover fish himself rises out of the water with his lure glowing, under a title card. At half health he starts sweating slime and swearing about it, and beating him rains confetti. Bleeped words also stay glued to their suffixes now (BLEEP-ing never splits across lines).",
       "path": "versions/v15/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 16,
+      "cycle": 3,
+      "title": "Choose where to fish (and a bait shop dock)",
+      "direction": "core-interaction",
+      "hypothesis": "Players make a meaningful routing choice before each catch, picking spots whose fish types suit their weapon, and can spend clams at a bait shop dock once per zone.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Before each catch you pick a fishing spot: Rocky Point (crunchy things), Weedy Cove (squishy), Muddy Bank (slimy), sometimes with a floating beer, clams or a snagged lure. Once per zone a Bait Shop Dock sells beer, cigs, lures and a nap. The Fish Finder upgrade now shows exactly what's biting and adds a third spot. Picking good matchups made runs much easier, so fish people and mutants got about 15% tougher (simulated win rate ~44% for a decent player).",
+      "path": "versions/v16/index.html",
       "date": "2026-12-15"
     }
   ]

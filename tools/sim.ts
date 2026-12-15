@@ -9,6 +9,8 @@ import { rollRewards } from '../src/game/rewards';
 import { mulberry32, pick, setRng, rng } from '../src/game/rng';
 import { newRun, Run } from '../src/game/run';
 import { catchScale, ZONES } from '../src/game/zones';
+import { rollSpots, SHOP } from '../src/game/spots';
+import { MOVES, CHART } from '../src/game/data';
 
 const RUNS = Number(process.argv[2] ?? 400);
 const SKILL = Number(process.argv[3] ?? 0.75);
@@ -98,7 +100,22 @@ function simRun(seed: number) {
     seconds += 4;
     for (run.fightInZone = 0; run.fightInZone <= z.catches; run.fightInZone++) {
       const boss = run.fightInZone === z.catches;
-      const key = boss ? z.boss : pick(z.pool);
+      let key = boss ? z.boss : pick(z.pool);
+      if (run.fightInZone === 0) run.shopUsed = false;
+      if (!boss) {
+        const spots = rollSpots(run, z.pool, !run.shopUsed && run.fightInZone > 0);
+        const shop = spots.find(s => s.kind === 'shop');
+        if (shop && p.clams >= 12 && p.hp < p.maxHp * 0.6) {
+          run.shopUsed = true;
+          for (const it of [SHOP[3], SHOP[0], SHOP[0], SHOP[1]]) if (p.clams >= it.cost && (!it.ok || it.ok(run))) { p.clams -= it.cost; it.buy(run); }
+          seconds += 15;
+        }
+        const fishSpots = spots.filter(s => s.kind === 'fish') as Extract<(typeof spots)[number], { kind: 'fish' }>[];
+        const val = (t: string) => Math.max(...WEAPONS[p.weapon].moves.map(m => CHART[MOVES[m].type][t as 'crunchy']));
+        fishSpots.sort((a, b) => val(b.type) - val(a.type));
+        key = fishSpots[0].key;
+        seconds += 4;
+      }
       const inst = new Set(run.instruments);
       const tier = boss ? Math.min(2, z.tier + 1) : z.tier;
       const bpm = 96 + tier * 14;

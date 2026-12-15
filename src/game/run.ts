@@ -13,11 +13,11 @@ export type Run = {
   talked: number;
   taken: string[];        // reward ids taken (for one-offs)
   finder: boolean;
-  recasts: number;
+  shopUsed: boolean;
 };
 
 export function newRun(): Run {
-  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lure: null, instruments: [], caught: 0, talked: 0, taken: [], finder: false, recasts: 0 };
+  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lure: null, instruments: [], caught: 0, talked: 0, taken: [], finder: false, shopUsed: false };
 }
 
 import { INSTRUMENTS, LURES } from './data';
