@@ -1,5 +1,5 @@
 {
-  "current_best": 42,
+  "current_best": 43,
   "versions": [
     {
       "version": 0,
@@ -515,6 +515,18 @@
       "featured": true,
       "note": "Before/after vs v36: the water has depth and the frame has a light source. Fixed the haze washing out the shore cabins by narrowing it to a band at the horizon. Perf: v38's stack of full-screen layers dropped 4x-throttled frames from 16.7 to 33 ms. I merged grade+vignette+grain into one normal-blend layer, removed the blend modes, shrank the haze box and froze the ray rotation (the main cost), and frames are back to 16.7 ms median (GL 16.7/50 p95). Dusk water horizon toned down, and each zone's glitter column now sits under its sun or moon.",
       "path": "versions/v42/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 43,
+      "cycle": 8,
+      "title": "Wood planks, paper signs, comic bubbles",
+      "direction": "UI materials",
+      "hypothesis": "Replacing the dark translucent pill panels with physical materials (a nailed plank HUD, a paper enemy sign hanging on ropes, a taped paper narration strip, grain-textured hand-hung buttons and a comic speech bubble with a tail) will make the fight read as a game, not a slide.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "CSS-only materials (shared --wood/--paper/--grain tokens). The opaque paper plate hid the enemy's head on phones, so plates are now compact under 500px height (subtitle inline, smaller pill). Nails on the small menu-title sign read as colons, so it uses unnailed wood. Fight playtest is clean on phone and desktop; text stays legible (ink on paper, cream with ink shadow on wood).",
+      "path": "versions/v43/index.html",
       "date": "2026-12-15"
     }
   ]

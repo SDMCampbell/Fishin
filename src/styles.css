@@ -673,3 +673,57 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .dragonfly .body { stroke: #2b6d7a; stroke-width: 3; stroke-linecap: round; fill: #2b6d7a; }
 @keyframes flutter { from { scale: 1 1; } to { scale: 1 .55; } }
 #stage.reduce-motion .motes i { animation: none; opacity: .6; }
+/* --- v43 materials: wood planks, paper signs, comic bubbles ---------------- */
+:root {
+  --grain: repeating-linear-gradient(177deg, transparent 0 6px, rgba(40, 18, 8, .2) 6px 8px, transparent 8px 13px, rgba(255, 220, 170, .08) 13px 14px);
+  --knots: radial-gradient(ellipse 14px 5px at 72% 40%, rgba(40, 18, 8, .35) 40%, transparent 70%), radial-gradient(ellipse 10px 4px at 22% 78%, rgba(40, 18, 8, .3) 40%, transparent 70%);
+  --nails: radial-gradient(circle at 9px 9px, #efe6cf 0 2px, #4a3a33 2.5px 3.6px, transparent 4px), radial-gradient(circle at calc(100% - 9px) 9px, #efe6cf 0 2px, #4a3a33 2.5px 3.6px, transparent 4px), radial-gradient(circle at 9px calc(100% - 9px), #efe6cf 0 2px, #4a3a33 2.5px 3.6px, transparent 4px), radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #efe6cf 0 2px, #4a3a33 2.5px 3.6px, transparent 4px);
+  --wood-plain: var(--knots), var(--grain), linear-gradient(#9a643c, #7d4c2c 55%, #613a21);
+  --wood: var(--nails), var(--wood-plain);
+  --paper: radial-gradient(ellipse at 80% 20%, rgba(180, 120, 60, .16), transparent 45%), radial-gradient(ellipse at 10% 90%, rgba(180, 120, 60, .2), transparent 40%), linear-gradient(#fbf0d2, #f1dfb4);
+}
+/* HUD: three nailed planks, one per stat */
+.hud { background: var(--wood); border-radius: 6px 10px 7px 12px; padding: 10px 16px 10px 14px; box-shadow: inset 0 2px 0 rgba(255, 220, 170, .25), inset 0 -3px 0 rgba(30, 12, 4, .35), 0 5px 0 rgba(20, 10, 6, .45); text-shadow: 0 2px 0 var(--ink); rotate: -.6deg; }
+.hud .row + .row { border-top: 2px solid rgba(30, 12, 4, .55); box-shadow: 0 -1px 0 rgba(255, 220, 170, .14); padding-top: 6px; }
+.hud .bar { border-width: 2.5px; box-shadow: inset 0 2px 0 rgba(0, 0, 0, .5); }
+.hud .bar > i { box-shadow: inset 0 3px 0 rgba(255, 255, 255, .35); }
+/* Enemy plate: a paper sign hanging from two ropes */
+.plate { background: var(--paper); color: var(--ink); border-radius: 4px 8px 5px 10px; padding: 8px 16px 10px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5), 0 6px 0 rgba(20, 10, 6, .4); rotate: .8deg; overflow: visible; }
+.plate::before, .plate::after { content: ''; position: absolute; top: -40px; width: 5px; height: 44px; background: repeating-linear-gradient(160deg, #d9b47a 0 4px, #a57a45 4px 7px); border: 1.5px solid var(--ink); border-radius: 3px; }
+.plate::before { left: 18%; rotate: 4deg; }
+.plate::after { right: 18%; rotate: -4deg; }
+.plate .name { color: #8a2f20; -webkit-text-stroke: 0; text-shadow: 0 2px 0 rgba(255, 255, 255, .6); }
+.plate .name small { color: var(--ink); opacity: .75; font-style: italic; }
+.plate .intent { color: var(--ink); border-top: 2px dashed rgba(44, 34, 43, .3); padding-top: 4px; justify-content: center; }
+.plate .intent em { color: #8a2f20; }
+.plate .intent.heavy em { color: #b3261e; }
+.plate .intent.heal em { color: #2f7a2f; }
+.plate .intent.calm em { color: #4a5a60; }
+.plate .intent.buff em { color: #9a6a00; }
+/* Narration: a scrap of paper taped to the screen */
+.narr { background: var(--paper); border-radius: 3px 6px 4px 7px; rotate: -.5deg; box-shadow: 0 5px 0 rgba(20, 10, 6, .4); overflow: visible; }
+.narr::before { content: ''; position: absolute; left: 50%; top: -11px; width: 74px; height: 20px; margin-left: -37px; background: rgba(240, 225, 180, .78); border-left: 2px dashed rgba(0, 0, 0, .12); border-right: 2px dashed rgba(0, 0, 0, .12); rotate: -3deg; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+/* Menu buttons: painted boards, each hung at its own little angle */
+.btn { background-image: var(--grain), linear-gradient(#ffe2a8, var(--sand) 55%, #e0a960); background-blend-mode: multiply, normal; }
+.btn.teal { background-image: var(--grain), linear-gradient(#a8d8cf, #6f9e95 55%, #4a8a90); }
+.btn.red { background-image: var(--grain), linear-gradient(#f0a090, #d9737a 55%, #c8483c); }
+.btn.ghost { background-image: var(--grain), linear-gradient(#5a3a2a, #3e2a22); }
+.menu .btn:nth-child(3n+1) { rotate: -.8deg; }
+.menu .btn:nth-child(3n+2) { rotate: .6deg; }
+.menu .btn:nth-child(3n) { rotate: -.3deg; }
+.menu-title { display: inline-block; padding: 4px 12px 3px; background: var(--wood-plain); border: 2.5px solid var(--ink); border-radius: 4px 7px 4px 6px; color: var(--cream); rotate: -1.5deg; box-shadow: 0 3px 0 rgba(20, 10, 6, .4); }
+/* Speech: a comic bubble with a tail that points back at the speaker */
+.bubble { border-radius: 22px 26px 24px 20px / 20px 22px 26px 24px; padding: 12px 18px; overflow: visible; background: radial-gradient(ellipse at 30% 20%, #fff, #fffaf0 60%, #f3e8cf); }
+.bubble::before, .bubble::after { content: ''; position: absolute; left: 10px; bottom: -22px; width: 30px; height: 24px; clip-path: polygon(0 100%, 30% 0, 100% 0); }
+.bubble::before { background: var(--ink); }
+.bubble::after { left: 14px; bottom: -15px; width: 22px; height: 17px; background: #f6edd6; }
+.bubble.mutter::before, .bubble.mutter::after { display: none; }
+@media (max-height: 500px) {
+  .plate { padding: 5px 12px 6px; }
+  .plate .name small { display: inline; margin-left: .45em; font-size: 10px; }
+  .plate .bar.ehp { margin-top: 3px; height: 10px; }
+  .plate .type { margin-top: 3px; padding: 2px 6px 2px 3px; font-size: 10px; }
+  .plate .type .icon { width: 14px; height: 14px; }
+  .plate .intent { margin-top: 3px; padding-top: 2px; }
+  .plate::before, .plate::after { top: -30px; height: 34px; }
+}
