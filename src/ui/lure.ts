@@ -18,7 +18,7 @@ export type LureOpts = {
   bpm?: number;
 };
 
-type Note = { t: number; midi: number; kind: 'call' | 'resp'; el: HTMLDivElement; judged: boolean };
+type Note = { t: number; midi: number; kind: 'call' | 'resp'; el: HTMLDivElement; judged: boolean; off?: boolean };
 
 const PICK = (fill: string) => `<svg viewBox="-24 -24 48 48"><path d="M0 21C-6 14-19 -2-18-11C-17-19-8-21 0-21C8-21 17-19 18-11C19-2 6 14 0 21Z" fill="${fill}" stroke="#2c222b" stroke-width="4" stroke-linejoin="round"/><path d="M-10-12C-8-16-2-17 3-16" fill="none" stroke="#fff1c9" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>`;
 const BOBBER = `<svg viewBox="-16 -22 32 40"><path d="M0-21V-9" stroke="#2c222b" stroke-width="3"/><circle r="12" fill="#f1ead8" stroke="#2c222b" stroke-width="3.5"/><path d="M-12 0A12 12 0 0 1 12 0Z" fill="#c8483c" stroke="#2c222b" stroke-width="3"/><circle cx="-5" cy="-5" r="3" fill="#fff" opacity=".7"/></svg>`;
@@ -193,7 +193,10 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
   }
   const progBar = hud.querySelector('.prog i') as HTMLElement;
   const tensBar = hud.querySelector('.tension i') as HTMLElement;
-  const laneW = () => lane.clientWidth;
+  // lane width is cached (ResizeObserver) so the per-frame loop never forces a layout
+  let laneWidth = 0;
+  const laneW = () => laneWidth || (laneWidth = lane.clientWidth);
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { laneWidth = lane.clientWidth; sizeZone(); }) : null;
   const zoneX = () => Math.max(46, laneW() * 0.12);
   const sizeZone = () => {
     const px = (GOOD / travel) * (laneW() - zoneX()) * 2;
@@ -202,6 +205,7 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
     zone.style.left = `${zoneX()}px`;
   };
   sizeZone();
+  ro?.observe(lane);
 
   // audio bus for this duel so a snapped line cuts the band
   const c = audio();
@@ -302,12 +306,15 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
   await new Promise<void>(res => {
     const frame = () => {
       const now = performance.now();
-      const zx = zoneX();
-      const span = laneW() - zx;
+      // read layout once per frame; reading it between style writes forced a relayout per note
+      const W = laneW();
+      const zx = Math.max(46, W * 0.12);
+      const span = W - zx;
       for (const n of notes) {
         const x = zx + ((n.t - now) / travel) * span;
-        if (x > laneW() + 60) { n.el.style.transform = 'translateX(-9999px)'; continue; }
-        n.el.style.transform = `translateX(${x}px)`;
+        const off = x > W + 60 || (x < -80 && n.judged);
+        if (off !== n.off) { n.off = off; n.el.style.display = off ? 'none' : ''; }
+        if (!off) n.el.style.transform = `translateX(${x.toFixed(1)}px)`;
         if (n.midi >= 0 && n.kind === 'call' && !n.judged && now >= n.t) { n.judged = true; n.el.classList.add('done'); }
         if (n.kind === 'resp' && !n.judged) {
           if (debug.autoplay === 'perfect' && now >= n.t) judge(n, 0);
@@ -329,6 +336,7 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
     requestAnimationFrame(frame);
   });
   offTap();
+  ro?.disconnect();
 
   if (snapped && bus && c) {
     bus.gain.setTargetAtTime(0, c.currentTime, 0.03);

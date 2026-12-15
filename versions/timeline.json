@@ -1,5 +1,5 @@
 {
-  "current_best": 22,
+  "current_best": 23,
   "versions": [
     {
       "version": 0,
@@ -275,6 +275,18 @@
       "featured": false,
       "note": "Sim now applies boat upgrades (--boat=all|ids), spot bonuses and lake events. Before: fresh 50% at 0.75 skill, full boat 96%; the Party Barge's free Backup Fish alone was +37 points. Changes: zone HP x1.2/1.25/1.1 and damage x1.15/1.2/1.1 for zones 2-4; Bass Boat +8 Guts (was +10); Party Barge just brings Backup Fish (was +10 Guts too); Backup Fish pokes 65% for 2+ (was 75% for 3+), blocks 20% (was 25%). After: fresh 23/28/43% for skill 0.6/0.75/0.9, full boat 66/74%, ~21 min per run, ~90 clams banked per run so the full boat takes about 9 runs. Fixed the playtest scenarios to pick a fishing spot (they had been stuck since v16); fight, stash, talk pass.",
       "path": "versions/v22/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 23,
+      "cycle": 4,
+      "title": "Smoother banjo duel on slow phones",
+      "direction": "performance",
+      "hypothesis": "Profiling the duel and fights with 4-6x CPU throttling at phone resolution will find any per-frame waste that could make picks stutter on a mid-range phone, which would wreck rhythm timing.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Measured with Chrome tracing at 6x CPU throttle, 844x390 at 3x pixel density. The duel loop read the lane width after writing each pick's position, forcing a style/layout pass per pick per frame (style recalc grew to 29% of main-thread time). Now the width is cached with a ResizeObserver and off-screen picks are skipped: style 8-29% -> 9-13%, frames hold ~55 fps at 6x throttle (60 fps at 4x). No SVG filters in the art; the remaining long tasks (~25 ms unthrottled) are enemy art being inserted at reveal. Reel playtest passes on phone and desktop.",
+      "path": "versions/v23/index.html",
       "date": "2026-12-15"
     }
   ]
