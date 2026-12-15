@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 16,
-  "strongest_version": 16,
+  "last_completed_version": 17,
+  "strongest_version": 17,
   "in_progress_round": null,
-  "next_round_brief": "v16 strongest. Protect: spot choice + shop. Weakness: no random events; every stop is a fight or a shop, and nothing surprising happens on the water. Next: rare lake events between catches (message in a bottle, Marge on the radio, a drunk duck, a floating cooler, a suspicious guy in a canoe selling stuff), each a quick choice with a funny outcome.",
+  "next_round_brief": "v17 strongest. Protect: spots, shop, lake events. Weakness: a first-time player is dropped into the rhythm duel with no explanation of fish lick vs. your answer, or what Talk/Stash do. Next: light onboarding on the first run (Marge on the radio walks you through the first cast and first fight in 3-4 short bubbles, skippable, never again after).",
   "last_cycle_review": "Cycle 2 (v7-v12): the layout experiment (two-thumb menu, v7) lost clearly; content rounds added nonstop bleeped mutters with a swear jar (v8), lures (v9), band instruments (v10) and allies (v11), and v12 added a run simulator that exposed a 5% win rate and fixed it to ~34% for a decent player. Biggest difference: v12's balance pass (the game went from nearly unwinnable to fair) and v11's allies (fights look different). Repetitive: four reward-pool additions in a row. More ambitious next: meta-progression between runs (Marge's Bait Shack, boat upgrades with new boats), and a visual-style/feel experiment on the fight presentation. Directions: layout, content, performance. Foundation: v12.",
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:54:50+00:00"
+  "updated": "2026-12-15T08:02:39+00:00"
 }

@@ -7,6 +7,8 @@ import { loadSave, Save, writeSave } from './game/save';
 import { applyBoat, showShack } from './ui/shack';
 import { applySpotBonus, chooseSpot, openShop } from './ui/spots';
 import { rollSpots } from './game/spots';
+import { EVENTS, rollEvent } from './game/events';
+import { playEvent } from './ui/events';
 import { breather } from './game/combat';
 import { catchScale, ZONES } from './game/zones';
 import { LURES } from './game/data';
@@ -116,6 +118,8 @@ async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
       const h = breather(p);
       if (h > 0) { const [x, y] = [scene.stage.clientWidth / 2, scene.stage.clientHeight * 0.45]; scene.pop(`+${h} GUTS: half a cooler sandwich`, x, y, 'heal small'); sfx.heal(); await wait(900); }
       await chooseReward(run, lure === 'stink' ? 4 : 3);
+      const lakeEv = run.fightInZone < z.catches - 1 ? rollEvent(run, run.events) : null;
+      if (lakeEv) { run.events.push(lakeEv.id); await playEvent(run, lakeEv); }
       await scene.setArm('rod');
     }
   }
@@ -155,5 +159,6 @@ async function main(): Promise<void> {
 }
 
 expose('scene', scene);
+expose('event', (id: string) => { const r = newRun(); r.player.clams = 30; return playEvent(r, EVENTS.find(e => e.id === id)!); });
 expose('shop', () => { const r = newRun(); r.player.clams = 30; r.player.hp = 20; return openShop(r); });
 main();

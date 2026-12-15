@@ -14,6 +14,8 @@ export const debug = {
   /** One catch per zone before the boss. */
   short: params.has('short'),
   seed: params.get('seed') ? Number(params.get('seed')) : null,
+  /** Always roll a lake event between catches. */
+  events: params.has('events'),
 };
 
 export function waitScale(ms: number): number {

@@ -1,5 +1,5 @@
 {
-  "current_best": 16,
+  "current_best": 17,
   "versions": [
     {
       "version": 0,
@@ -203,6 +203,18 @@
       "featured": true,
       "note": "Before each catch you pick a fishing spot: Rocky Point (crunchy things), Weedy Cove (squishy), Muddy Bank (slimy), sometimes with a floating beer, clams or a snagged lure. Once per zone a Bait Shop Dock sells beer, cigs, lures and a nap. The Fish Finder upgrade now shows exactly what's biting and adds a third spot. Picking good matchups made runs much easier, so fish people and mutants got about 15% tougher (simulated win rate ~44% for a decent player).",
       "path": "versions/v16/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 17,
+      "cycle": 3,
+      "title": "Weird stuff happens on the lake",
+      "direction": "content: random events",
+      "hypothesis": "A rare quick choice between catches (drunk duck, floating cooler, guy in a canoe, Marge on the CB, message in a bottle, sunken boat) makes each run feel less predictable and adds jokes without slowing things down.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Six events, roughly 1 in 4 chance after a reward, each seen once per run. Two choices each with a funny outcome (some gamble). Swears bleeped. Tested forced events in the run flow on phone, no errors.",
+      "path": "versions/v17/index.html",
       "date": "2026-12-15"
     }
   ]
