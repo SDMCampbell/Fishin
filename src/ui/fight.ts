@@ -325,7 +325,10 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
           sfx.punch(!!m.heavy || h.crit);
           scene.hitstop(m.heavy || h.crit ? 130 : 80, !!(m.heavy || h.crit));
           scene.comic(m.id === 'boom' ? 'KA-BOOM!' : pick(WORDS[m.type]), ex - 70 + Math.random() * 40, ey - 50, WORD_COLOR[m.type], !!(m.heavy || h.crit));
-          scene.impact(ex + (Math.random() - 0.5) * 60, ey + (Math.random() - 0.5) * 50, m.type);
+          const ix = ex + (Math.random() - 0.5) * 60, iy = ey + (Math.random() - 0.5) * 50;
+          scene.impact(ix, iy, m.type);
+          scene.particles(ix, iy, m.type, e.type, !!(m.heavy || h.crit));
+          if (h.crit) scene.flash('rgba(255,241,201,.55)', 180);
           scene.setFace('hurt');
           scene.enemyAnim('hit', 450);
           scene.shake(m.heavy || h.crit ? 'big' : 'small');

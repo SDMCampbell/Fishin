@@ -1,5 +1,5 @@
 {
-  "current_best": 25,
+  "current_best": 26,
   "versions": [
     {
       "version": 0,
@@ -311,6 +311,18 @@
       "featured": false,
       "note": "A Designer subagent redrew crab.svg (23 KB, lint ok): swollen bruised eye and bloodshot good eye on short stalks, busted nose, underbite with a snaggle fang instead of the green vent mouth, dented band-aided shell with warts and a barnacle, taped purple gloves with claws poking out, a tarnished championship belt. Talk face swears through a mouthguard; hurt face spits it out. Checked next to the boot and catfish and in the Dusk Reeds scene on phone: reads clearly, no errors.",
       "path": "versions/v25/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 26,
+      "cycle": 5,
+      "title": "Hits throw sparks, slivers and goo",
+      "direction": "juice: hit particles",
+      "hypothesis": "Particles that match the attack type (blunt sparks, sharp slivers, hot embers) plus debris from what got hit (shell chips, pink flesh, green goo), and a white flash on crits, will make each hit feel physical and teach the type system visually.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "scene.particles(): 10 sparks (16 on heavy/crit) + 3-6 debris per hit, CSS transform/opacity only, halved with Less shaking on; each burst cleans up its own pieces so multi-hits don't cut each other off. First version was too small and faint at phone size; made the pieces bigger with ink outlines. Fight playtest passes, no errors.",
+      "path": "versions/v26/index.html",
       "date": "2026-12-15"
     }
   ]

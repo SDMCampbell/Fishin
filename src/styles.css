@@ -556,3 +556,17 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .plate .intent.calm em { color: #b9c4c9; }
 .plate .intent.buff em { color: #ffd98a; }
 .move.brace { background: linear-gradient(#d6e8e3, #a9cbc3); }
+/* hit particles */
+.pt { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; pointer-events: none; animation: pt-fly .55s cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes pt-fly {
+  0% { transform: translate(0, 0) rotate(var(--r)) scale(1.1); opacity: 1; }
+  70% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + var(--fall))) rotate(calc(var(--r) + 40deg)) scale(.5); opacity: 0; }
+}
+.pt-blunt { width: 26px; height: 8px; margin: -4px 0 0 -13px; border-radius: 4px; background: #fff1c9; border: 2px solid #2c222b; box-shadow: inset 0 -2px 0 #ffd98a; }
+.pt-sharp { width: 30px; height: 6px; margin: -3px 0 0 -15px; border-radius: 1px 6px 6px 1px; background: #f1ead8; border: 2px solid #2c222b; box-shadow: inset 0 -2px 0 #6fe3d0; }
+.pt-hot { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: radial-gradient(#ffe08a, #f08a3c 60%, #c8483c); border: 2px solid #4c2c39; box-shadow: 0 0 10px #ff9a4a; }
+.pt-slimy, .pt-squishy, .pt-crunchy { width: 10px; height: 10px; border-radius: 50%; background: #fff1c9; }
+.pt-d-crunchy { width: 16px; height: 12px; border-radius: 3px 6px 2px 5px; background: #c9793a; border: 2px solid #2c222b; }
+.pt-d-squishy { width: 15px; height: 15px; border-radius: 50% 50% 50% 0; background: #d9737a; border: 2px solid #2c222b; }
+.pt-d-slimy { width: 17px; height: 14px; border-radius: 60% 40% 55% 45%; background: #8fbf5a; border: 2px solid #2c222b; }

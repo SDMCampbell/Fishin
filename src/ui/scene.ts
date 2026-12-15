@@ -324,6 +324,32 @@ class Scene {
     window.setTimeout(() => b.remove(), 500);
   }
 
+  /** Bits that fly off a hit: sparks/slivers/embers by move type, plus debris from what got hit. */
+  particles(x: number, y: number, moveType: string, enemyType: string, big = false): void {
+    const n = Math.round((big ? 16 : 10) * (settings.reduceMotion ? 0.5 : 1));
+    const frag = document.createDocumentFragment();
+    const made: HTMLElement[] = [];
+    const spawn = (cls: string, i: number, total: number, speed: number, fall: number) => {
+      const a = (i / total) * Math.PI * 2 + Math.random() * 0.6;
+      const d = speed * (0.6 + Math.random() * 0.6) * (big ? 1.35 : 1);
+      const pt = document.createElement('i');
+      pt.className = `pt ${cls}`;
+      pt.style.left = `${x}px`; pt.style.top = `${y}px`;
+      pt.style.setProperty('--dx', `${Math.cos(a) * d}px`);
+      pt.style.setProperty('--dy', `${Math.sin(a) * d * 0.8}px`);
+      pt.style.setProperty('--fall', `${fall}px`);
+      pt.style.setProperty('--r', `${(a * 180) / Math.PI}deg`);
+      pt.style.animationDuration = `${420 + Math.random() * 260}ms`;
+      frag.appendChild(pt);
+      made.push(pt);
+    };
+    for (let i = 0; i < n; i++) spawn(`pt-${moveType}`, i, n, moveType === 'hot' ? 70 : 95, moveType === 'hot' ? -50 : 30);
+    const debris = big ? 6 : 3;
+    for (let i = 0; i < debris; i++) spawn(`pt-d-${enemyType}`, i, debris, 75, 90);
+    this.screenFx.appendChild(frag);
+    window.setTimeout(() => made.forEach(el => el.remove()), 800);
+  }
+
   /** Center of the enemy on screen. */
   enemyCenter(): [number, number] {
     const el = this.enemyEl()?.querySelector('.enemy-art');
