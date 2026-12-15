@@ -1,5 +1,5 @@
 {
-  "current_best": 39,
+  "current_best": 40,
   "versions": [
     {
       "version": 0,
@@ -479,6 +479,18 @@
       "featured": false,
       "note": "New .cam group wraps sky..world-fx; a rAF loop applies two-sine roll (about \u00b10.8\u00b0) and heave (about \u00b15px), scaled 1.05 around (520,250) so no edges show. Sky and shore counter-move for parallax; worldToScreen includes the camera, so the line still lands on the bobber/shadow. Found and fixed: the larger cam made #stage scroll inside overflow:hidden, so #stage now uses overflow:clip. reduce-motion holds the camera still. Reel playtest has no errors.",
       "path": "versions/v39/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 40,
+      "cycle": 7,
+      "title": "Enemies stand in the lake",
+      "direction": "integration",
+      "hypothesis": "A submerged, water-tinted base, a sun-side rim light and churning foam will make enemies look like they are standing in the lit lake instead of pasted on top.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Tried a flipped reflection, contact shadow, ripple rings and a lapping-water band, but the boat bow hides that whole strip, so they were cut, since they added DOM cost for no visible gain. Kept: a mask that fades the bottom 18% so water shows through, a per-zone drop-shadow rim light from the sun side, and a squash/stretch churn on the foam. Fight playtest is clean on phone and desktop; the desktop shot shows the sock's base tinted by water and lit on the right.",
+      "path": "versions/v40/index.html",
       "date": "2026-12-15"
     }
   ]

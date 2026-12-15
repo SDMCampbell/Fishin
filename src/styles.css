@@ -645,3 +645,12 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 #stage.reduce-motion .sunlight i { animation: none; }
 /* --- v39 camera: the world rolls and heaves around the boat --------------- */
 .cam { position: absolute; left: 0; top: 0; width: 1040px; height: 450px; transform-origin: 520px 250px; will-change: transform; }
+/* --- v40 enemies sit in the lake: submerged base, reflection, contact shadow, rim light --- */
+.enemy-art { -webkit-mask-image: linear-gradient(#000 82%, rgba(0, 0, 0, .55) 93%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(#000 82%, rgba(0, 0, 0, .55) 93%, rgba(0, 0, 0, .35)); }
+.enemy-art svg { filter: drop-shadow(var(--rim-x, 3px) -2px 0 var(--rim, rgba(255, 224, 160, .75))); }
+.zone-dusk { --rim: rgba(225, 200, 255, .55); --rim-x: 3px; }
+.zone-toxic { --rim: rgba(200, 255, 120, .6); --rim-x: -3px; }
+.enemy-splash { transform-origin: 50% 80%; animation: churn .8s ease-in-out infinite alternate; }
+.enemy-splash svg { filter: drop-shadow(0 3px 0 rgba(20, 50, 60, .35)); }
+@keyframes churn { from { scale: 1 1; translate: 0 0; } to { scale: 1.05 .92; translate: 0 3px; } }
+#stage.reduce-motion .enemy-splash { animation: none; }
