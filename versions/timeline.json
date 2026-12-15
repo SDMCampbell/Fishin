@@ -1,5 +1,5 @@
 {
-  "current_best": 65,
+  "current_best": 66,
   "versions": [
     {
       "version": 0,
@@ -790,6 +790,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "The Bait Shack Gazette's photo box was a grey halftone with a caption and nothing in it. It now prints the enemy that knocked you out, grayscale/sepia with a halftone dot screen and vignette, showing its gloating talk face, with captions that name it ('CHAD POSES WITH THE EVIDENCE.'). The win edition prints Earl upside down with his hurt face. Verified by playing real runs to the end: a KO in the Toxic Deep (78 s with automove) and an Earl win (88 s), no errors.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 66,
+      "cycle": 11,
+      "title": "Cycle 11 review: effects and transitions",
+      "direction": "review + performance",
+      "hypothesis": "Reviewing cycle 11 together should confirm the new effects read on phone and desktop, cost nothing at idle, and that the build is ready to publish.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Reviewed the painted jon boat and party barge, paint-splat damage and ribbons, iris wipe plus postcards in all four zones, the hurt burst and low-guts heartbeat, and the Gazette photos side by side (run2-cycle11-effects.png). Idle main-thread busy at 4x throttle without WebGL is 32-35% vs 30-32% at v60, within run-to-run noise (all new effects are transient or opacity-only). Smoke, fight, reel playtests clean; real KO and win runs reach the Gazette. Published v66 as the single build.",
       "path": null,
       "date": "2026-12-15"
     }
