@@ -1,5 +1,5 @@
 {
-  "current_best": 56,
+  "current_best": 57,
   "versions": [
     {
       "version": 0,
@@ -683,6 +683,18 @@
       "featured": false,
       "note": "Designer agent rewrote sky-gold.js and sky-night.js with a new shared sky-paint.js. Gold has a fish-skeleton cloud and a gull dropping a present; dusk has a bat carrying a tiny beer; toxic has a band-aid on the cracked moon. The sun and moons now sit within 5 units of the CSS bloom points (they used to be 10-20 off), and content is clipped to the viewBox. I softened the fish cloud to 55% opacity because at full strength it read as a bone sticker. Sizes after svgo: 25.9 / 25.2 / 23.5 KB; check-svg ok. The new gold clouds are less bold than the old big puffs but more painterly; dusk and toxic are clearly better.",
       "path": "versions/v56/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 57,
+      "cycle": 10,
+      "title": "Designer repaint: churning foam",
+      "direction": "art (Designer agent)",
+      "hypothesis": "The foam ring under every enemy is on screen in every fight; painting it as lumpy foam heads with water curls, droplets and a lake band will stop enemies looking like they stand on a white sticker.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Designer agent rewrote splash.js: about 23 cauliflower foam heads in three rows, warm tops and cool shade, outline only on the outer contour, translucent curls, flung droplets and a darker see-through water band at the bottom. 10.8 KB after svgo; check-svg ok. It uses internal <use href>, which the art.ts uniquifier already rewrites per instance. In game it is lower and lumpier, so the enemy's base shows more and it reads as water in all three zones. Fight playtests are clean on phone and desktop.",
+      "path": "versions/v57/index.html",
       "date": "2026-12-15"
     }
   ]
