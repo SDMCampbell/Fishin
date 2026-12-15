@@ -12,6 +12,8 @@ const store = (s: string[]) => { try { localStorage.setItem(KEY, JSON.stringify(
 
 const enabled = () => !TEST || params.has('tips');
 
+export function resetTips(): void { store([]); }
+
 export function tipsSeen(id: string): boolean { return load().includes(id) || load().includes('*'); }
 
 /** Shows a radio tip once and waits for a tap. Resolves at once if already seen. */

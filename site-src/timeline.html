@@ -152,6 +152,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px)
   renderList();
   const m = /^#v(\d+)$/.exec(location.hash);
   select(m ? +m[1] : best);
+  window.addEventListener('hashchange', () => { const h = /^#v(\d+)$/.exec(location.hash); if (h && +h[1] !== current) select(+h[1]); });
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 {
-  "current_best": 35,
+  "current_best": 36,
   "versions": [
     {
       "version": 0,
@@ -431,6 +431,18 @@
       "featured": false,
       "note": "Sim: Chad the shark (zone 3 boss) caused 36% of all deaths, more than Earl; boss scale 1.45 -> 1.32 makes Earl the main wall while win rates hold (fresh 22/30/49% for skill 0.6/0.75/0.9, 37.5% if you Brace well, full boat ~78-84%, ~21-24 min per run). New-player walkthrough: the spot choice came before any explanation, so Marge now has a fifth tip there (types and bonuses). It also caught a v32 bug: an accessibility edit had leaked code text into the loot screen's clams/Guts line; fixed and rechecked (never published). Auto playtest passes on phone and desktop.",
       "path": "versions/v35/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 36,
+      "cycle": 6,
+      "title": "Wrap-up: replay tips and a README",
+      "direction": "polish + docs",
+      "hypothesis": "A 'Show Marge's tips again' button in settings (for anyone handing their phone to a friend) and a README that explains the game and the dev tools will leave the project easy to pick up for the next run.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Settings has 'Show Marge's tips again', which clears the seen list (checked: list empties, no errors). README covers how to play, run length, dev commands, layout and test flags.",
+      "path": "versions/v36/index.html",
       "date": "2026-12-15"
     }
   ]

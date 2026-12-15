@@ -4,6 +4,7 @@ import { pluck, warmPlucks } from '../audio/banjo';
 import { sfx } from '../audio/sfx';
 import { onSettings, saveSettings, settings } from '../settings';
 import { el } from './lure';
+import { resetTips } from './tips';
 
 export function initSettings(): void {
   onSettings(() => {
@@ -33,6 +34,7 @@ export function openSettings(stage: HTMLElement): void {
       </div>
       <p class="set-help" data-help>If your taps keep landing late (Bluetooth headphones, slow phones), tap <b>Tune it</b> and tap along with the banjo.</p>
       <div class="set-cal" hidden><button type="button" class="cal-pad" data-pad>TAP<small>along with the banjo</small></button></div>
+      <div class="set-row"><button type="button" class="btn ghost small" data-tips>Show Marge's tips again</button></div>
       <button type="button" class="btn" data-close>Back to fishing</button>
     </div>`);
   stage.appendChild(box);
@@ -56,6 +58,10 @@ export function openSettings(stage: HTMLElement): void {
     saveSettings(); paintOff(); sfx.tap();
   }));
   box.querySelector('[data-cal]')!.addEventListener('click', () => calibrate(box, paintOff));
+  box.querySelector('[data-tips]')!.addEventListener('click', e => {
+    resetTips(); sfx.ding();
+    (e.currentTarget as HTMLButtonElement).textContent = 'Tips are back on';
+  });
   box.querySelector('[data-close]')!.addEventListener('click', close);
   box.addEventListener('pointerdown', e => { if (e.target === box) close(); });
   (box.querySelector('input') as HTMLInputElement).focus();
