@@ -1,5 +1,5 @@
 {
-  "current_best": 57,
+  "current_best": 58,
   "versions": [
     {
       "version": 0,
@@ -695,6 +695,18 @@
       "featured": false,
       "note": "Designer agent rewrote splash.js: about 23 cauliflower foam heads in three rows, warm tops and cool shade, outline only on the outer contour, translucent curls, flung droplets and a darker see-through water band at the bottom. 10.8 KB after svgo; check-svg ok. It uses internal <use href>, which the art.ts uniquifier already rewrites per instance. In game it is lower and lumpier, so the enemy's base shows more and it reads as water in all three zones. Fight playtests are clean on phone and desktop.",
       "path": "versions/v57/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 58,
+      "cycle": 10,
+      "title": "Designer repaint: the rowboat",
+      "direction": "art (Designer agent)",
+      "hypothesis": "The rowboat bow is on screen all the time; repainting it with sunlit and shaded walls, plank grain, chipped paint, moss, and props with jokes will make the foreground match the cover.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Designer agent rewrote boat-1.js (boatgeo.js untouched, outline unchanged): a warm left wall and cool right, grain and knots, chipped teal and red paint, a patched plank with a bent nail, moss, the fish bite with a tooth left in it, a grumpy worm in the bucket, a gaff with grip tape, a crushed beer can, a cig butt in a puddle that reflects the sky, and a fish tally scratched in the breasthook. 26.5 KB after svgo; check-svg ok. Desktop fight playtest clean. Also, per Samuel: dropped per-version playable snapshots. round.py no longer copies builds, site/ is just the current best build, the old versions/vN folders are removed from the tree (still in git history), and the title's Dev timeline link is gone.",
+      "path": null,
       "date": "2026-12-15"
     }
   ]

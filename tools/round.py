@@ -31,10 +31,8 @@ def save(p, data):
 state = load('iteration-state.json')
 tl = load('versions/timeline.json')
 assert a.v == state['last_completed_version'] + 1, f"expected v{state['last_completed_version'] + 1}"
-if not a.no_snapshot:
-    d = os.path.join(root, 'versions', f'v{a.v}')
-    os.makedirs(d, exist_ok=True)
-    shutil.copy(os.path.join(root, 'dist', 'index.html'), os.path.join(d, 'index.html'))
+# Per-version playable snapshots were dropped (Samuel, 2026-12-15): only the latest best build
+# is kept and published. The timeline stays as a written log; git history holds old builds.
 rpc = state['settings']['rounds_per_cycle']
 cycle = math.ceil(a.v / rpc)  # absolute, so run 2 continues at cycle 7
 today = datetime.date.today().isoformat()
@@ -42,7 +40,7 @@ tl['versions'] = [x for x in tl['versions'] if x['version'] != a.v]
 tl['versions'].append({
     'version': a.v, 'cycle': cycle, 'title': a.title, 'direction': a.direction,
     'hypothesis': a.hypothesis, 'outcome': a.outcome, 'featured': a.featured,
-    'note': a.note, 'path': f'versions/v{a.v}/index.html', 'date': today,
+    'note': a.note, 'path': None, 'date': today,
 })
 tl['versions'].sort(key=lambda x: x['version'])
 if a.outcome in ('kept', 'combined'):

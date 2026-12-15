@@ -26,7 +26,6 @@ export function showTitle(saved: string | null = null): Promise<'new' | 'continu
         <h1 class="logo" aria-label="FISHIN'">${[...'FISH'].map((c, i) => `<b style="--i:${i}">${c}</b>`).join('')}<span>${[..."IN'"].map((c, i) => `<b style="--i:${i + 4}">${c}</b>`).join('')}</span></h1>
         <p class="tagline">Reel 'em in to the banjo. Punch 'em in the face. Try not to black out.</p>
         <div class="title-menu">${saved ? `<button class="btn" data-cont>Keep fishing<small>${saved}</small></button><button class="btn ghost" data-go>New run</button>` : '<button class="btn" data-go>Cast off</button>'}</div>
-        <div class="small-links"><a href="${timelineHref()}">Dev timeline</a></div>
       </div>`);
     scene.ui.appendChild(t);
     const btn = t.querySelector('[data-go]') as HTMLButtonElement;
