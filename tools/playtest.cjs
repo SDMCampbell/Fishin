@@ -118,6 +118,7 @@ const scenarios = {
   async lure(page, shot) {
     await sleep(400);
     await page.keyboard.press('Enter');
+    await skipSpots(page);
     await page.waitForSelector('.zone-chip .lure', { timeout: 20000 });
     await sleep(300); await shot('chip');
     await page.waitForSelector('.fight .narr', { timeout: 90000 });

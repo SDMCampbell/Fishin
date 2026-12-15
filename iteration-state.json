@@ -14,11 +14,11 @@
   "run_number": 2,
   "run_start_version": 36,
   "target_version": 72,
-  "last_completed_version": 71,
-  "strongest_version": 71,
+  "last_completed_version": 72,
+  "strongest_version": 72,
   "in_progress_round": null,
-  "next_round_brief": "Cycle 12 next: v72 final review vs v36/v66, publish, run report, memory.",
-  "last_cycle_review": "Cycle 11 (v61-v66): effects and transitions. Designer-painted jon boat and party barge (v61), paint-splat damage numbers and effectiveness ribbons (v62), cartoon iris wipe and 'Greetings from' zone postcards (v63), red hurt burst and low-guts heartbeat (v64), halftoned photos of your nemesis / Earl belly-up in the Gazette (v65), review with no idle cost (v66). Biggest difference: v63 postcards and v62 splats. Foundation: v66.",
+  "next_round_brief": "Run 2 complete (v72). Next run starts from next_run_starting_brief.",
+  "last_cycle_review": "Cycle 12 (v67-v72): polish and verification. Hit effects moved above the enemy sign (v67), full-run check plus a glass swear jar (v68), title logo hung from a hook with a paper tagline and framed cover (v69), settings sliders as bobbers on line and brass toggles (v70), tip radio clears the corner buttons and Settings hands focus back (v71), before/after vs v36 and full test pass (v72). Foundation: v72.",
   "unverified": [
     "v19: Music mix and feel by ear (can't listen in the test environment)",
     "v21: Calibration with real Bluetooth audio latency on a phone",
@@ -27,7 +27,7 @@
     "v32: Real screen reader run (VoiceOver/TalkBack)",
     "v37-v42: Real phone GPU cost of WebGL water plus the atmosphere layers (headless only)"
   ],
-  "next_run_starting_brief": "Strongest: v36 (default in site/). Protect: the banjo duel feel (timing windows, calibration, ResizeObserver-cached lane), intent + Brace/counter, Marge's shack meta loop and the KO/victory beats, the art style in art/STYLE.md. Open questions: (1) Does the duel feel fair on real phones with Bluetooth audio, and is calibration found? Needs real-device playtests with Samuel. (2) Is ~25-35 min the right run length, and is Chad/Earl the right difficulty wall (sim: fresh 22-30%, full boat ~80%)? (3) Which art reads weakest on a phone now that the crab is redone (net dancer, sponge, splash, Bass Boat)? Ambitious direction: a second biome set or an endless 'Night Fishing' mode after beating Earl, with new fish, a new boss and a new instrument, reusing the systems.",
-  "updated": "2026-12-15T14:47:50+00:00",
+  "next_run_starting_brief": "Strongest: v72 (single published build). Protect: the banjo duel feel and calibration, intent + Brace/counter, Marge's shack meta loop, and the run-2 look: WebGL toon water + merged light/vignette layer, wood/paper/brass UI tokens (--wood, --paper, --grain), Designer-painted backgrounds/boats/Marge (generators in art/generators, CommonJS run from a scratch copy), spring camera kicks, splats/ribbons on the fx-top layer, iris + postcard zone intros, Gazette photos. Perf rule: keep overlays merged in one normal-blend layer; measure with CDP TaskDuration at 4x throttle (idle ~32% without GL). Open questions: (1) GPU cost of WebGL water + layers on a real mid-range phone (unverified). (2) Does the duel feel fair with Bluetooth audio on real phones? (3) Remaining flat-ish art: spot-card icons, the net dancer and some ally portraits, lily pads. Ambitious direction: the post-Earl 'Night Fishing' mode or a second biome, using the Designer pipeline for a new boss and backgrounds.",
+  "updated": "2026-12-15T15:00:20+00:00",
   "run_focus": "Samuel (2026-12-15): 'make this game look significantly better than it does now. This looks more like a powerpoint presentation.' Visual run: painterly, cartoony, alive, like the cover art."
 }

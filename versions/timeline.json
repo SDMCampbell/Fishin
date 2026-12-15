@@ -1,5 +1,5 @@
 {
-  "current_best": 71,
+  "current_best": 72,
   "versions": [
     {
       "version": 0,
@@ -862,6 +862,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "The tip overlay now reserves room on the right for the three bottle-cap buttons, so the radio's speaker grille and red light no longer sit under the gear. Settings remembers which control had focus when it opened and hands focus back on close (falling back to the title or fight menu), so Enter after closing starts the game again. Verified: the screens script that opens Settings, closes it and presses Enter now reaches the first tip; smoke tests clean.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 72,
+      "cycle": 12,
+      "title": "Run 2 wrap-up: before/after and full test pass",
+      "direction": "review + verification",
+      "hypothesis": "A side-by-side with run 1's best (v36) on the same four moments, plus every playtest scenario and the balance sim, confirms the visual run made the game look painted and alive without breaking play.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Before/after v36 vs v72 (title, reel duel, fight menu, attack) saved as run2-before-after-v36-v72.png: wood/paper/brass UI instead of flat panels, banjo-neck lane, painted shore and boat, foam splash, hooked logo. All playtest scenarios clean on phone and desktop (reel, fight, stash, talk, swear, shack, lure; fullrun earlier at v68); fixed the stale lure scenario (needed a spot pick). Sim at 400 runs, skill .75: 30.3% win rate, 20.4 min average run, unchanged by the visual work. Single-file build 1.09 MB (was 0.95 MB at v36).",
       "path": null,
       "date": "2026-12-15"
     }
