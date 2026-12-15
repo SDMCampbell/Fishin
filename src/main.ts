@@ -1,5 +1,6 @@
 import './styles.css';
-import { newPlayer } from './game/combat';
+import { newRun } from './game/run';
+import { chooseReward } from './ui/rewards';
 import { JUNK } from './game/data';
 import { pick } from './game/rng';
 import { expose } from './debug';
@@ -15,15 +16,17 @@ async function main(): Promise<void> {
   mountCorner(scene.stage);
   for (;;) {
     await showTitle();
-    const p = newPlayer();
+    const run = newRun();
+    const p = run.player;
     let caught = 0;
     for (;;) {
       const key = pick(JUNK);
-      const r = await runLure({ tier: 0 });
+      const r = await runLure({ tier: 0, windowMul: run.rodWindow });
       await reveal(key);
       const res = await runFight(p, key, r);
       if (res === 'lose') break;
       caught++;
+      await chooseReward(run);
       await scene.setArm('rod');
     }
     const bo = el('div', 'blackout', `<h2>YOU BLACKED OUT</h2><p>You beat ${caught} things out of the lake before one beat you back.</p><button class="btn">Back to the dock</button>`);

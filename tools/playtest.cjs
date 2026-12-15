@@ -70,6 +70,16 @@ const scenarios = {
       await sleep(1500); if (i === 0) await shot('reaction');
     }
   },
+  async auto(page, shot) {
+    // full autoplay: reel, fight and reward picks run themselves; we only watch
+    await sleep(400);
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.rewards .card', { timeout: 90000 });
+    await sleep(700); await shot('rewards');
+    await page.waitForSelector('.rewards', { state: 'detached', timeout: 20000 });
+    await page.waitForSelector('.fight .menu', { timeout: 60000 });
+    await sleep(1500); await shot('fight2');
+  },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
     await page.exposeFunction('__snap', async name => { await shot(name); });

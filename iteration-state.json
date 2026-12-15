@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 4,
-  "strongest_version": 4,
+  "last_completed_version": 5,
+  "strongest_version": 5,
   "in_progress_round": null,
-  "next_round_brief": "v4 strongest. Protect: the always-on Talk with readable odds and the fish's reactions. Weakness: winning gives nothing but clams; there is no build to grow. Next: after each fight, pick 1 of 3 reward cards (weapon swaps, stat upgrades, beer/cig restocks, rod upgrades that widen the banjo hit ring).",
+  "next_round_brief": "v5 strongest. Protect: the 3-card pick with weapon move previews. Weakness: the run is an endless string of junk with no goal, zones or boss, so upgrades have nothing to aim at. Next: a real run: 3 zones (golden shallows, dusk reeds, toxic deep) of 4 catches plus a zone boss, then One-Eyed Earl; zone banners, sky changes, a progress chip, a victory screen and a blackout screen that explains what you lose.",
   "last_cycle_review": null,
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:18:55+00:00"
+  "updated": "2026-12-15T07:24:38+00:00"
 }
