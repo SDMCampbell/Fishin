@@ -123,7 +123,7 @@ class Scene {
   /** The camera rides the boat: the horizon slowly rolls and heaves, far layers move less. */
   private startCamera(): void {
     const t0 = performance.now();
-    let last = t0;
+    let last = t0, lastWrite = 0, lastKey = '';
     const step = (now: number) => {
       const t = (now - t0) / 1000;
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -135,9 +135,18 @@ class Scene {
       q.vh += (-K * q.h - D * q.vh) * dt; q.h += q.vh * dt;
       this.camRoll = k * (Math.sin(t * 0.97) * 0.55 + Math.sin(t * 0.41 + 1) * 0.25 + q.r);
       this.camHeave = k * (Math.sin(t * 1.46) * 3.2 + Math.sin(t * 0.63) * 1.6 + q.h);
-      this.cam.style.transform = `translate(0px, ${this.camHeave.toFixed(2)}px) rotate(${this.camRoll.toFixed(3)}deg) scale(${CAM_SCALE})`;
-      this.sky.style.translate = `0 ${(-this.camHeave * 0.55).toFixed(2)}px`;
-      this.shoreEl.style.translate = `0 ${(-this.camHeave * 0.35).toFixed(2)}px`;
+      // Style writes cost a recalc each time: write at about 30 fps, and only when the camera moved.
+      const settled = Math.abs(q.vr) + Math.abs(q.vh) < 0.05;
+      if (now - lastWrite > (settled ? 33 : 15)) {
+        const key = `${this.camRoll.toFixed(2)}|${this.camHeave.toFixed(1)}`;
+        if (key !== lastKey) {
+          lastKey = key;
+          this.cam.style.transform = `translate(0px, ${this.camHeave.toFixed(1)}px) rotate(${this.camRoll.toFixed(2)}deg) scale(${CAM_SCALE})`;
+          this.sky.style.translate = `0 ${(-this.camHeave * 0.55).toFixed(1)}px`;
+          this.shoreEl.style.translate = `0 ${(-this.camHeave * 0.35).toFixed(1)}px`;
+        }
+        lastWrite = now;
+      }
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

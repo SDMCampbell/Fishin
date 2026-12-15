@@ -17,7 +17,7 @@ export function startAmbient(): void {
   const motes = document.createElement('div');
   motes.className = 'layer motes';
   back.before(motes);
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 9; i++) {
     const m = document.createElement('i');
     m.style.setProperty('--dx', `${rnd(-40, 40).toFixed(0)}px`);
     m.style.setProperty('--dy', `${rnd(-90, -30).toFixed(0)}px`);

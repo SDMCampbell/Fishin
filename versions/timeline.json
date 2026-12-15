@@ -1,5 +1,5 @@
 {
-  "current_best": 53,
+  "current_best": 54,
   "versions": [
     {
       "version": 0,
@@ -647,6 +647,18 @@
       "featured": false,
       "note": "scene.camKick(roll, heave) feeds a damped spring (K 190, D 9) added to the v39 idle swell; worldToScreen already includes it, so the line and particles still line up. Measured: a lunge kick peaks around +1.2\u00b0 above the swell and settles within about 0.5 s with one undershoot. Off under reduce-motion. Fight playtest is clean on phone and desktop.",
       "path": "versions/v53/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 54,
+      "cycle": 9,
+      "title": "Cycle 9 review: motion that costs less",
+      "direction": "review + performance",
+      "hypothesis": "Checking the cycle-9 motion against reduce-motion and measuring main-thread busy time (not frame-quantized rAF) will show whether the new life is affordable on phones.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Reduce-motion holds: no blinks in 8 s, camera roll fixed at 0, kicks ignored, no plips or dragonflies. The rAF frame metric was flipping between 16.7 and 33 ms on vsync, so it moved to CDP TaskDuration at 4x throttle. Without WebGL, v36/v37/v38 idle at about 0.2% and the camera era rose to 34.5%. Camera style writes now go out at about 30 fps and only when the camera moved, and motes are 9 gradient halos instead of 14 animated glows: 21.7% busy. Software WebGL adds about 30% here; logged as unverified for real phone GPUs. Fight and reel playtests are clean.",
+      "path": "versions/v54/index.html",
       "date": "2026-12-15"
     }
   ]

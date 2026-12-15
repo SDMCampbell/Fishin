@@ -858,3 +858,6 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 #stage.freeze #world { filter: saturate(.75) brightness(.9); }
 #stage.reduce-motion .intro-card, #stage.reduce-motion .intro-card.out { animation: none; }
 .intro-card small, .intro-card.boss small { display: inline-block; padding: 4px 10px 3px; margin: 0 0 1.6vh; background: var(--ink); color: #ffd98a; border-radius: 4px; rotate: -3deg; opacity: 1; }
+/* v54: cheaper motes: a soft gradient halo instead of an animated box-shadow */
+.motes i { box-shadow: none; width: 16px; height: 16px; margin: -8px; background: radial-gradient(circle, var(--mote, #fff3c8) 18%, var(--mote-glow, rgba(255, 230, 160, .5)) 32%, transparent 68%); }
+.zone-toxic .motes i { width: 13px; height: 13px; }
