@@ -110,6 +110,20 @@ const scenarios = {
     await page.waitForSelector('.fight .narr', { timeout: 90000 });
     await sleep(1200); await shot('lure-effect');
   },
+  async shack(page, shot) {
+    await page.evaluate(() => localStorage.setItem('fishin-save-v1', JSON.stringify({ bank: 420, boat: 1, upgrades: ['cooler'], runs: 2, wins: 0, bestZone: 1 })));
+    await page.reload();
+    await sleep(500);
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.shack', { timeout: 5000 });
+    await sleep(400); await shot('shack');
+    // buy the bass boat and finder with the mouse
+    for (const name of ['Bass Boat', 'Fish Finder']) { await page.locator('.ware', { hasText: name }).first().click(); await sleep(250); }
+    await sleep(300); await shot('shack-bought');
+    await page.click('[data-go]');
+    await page.waitForSelector('.finder', { timeout: 15000 });
+    await sleep(300); await shot('finder');
+  },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
     await page.exposeFunction('__snap', async name => { await shot(name); });

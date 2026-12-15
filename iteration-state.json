@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 12,
-  "strongest_version": 12,
+  "last_completed_version": 13,
+  "strongest_version": 13,
   "in_progress_round": null,
-  "next_round_brief": "v12 strongest. Protect: sim-backed numbers (npm run sim -- 400 0.75). Weakness: dying ends everything and nothing persists, though the pitch wants boat upgrades to carry over. Next cycle: boat upgrades bought with clams at Marge's Bait Shack between runs (fish finder, cooler, ashtray, radio, new boats).",
+  "next_round_brief": "v13 strongest. Protect: shack framing and persistence. Weakness: fights all look and play the same moment to moment; the boss Earl has no special staging, and the visual style of fight mode never got an experiment. Next: a visual-style experiment on fight presentation: comic-panel hit freeze (brief zoom/freeze-frame with halftone burst and big onomatopoeia like WHAM/SPLORT keyed to attack type) to make PoV moves feel fully animated.",
   "last_cycle_review": "Cycle 2 (v7-v12): the layout experiment (two-thumb menu, v7) lost clearly; content rounds added nonstop bleeped mutters with a swear jar (v8), lures (v9), band instruments (v10) and allies (v11), and v12 added a run simulator that exposed a 5% win rate and fixed it to ~34% for a decent player. Biggest difference: v12's balance pass (the game went from nearly unwinnable to fair) and v11's allies (fights look different). Repetitive: four reward-pool additions in a row. More ambitious next: meta-progression between runs (Marge's Bait Shack, boat upgrades with new boats), and a visual-style/feel experiment on the fight presentation. Directions: layout, content, performance. Foundation: v12.",
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:42:10+00:00"
+  "updated": "2026-12-15T07:44:15+00:00"
 }

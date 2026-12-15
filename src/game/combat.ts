@@ -14,6 +14,7 @@ export type Player = {
   clams: number;
   statuses: Status[];
   allies: string[];
+  smokeCost: number;
 };
 
 export type Enemy = {
@@ -45,7 +46,7 @@ export function newPlayer(): Player {
     weapon: 'fists',
     items: { beer: 2, cig: 2, worm: 99, clams: 0 },
     clams: 0,
-    statuses: [], allies: [],
+    statuses: [], allies: [], smokeCost: 2,
   };
 }
 
@@ -130,7 +131,7 @@ export function smoke(p: Player): Ev[] {
   p.items.cig--;
   const before = p.nerve;
   p.nerve = Math.min(p.maxNerve, p.nerve + 2);
-  const cost = Math.min(2, p.hp - 1);
+  const cost = Math.min(p.smokeCost, p.hp - 1);
   p.hp -= cost;
   return [{ k: 'smoke', nerve: p.nerve - before, cost }];
 }

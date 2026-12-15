@@ -2,7 +2,10 @@ import './styles.css';
 import { icon } from './art';
 import { sfx } from './audio/sfx';
 import { pick } from './game/rng';
-import { newRun, Run } from './game/run';
+import { applyUpgrades, newRun, Run } from './game/run';
+import { loadSave, Save, writeSave } from './game/save';
+import { applyBoat, showShack } from './ui/shack';
+import { ENEMIES, TYPE_INFO } from './game/data';
 import { breather } from './game/combat';
 import { catchScale, ZONES } from './game/zones';
 import { LURES } from './game/data';
@@ -37,9 +40,32 @@ async function zoneIntro(run: Run): Promise<void> {
   b.remove();
 }
 
-async function playRun(): Promise<{ won: boolean; run: Run }> {
+/** Fish finder: see the catch before casting, and move spots once per zone. */
+async function finder(run: Run, key: string, pool: string[]): Promise<string> {
+  for (;;) {
+    const d = ENEMIES[key]; const t = TYPE_INFO[d.type];
+    const box = el('div', 'finder', `<div class="screen">${icon('finder')}<div><small>Fish finder</small><b>${d.name}</b><span class="ft" style="--c:${t.color}">${icon(t.icon)}${t.label}</span></div></div>
+      <div class="fb"><button class="btn" data-cast type="button">Fish here</button><button class="btn teal" data-move type="button" ${run.recasts ? '' : 'disabled'}>Move spot (${run.recasts})</button></div>`);
+    scene.ui.appendChild(box);
+    (box.querySelector('[data-cast]') as HTMLButtonElement).focus();
+    const move = await new Promise<boolean>(res => {
+      box.querySelector('[data-cast]')!.addEventListener('click', () => res(false));
+      box.querySelector('[data-move]')!.addEventListener('click', () => res(true));
+      if (debug.automove) window.setTimeout(() => res(false), 300);
+    });
+    box.remove();
+    if (!move) return key;
+    run.recasts--;
+    sfx.whoosh();
+    const others = pool.filter(k => k !== key);
+    key = pick(others.length ? others : pool);
+  }
+}
+
+async function playRun(save: Save): Promise<{ won: boolean; run: Run }> {
   const run = newRun();
   const p = run.player;
+  applyUpgrades(run, save);
   const dl = new URLSearchParams(location.search).get('lure');
   const di = new URLSearchParams(location.search).get('band');
   const da = new URLSearchParams(location.search).get('allies');
@@ -51,7 +77,9 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
     await zoneIntro(run);
     for (run.fightInZone = 0; run.fightInZone <= z.catches; run.fightInZone++) {
       const boss = run.fightInZone === z.catches;
-      const key = boss ? z.boss : pick(z.pool);
+      let key = boss ? z.boss : pick(z.pool);
+      if (run.fightInZone === 0) run.recasts = 1;
+      if (run.finder && !boss) key = await finder(run, key, z.pool);
       const c = chip(run, boss);
       const inst = new Set(run.instruments);
       const r = await runLure({ tier: boss ? Math.min(2, z.tier + 1) : z.tier, windowMul: run.rodWindow * (inst.has('washboard') ? 1.15 : 1), exchanges: boss ? 4 : 3, layers: inst });
@@ -85,14 +113,24 @@ async function main(): Promise<void> {
   const app = document.getElementById('app')!;
   scene.mount(app);
   mountCorner(scene.stage);
+  const save = loadSave();
+  applyBoat(save);
+  let first = true;
+  let opening: string | null = null;
   for (;;) {
     scene.setZone('gold');
-    await showTitle();
-    const { won, run } = await playRun();
+    if (first) { await showTitle(); first = false; }
+    if (save.runs > 0) await showShack(save, opening);
+    const { won, run } = await playRun(save);
+    const banked = won ? run.player.clams : Math.ceil(run.player.clams / 2);
+    save.bank += banked; save.runs++; if (won) save.wins++;
+    save.bestZone = Math.max(save.bestZone, run.zone);
+    writeSave(save);
+    opening = won ? 'Well I\'ll be. King of the lake. Drinks are NOT on the house.' : `Half your clams went on the tab. ${banked} made it to the bank.`;
     const stats = `Beat up ${run.caught}, talked down ${run.talked}, finished with ${run.player.clams} clams.`;
     const screen = won
-      ? el('div', 'blackout win', `<h2>KING OF THE LAKE</h2><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats}</p><button class="btn">Fish again</button>`)
-      : el('div', 'blackout', `<h2>YOU BLACKED OUT</h2><p>Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats}</p><button class="btn">Back to the dock</button>`);
+      ? el('div', 'blackout win', `<h2>KING OF THE LAKE</h2><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p><button class="btn">Back to the dock</button>`)
+      : el('div', 'blackout', `<h2>YOU BLACKED OUT</h2><p>Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats} Marge took half your clams for the tab: ${icon('clam')} ${banked} banked for boat upgrades.</p><button class="btn">Back to the dock</button>`);
     scene.ui.appendChild(screen);
     (screen.querySelector('button') as HTMLButtonElement).focus();
     await new Promise<void>(res => screen.querySelector('button')!.addEventListener('click', () => res()));

@@ -134,7 +134,7 @@ class FightUI {
         const grid = el('div', 'moves', '');
         grid.append(
           button('move', `<span class="mname">${icon('beer')} Crack a cold one <b class="count">\u00d7${p.items.beer}</b></span><span class="minfo">+10 Guts, +25 Buzz (more power, worse aim)</span>`, () => done({ kind: 'drink' }), p.items.beer <= 0),
-          button('move', `<span class="mname">${icon('cigs')} Smoke break <b class="count">\u00d7${p.items.cig}</b></span><span class="minfo">+2 Nerve for specials, costs 2 Guts</span>`, () => done({ kind: 'smoke' }), p.items.cig <= 0 || p.nerve >= p.maxNerve),
+          button('move', `<span class="mname">${icon('cigs')} Smoke break <b class="count">\u00d7${p.items.cig}</b></span><span class="minfo">+2 Nerve for specials, costs ${p.smokeCost} Guts</span>`, () => done({ kind: 'smoke' }), p.items.cig <= 0 || p.nerve >= p.maxNerve),
           back(),
         );
         this.menu.appendChild(grid);

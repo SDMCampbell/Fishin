@@ -1,5 +1,5 @@
 {
-  "current_best": 12,
+  "current_best": 13,
   "versions": [
     {
       "version": 0,
@@ -155,6 +155,18 @@
       "featured": true,
       "note": "A headless simulator now plays hundreds of full runs with the real combat rules. The first pass found a 5% win rate and a wall at the Dusk Reeds. Fixes: 40 starting Guts, a half-sandwich heal after each fight, and softer Dr. Blob, Chad and Mega Prawn. Simulated win rate is now about 21% / 34% / 52% for shaky / decent / great reelers.",
       "path": "versions/v12/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 13,
+      "cycle": 3,
+      "title": "Marge's Bait Shack: boat upgrades that persist",
+      "direction": "content",
+      "hypothesis": "After blacking out, players have a reason to go again: banked clams buy permanent boat upgrades, and the story explains why only the boat stays.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Between runs you land at Marge's Bait & Tackle. She keeps your gear for the bar tab (and half your clams), but the boat is in your name, so boat upgrades stay forever: cooler, ashtray, tackle box, rod rack, fish finder (see the catch and move spots), radio, and two new boats (Bass Boat, Party Barge) that change the view over the bow. Saved on the device.",
+      "path": "versions/v13/index.html",
       "date": "2026-12-15"
     }
   ]

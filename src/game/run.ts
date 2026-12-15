@@ -12,8 +12,28 @@ export type Run = {
   caught: number;
   talked: number;
   taken: string[];        // reward ids taken (for one-offs)
+  finder: boolean;
+  recasts: number;
 };
 
 export function newRun(): Run {
-  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lure: null, instruments: [], caught: 0, talked: 0, taken: [] };
+  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lure: null, instruments: [], caught: 0, talked: 0, taken: [], finder: false, recasts: 0 };
+}
+
+import { INSTRUMENTS, LURES } from './data';
+import { pick } from './rng';
+import type { Save } from './save';
+
+/** Boat upgrades that carry over between runs. */
+export function applyUpgrades(run: Run, save: Save): void {
+  const u = new Set(save.upgrades);
+  const p = run.player;
+  if (u.has('cooler')) p.items.beer += 2;
+  if (u.has('ashtray')) { p.items.cig += 2; p.smokeCost = 1; }
+  if (u.has('tackle')) { const l = pick(Object.values(LURES)); run.lure = { id: l.id, casts: l.casts }; }
+  if (u.has('rack')) run.rodWindow += 0.25;
+  if (u.has('radio')) run.instruments.push(pick(INSTRUMENTS).id);
+  if (u.has('boat2')) { p.maxHp += 10; p.hp += 10; }
+  if (u.has('boat3')) { p.maxHp += 10; p.hp += 10; p.allies.push('backupfish'); }
+  if (u.has('finder')) run.finder = true;
 }
