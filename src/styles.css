@@ -519,3 +519,31 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 @keyframes radio-shake { 50% { transform: rotate(-6deg) translateY(-2px); } }
 .title .btn small { display: block; font: 700 clamp(10px, 2.8vh, 13px)/1.2 var(--body); text-transform: none; margin-top: .2em; }
 .title .btn.armed { background: var(--red); color: var(--cream); }
+/* settings */
+.settings { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(28, 20, 27, .6); animation: fadein .2s ease both; padding: 2vh calc(3vw + var(--safe-r)) 2vh calc(3vw + var(--safe-l)); }
+.set-card { width: min(560px, 100%); max-height: 100%; overflow: auto; padding: 2vh 22px; background: linear-gradient(#fff6dc, #f1dfb4); color: var(--ink); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink); display: flex; flex-direction: column; gap: 1.2vh; }
+.set-card h2 { margin: 0; font: clamp(20px, 6vh, 32px)/1 var(--display); }
+.set-row { display: flex; align-items: center; gap: 10px; font: 700 clamp(13px, 3.6vh, 17px)/1.2 var(--body); min-height: 40px; }
+.set-row > span { flex: 0 0 8.5em; }
+.set-row input[type=range] { flex: 1; accent-color: var(--orange); height: 32px; }
+.set-row input[type=checkbox] { width: 28px; height: 28px; accent-color: var(--teal); }
+.set-row.timing b { min-width: 4.2em; text-align: center; }
+.set-row.timing .btn.ghost.small { min-width: 40px; padding: .3em .5em; }
+.set-help { margin: 0; font: 600 clamp(11px, 3.2vh, 14px)/1.35 var(--body); color: #5a4038; }
+.set-cal { display: flex; justify-content: center; }
+.cal-pad { width: 100%; min-height: 18vh; border: 4px solid var(--ink); border-radius: 16px; background: var(--teal); color: var(--cream); font: clamp(22px, 7vh, 40px)/1 var(--display); cursor: pointer; touch-action: manipulation; }
+.cal-pad small { display: block; font: 700 12px/1.3 var(--body); }
+.cal-pad.pulse { animation: calpulse .3s ease-out; }
+.cal-pad.hit { background: var(--orange); }
+@keyframes calpulse { from { box-shadow: 0 0 0 10px rgba(255, 176, 102, .9); } to { box-shadow: 0 0 0 0 rgba(255, 176, 102, 0); } }
+.set-card > .btn { align-self: flex-start; }
+#stage.reduce-motion .waves, #stage.reduce-motion .boat, #stage.reduce-motion .enemy-art, #stage.reduce-motion .arm-rod, #stage.reduce-motion .prompt { animation: none !important; }
+#stage.reduce-motion[data-drunk] #world { animation: none !important; }
+.set-cal[hidden] { display: none; }
+.set-row.checks { gap: 22px; }
+.set-row.checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+@media (max-height: 500px) {
+  .set-card { gap: .6vh; padding: 1.6vh 18px; }
+  .set-row { min-height: 34px; }
+  .cal-pad { min-height: 14vh; }
+}

@@ -1,4 +1,5 @@
 // LURE MODE: cast, wait for a bite, then win a banjo duel to reel the thing in.
+import { settings } from '../settings';
 import { audio, sfxOut, unlockAudio } from '../audio/audio';
 import { backingBar, LICKS, Layer, Lick, pluck, setBandOutput, warmPlucks } from '../audio/banjo';
 import { sfx } from '../audio/sfx';
@@ -278,7 +279,8 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
   };
 
   const offTap = onTap((tMs) => {
-    const t = Math.min(performance.now(), tMs || performance.now());
+    // players hear the music late on Bluetooth etc.; the calibrated offset shifts taps back
+    const t = Math.min(performance.now(), tMs || performance.now()) - settings.offsetMs;
     let best: Note | null = null;
     let bestDt = Infinity;
     for (const n of resp) {

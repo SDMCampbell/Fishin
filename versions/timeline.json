@@ -1,5 +1,5 @@
 {
-  "current_best": 20,
+  "current_best": 21,
   "versions": [
     {
       "version": 0,
@@ -251,6 +251,18 @@
       "featured": false,
       "note": "Checkpoint in localStorage (fishin-run-v1) at the start of each catch; resume restarts that catch. Title shows Keep fishing with where you were (e.g. The Golden Shallows, catch 2 of 4) and New run, which needs a second tap to throw the run away. Tested: reload mid-run resumes at catch 2 with the bait-shop dock offered, double-tap New run clears the save, no errors. Also moved the title buttons out of the fight-menu style so they sit under the tagline.",
       "path": "versions/v20/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 21,
+      "cycle": 4,
+      "title": "Settings and banjo timing tune-up",
+      "direction": "settings / accessibility",
+      "hypothesis": "A gear button with music and sound volume, less shaking, vibration, and a tap-along timing calibration will make the banjo duel fair on phones with Bluetooth or laggy audio, where every tap otherwise reads as late.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Gear button next to mute. Calibration plays 12 banjo notes; the median tap offset (first two ignored) becomes the duel's timing offset, with -/+ nudges. Less shaking turns off screen shake, punch-in zoom and idle bobbing; defaults on when the OS asks for reduced motion. Tested phone and desktop: simulated taps 80 ms late calibrated to +65/+70 ms (timer jitter), settings saved, no errors.",
+      "path": "versions/v21/index.html",
       "date": "2026-12-15"
     }
   ]

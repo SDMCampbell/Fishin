@@ -22,10 +22,10 @@ export function audio(): AudioContext | null {
   comp.ratio.value = 4;
   master.connect(comp).connect(ctx.destination);
   musicBus = ctx.createGain();
-  musicBus.gain.value = 0.8;
+  musicBus.gain.value = vols.music;
   musicBus.connect(master);
   sfxBus = ctx.createGain();
-  sfxBus.gain.value = 1;
+  sfxBus.gain.value = vols.sfx;
   sfxBus.connect(master);
   return ctx;
 }
@@ -38,6 +38,16 @@ export function unlockAudio(): void {
 
 export function musicOut(): AudioNode | null { audio(); return musicBus; }
 export function sfxOut(): AudioNode | null { audio(); return sfxBus; }
+
+/** Music and sfx volume (0..1), from settings. */
+let vols = { music: 0.8, sfx: 1 };
+export function setVolumes(music: number, sfx: number): void {
+  vols = { music, sfx };
+  if (ctx && musicBus && sfxBus) {
+    musicBus.gain.setTargetAtTime(music, ctx.currentTime, 0.03);
+    sfxBus.gain.setTargetAtTime(sfx, ctx.currentTime, 0.03);
+  }
+}
 
 export function isMuted(): boolean { return muted; }
 export function setMuted(m: boolean): void {

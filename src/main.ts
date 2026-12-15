@@ -1,4 +1,5 @@
 import './styles.css';
+import { initSettings } from './ui/settingsPanel';
 import { clearRun, loadRun, saveRun } from './game/runsave';
 import { playMusic, stopMusic } from './audio/music';
 import { icon } from './art';
@@ -145,6 +146,7 @@ async function main(): Promise<void> {
   const app = document.getElementById('app')!;
   scene.mount(app);
   mountCorner(scene.stage);
+  initSettings();
   const save = loadSave();
   applyBoat(save);
   let first = true;

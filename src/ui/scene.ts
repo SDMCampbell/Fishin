@@ -1,5 +1,6 @@
 // The first-person lake: layered painted SVGs in a scaled "world", plus the
 // player's arms and effect layers in screen space.
+import { settings } from '../settings';
 import { artEl } from '../art';
 
 export const WORLD_W = 1040;
@@ -263,11 +264,12 @@ class Scene {
   // --- effects ---------------------------------------------------------------
 
   shake(strength: 'small' | 'big' = 'small'): void {
+    if (strength === 'big' && settings.haptics && navigator.vibrate) try { navigator.vibrate(60); } catch { /* ignore */ }
+    if (settings.reduceMotion) return;
     this.stage.classList.remove('shake-small', 'shake-big');
     void this.stage.offsetWidth;
     this.stage.classList.add(`shake-${strength}`);
     window.setTimeout(() => this.stage.classList.remove(`shake-${strength}`), 450);
-    if (strength === 'big' && navigator.vibrate) try { navigator.vibrate(60); } catch { /* ignore */ }
   }
 
   flash(color: string, ms = 260): void {
@@ -304,6 +306,7 @@ class Scene {
 
   /** Freeze every animation for a beat so hits land. */
   hitstop(ms = 90, zoom = false): void {
+    if (settings.reduceMotion) zoom = false;
     this.stage.classList.add('hitstop');
     if (zoom) this.stage.classList.add('punchin');
     window.setTimeout(() => this.stage.classList.remove('hitstop'), ms);

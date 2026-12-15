@@ -1,8 +1,10 @@
 import { isMuted, setMuted, unlockAudio } from '../audio/audio';
 import { el } from './lure';
+import { openSettings } from './settingsPanel';
 
 export function mountCorner(stage: HTMLElement): void {
   const box = el('div', 'corner-btns no-tap', `
+    <button type="button" data-set aria-label="Settings">&#x2699;</button>
     <button type="button" data-mute aria-label="Sound on or off"></button>
     <button type="button" data-fs aria-label="Full screen">&#x26F6;</button>`);
   stage.appendChild(box);
@@ -10,6 +12,8 @@ export function mountCorner(stage: HTMLElement): void {
   const paint = () => { mute.textContent = isMuted() ? '\u{1F507}' : '\u{1F50A}'; mute.setAttribute('aria-pressed', String(isMuted())); };
   paint();
   mute.addEventListener('click', () => { unlockAudio(); setMuted(!isMuted()); paint(); mute.blur(); });
+  const gear = box.querySelector('[data-set]') as HTMLButtonElement;
+  gear.addEventListener('click', () => { gear.blur(); openSettings(stage); });
   const fs = box.querySelector('[data-fs]') as HTMLButtonElement;
   const canFs = !!document.documentElement.requestFullscreen;
   if (!canFs) fs.remove();
