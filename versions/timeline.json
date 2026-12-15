@@ -1,5 +1,5 @@
 {
-  "current_best": 64,
+  "current_best": 65,
   "versions": [
     {
       "version": 0,
@@ -778,6 +778,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Getting hit now slaps a red radial burst into the screen edges with paint splats in the corners (bigger on crits) on top of a softer flash. Below 30% Guts the vignette gets a red edge that pulses in a lub-dub heartbeat (opacity only, compositor cheap; static under reduce-motion), cleared when the fight ends or you black out. Damage you take now pops lower (76% height) so it no longer covers the enemy's face. Fight playtests clean on phone and desktop.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 65,
+      "cycle": 11,
+      "title": "The Gazette prints a real photo",
+      "direction": "end screens",
+      "hypothesis": "Putting a halftoned newspaper photo of the fish that beat you (or Earl belly-up) into the empty photo box turns the end screen from a placeholder into a punchline.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The Bait Shack Gazette's photo box was a grey halftone with a caption and nothing in it. It now prints the enemy that knocked you out, grayscale/sepia with a halftone dot screen and vignette, showing its gloating talk face, with captions that name it ('CHAD POSES WITH THE EVIDENCE.'). The win edition prints Earl upside down with his hurt face. Verified by playing real runs to the end: a KO in the Toxic Deep (78 s with automove) and an Earl win (88 s), no errors.",
       "path": null,
       "date": "2026-12-15"
     }

@@ -4,7 +4,11 @@ import { knockout, victory } from './ui/ko';
 import { initSettings } from './ui/settingsPanel';
 import { clearRun, loadRun, saveRun } from './game/runsave';
 import { playMusic, stopMusic } from './audio/music';
-import { icon } from './art';
+import { icon, svgMarkup } from './art';
+import { ENEMIES } from './game/data';
+
+/** Whoever knocked you out last, for the newspaper photo. */
+let lastFoe = 'boot';
 import { sfx } from './audio/sfx';
 import { pick } from './game/rng';
 import { applyUpgrades, newRun, Run } from './game/run';
@@ -129,7 +133,7 @@ async function playRun(save: Save, resumed: Run | null = null): Promise<{ won: b
         await reveal(key, z.bossName);
       } else await reveal(key);
       const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure, fiddle: inst.has('fiddle'), band: [...inst] });
-      if (res === 'lose') { tick(); return { won: false, run }; }
+      if (res === 'lose') { tick(); lastFoe = key; return { won: false, run }; }
       if (res === 'win') run.caught++; else run.talked++;
       if (run.zone === ZONES.length - 1) { tick(); return { won: true, run }; }
       const h = breather(p);
@@ -189,12 +193,14 @@ async function main(): Promise<void> {
     const stats = `${fmtTime(run.ms)} on the water${newBest ? ' (new record!)' : ''}. Beat up ${run.caught}, talked down ${run.talked}, finished with ${run.player.clams} clams.`;
     // The end of a run is reported by the local rag, the Bait Shack Gazette.
     const KO_HEADS = ['LOCAL ANGLER FOUND FACE-DOWN IN ROWBOAT', 'MAN LOSES FIST FIGHT TO LAKE', 'FISH 1, GUY 0', 'BAIT SHACK REGULAR NAPS IN BILGE WATER'];
-    const KO_PICS = ['PHOTO: TOO EMBARRASSING TO PRINT', 'PICTURED: NOTHING. HE ASKED US NOT TO.', 'PHOTO WITHHELD AT MARGE\'S REQUEST'];
+    const foe = ENEMIES[lastFoe]?.name ?? 'A local fish';
+    const KO_PICS = [`PICTURED: ${foe}, WHO SAYS IT WAS \u201cHONESTLY KIND OF EASY.\u201d`, `${foe} POSES WITH THE EVIDENCE.`, `${foe} DECLINED TO COMMENT, THEN COMMENTED AT LENGTH.`].map(t => t.toUpperCase());
+    const photo = (key: string, face: string, cls = '') => `<div class="ph-art ${cls}" data-face="${face}" aria-hidden="true">${svgMarkup('enemies/' + key, true)}</div>`;
     const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
     const masthead = `<div class="mast"><span>Vol. ${save.runs}</span><b>The Bait Shack Gazette</b><span>Still 25&cent;</span></div>`;
     const screen = won
-      ? el('div', 'blackout win', `<div class="confetti">${'<i></i>'.repeat(40)}</div><div class="gazette">${masthead}<h2>KING OF THE LAKE</h2><div class="cols"><div class="pic win-pic"><span>EARL, MOMENTS AFTER. HE DID NOT WISH TO COMMENT.</span></div><div><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p></div></div><button class="btn">Back to the dock</button></div>`)
-      : el('div', 'blackout', `<div class="gazette">${masthead}<h2>${pick(KO_HEADS)}</h2><div class="cols"><div class="pic"><span>${pick(KO_PICS)}</span></div><div><p class="lede"><b>YOU BLACKED OUT.</b> Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats} Marge took half your clams for the tab: ${icon('clam')} ${banked} banked for boat upgrades.</p></div></div><button class="btn">Back to the dock</button></div>`);
+      ? el('div', 'blackout win', `<div class="confetti">${'<i></i>'.repeat(40)}</div><div class="gazette">${masthead}<h2>KING OF THE LAKE</h2><div class="cols"><div class="pic win-pic">${photo('earl', 'hurt', 'belly-up')}<span>EARL, MOMENTS AFTER. HE DID NOT WISH TO COMMENT.</span></div><div><p>One-Eyed Earl floats belly-up, muttering. The lake is yours. ${stats} ${icon('clam')} ${banked} banked.</p></div></div><button class="btn">Back to the dock</button></div>`)
+      : el('div', 'blackout', `<div class="gazette">${masthead}<h2>${pick(KO_HEADS)}</h2><div class="cols"><div class="pic">${photo(lastFoe, 'talk')}<span>${pick(KO_PICS)}</span></div><div><p class="lede"><b>YOU BLACKED OUT.</b> Marge from the bait shack fished you out of the lake again. She kept your rod, your weapons and your tricks to cover the bar tab. The boat's in your name, though. She can't touch the boat.</p><p class="small">${stats} Marge took half your clams for the tab: ${icon('clam')} ${banked} banked for boat upgrades.</p></div></div><button class="btn">Back to the dock</button></div>`);
     scene.ui.appendChild(screen);
     (screen.querySelector('button') as HTMLButtonElement).focus();
     await new Promise<void>(res => screen.querySelector('button')!.addEventListener('click', () => res()));
