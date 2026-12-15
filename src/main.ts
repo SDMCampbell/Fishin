@@ -4,6 +4,7 @@ import { sfx } from './audio/sfx';
 import { pick } from './game/rng';
 import { newRun, Run } from './game/run';
 import { catchScale, ZONES } from './game/zones';
+import { LURES } from './game/data';
 import { debug, expose } from './debug';
 import { mountCorner } from './ui/corner';
 import { runFight } from './ui/fight';
@@ -16,7 +17,7 @@ function chip(run: Run, boss: boolean): HTMLDivElement {
   const z = ZONES[run.zone];
   const total = z.catches + 1;
   const dots = Array.from({ length: total }, (_, i) => `<i class="${i < run.fightInZone ? 'done' : i === run.fightInZone ? 'now' : ''} ${i === total - 1 ? 'boss' : ''}"></i>`).join('');
-  const c = el('div', 'zone-chip', `<b>${z.name}</b><span class="dots">${dots}</span><span>${boss ? 'BOSS' : `Catch ${run.fightInZone + 1}/${z.catches}`}</span><span class="cl">${icon('clam')}${run.player.clams}</span>`);
+  const c = el('div', 'zone-chip', `<b>${z.name}</b><span class="dots">${dots}</span><span>${boss ? 'BOSS' : `Catch ${run.fightInZone + 1}/${z.catches}`}</span><span class="cl">${icon('clam')}${run.player.clams}</span>${run.lure ? `<span class="lure">${icon(LURES[run.lure.id].icon)}${LURES[run.lure.id].name} &times;${run.lure.casts}</span>` : ''}`);
   scene.ui.appendChild(c);
   return c;
 }
@@ -38,6 +39,8 @@ async function zoneIntro(run: Run): Promise<void> {
 async function playRun(): Promise<{ won: boolean; run: Run }> {
   const run = newRun();
   const p = run.player;
+  const dl = new URLSearchParams(location.search).get('lure');
+  if (debug.zone >= 0 && dl && LURES[dl]) run.lure = { id: dl, casts: LURES[dl].casts };
   for (run.zone = debug.zone; run.zone < ZONES.length; run.zone++) {
     const z = debug.short ? { ...ZONES[run.zone], catches: Math.min(1, ZONES[run.zone].catches) } : ZONES[run.zone];
     await zoneIntro(run);
@@ -47,6 +50,8 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
       const c = chip(run, boss);
       const r = await runLure({ tier: boss ? Math.min(2, z.tier + 1) : z.tier, windowMul: run.rodWindow, exchanges: boss ? 4 : 3 });
       c.remove();
+      const lure = run.lure?.id ?? null;
+      if (run.lure && --run.lure.casts <= 0) run.lure = null;
       if (boss) {
         const bb = el('div', 'banner boss', `BOSS FISH!<small>${z.bossName}</small>`);
         scene.ui.appendChild(bb);
@@ -55,11 +60,11 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
         await wait(1200);
         bb.remove();
       } else await reveal(key);
-      const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined });
+      const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure });
       if (res === 'lose') return { won: false, run };
       if (res === 'win') run.caught++; else run.talked++;
       if (run.zone === ZONES.length - 1) return { won: true, run };
-      await chooseReward(run);
+      await chooseReward(run, lure === 'stink' ? 4 : 3);
       await scene.setArm('rod');
     }
   }

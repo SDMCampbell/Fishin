@@ -50,13 +50,22 @@ class FightUI {
   }
 
   renderPlate(e: Enemy): void {
+    this.syncStatus(e);
     const pct = Math.round((e.hp / e.maxHp) * 100);
     const t = TYPE_INFO[e.type];
     this.plate.innerHTML = `
       <div class="name">${e.def.name}<small>${e.def.title}</small></div>
       <div class="bar ehp"><i style="width:${pct}%"></i></div>
       <div class="type" style="--c:${t.color}">${icon(t.icon)}${t.label}</div>
+      ${e.statuses.length ? `<div class="sts">${e.statuses.map(x => `<span class="st st-${x.kind}">${x.kind} ${x.turns}</span>`).join('')}</div>` : ''}
       ${e.def.swears ? `<div class="jar" title="Swear jar: pays out a clam per 3 bleeps">${icon('talk')}<span>${swearJar.count}</span></div>` : ''}`;
+  }
+
+  // reflect statuses on the enemy art
+  syncStatus(e: Enemy): void {
+    const en = scene.enemyEl();
+    if (!en) return;
+    for (const k of ['burn', 'stun', 'bleed', 'guard', 'pumped']) en.classList.toggle(`st-${k}`, e.statuses.some(x => x.kind === k));
   }
 
   bumpJar(): void {
@@ -169,8 +178,10 @@ const ui = new FightUI();
 
 const MUTTERS = ['####.', '#### ####ing ####.', 'Come ON, ######.', 'Any ####ing day now.', '...######.', 'Oh for ####\'s sake.', 'Tick tock, ####face.', 'I got ####ing places to be.', '#### this lake.'];
 
-export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string } = {}): Promise<FightResult> {
-  const e = newEnemy(key, opts.scale ?? 1);
+export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string; lure?: string | null } = {}): Promise<FightResult> {
+  const e = newEnemy(key, (opts.scale ?? 1) * (opts.lure === 'stink' ? 1.2 : 1));
+  if (opts.lure === 'glow') e.statuses.push({ kind: 'stun', turns: 1 });
+  if (opts.lure === 'hot') e.statuses.push({ kind: 'burn', turns: 3 });
   if (opts.boss) e.def = { ...e.def, name: opts.boss.split(',')[0], title: opts.boss.split(',')[1]?.trim() ?? e.def.title };
   const def = e.def;
   ui.mount();
@@ -181,6 +192,8 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
   ui.renderPlate(e);
   await scene.setArm(WEAPONS[p.weapon].arm);
   await say(pick(def.lines.intro), def.voice);
+  if (opts.lure === 'glow') { ui.narrate(`The <b>Glow Worm</b> left it dizzy.`); await wait(1000); }
+  if (opts.lure === 'hot') { ui.narrate(`The <b>Ghost Pepper Jig</b> set its mouth on fire!`); scene.pop('BURNING', ...scene.enemyCenter(), 'small bad'); await wait(1000); }
   if (bonus === 'perfect') { ui.narrate(`<b>Perfect reel!</b> ${def.name} is dizzy and bruised from the boat.`); await wait(1300); }
   else if (bonus === 'good') { ui.narrate(`Nice reeling. ${def.name} took a few knocks on the way up.`); await wait(1100); }
   let enemyFirst = bonus === 'sloppy';
@@ -220,7 +233,7 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
     clearBubble();
     scene.enemyEl()?.classList.add('sink');
     sfx.splash(false);
-    const clams = Math.round(def.clams[0] + Math.random() * (def.clams[1] - def.clams[0]));
+    const clams = Math.round((def.clams[0] + Math.random() * (def.clams[1] - def.clams[0])) * (opts.lure === 'spoon' ? 1.6 : 1));
     p.clams += clams;
     const jar = Math.floor(swearJar.count / 3);
     p.clams += jar;

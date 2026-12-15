@@ -102,6 +102,14 @@ const scenarios = {
     await page.waitForSelector('.bubble .censor', { timeout: 20000 });
     await sleep(500); await shot('swear');
   },
+  async lure(page, shot) {
+    await sleep(400);
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.zone-chip .lure', { timeout: 20000 });
+    await sleep(300); await shot('chip');
+    await page.waitForSelector('.fight .narr', { timeout: 90000 });
+    await sleep(1200); await shot('lure-effect');
+  },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
     await page.exposeFunction('__snap', async name => { await shot(name); });

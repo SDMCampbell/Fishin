@@ -311,3 +311,11 @@ export const ENEMIES: Record<string, EnemyDef> = {
 export const JUNK = ['boot', 'sponge', 'starfish', 'tincan', 'sock'];
 export const FISHFOLK = ['catfish', 'crab', 'blobfish', 'carp'];
 export const MUTANTS = ['roy', 'prawn', 'kraken', 'shark'];
+
+export type LureDef = { id: string; name: string; icon: string; casts: number; desc: string };
+export const LURES: Record<string, LureDef> = {
+  spoon: { id: 'spoon', name: 'Shiny Spoon', icon: 'lure-spoon', casts: 3, desc: '+60% clams from the next 3 catches.' },
+  stink: { id: 'stink', name: 'Stink Bait', icon: 'lure-stink', casts: 3, desc: 'Next 3 catches are 20% beefier, but you pick from 4 reward cards.' },
+  glow: { id: 'glow', name: 'Glow Worm', icon: 'lure-glow', casts: 3, desc: 'Next 3 catches come up dizzy and lose their first turn.' },
+  hot: { id: 'hot', name: 'Ghost Pepper Jig', icon: 'lure-hot', casts: 2, desc: 'Next 2 catches come up on fire (burn for 3 turns).' },
+};

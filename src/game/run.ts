@@ -7,7 +7,7 @@ export type Run = {
   zone: number;           // 0 gold shallows, 1 dusk reeds, 2 toxic deep, 3 Earl
   fightInZone: number;
   rodWindow: number;      // banjo hit-window multiplier
-  lures: { id: string; casts: number }[];
+  lure: { id: string; casts: number } | null;
   instruments: Layer[];
   caught: number;
   talked: number;
@@ -15,5 +15,5 @@ export type Run = {
 };
 
 export function newRun(): Run {
-  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lures: [], instruments: [], caught: 0, talked: 0, taken: [] };
+  return { player: newPlayer(), zone: 0, fightInZone: 0, rodWindow: 1, lure: null, instruments: [], caught: 0, talked: 0, taken: [] };
 }

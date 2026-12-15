@@ -1,5 +1,5 @@
 {
-  "current_best": 8,
+  "current_best": 9,
   "versions": [
     {
       "version": 0,
@@ -107,6 +107,18 @@
       "featured": true,
       "note": "Fish people now mutter bleeped curses while you decide, on top of their bleeped barks. Every swear is a black BLEEP bar in text and a 1 kHz bleep in audio. A swear jar on the nameplate counts them and pays a clam per three.",
       "path": "versions/v8/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 9,
+      "cycle": 2,
+      "title": "Lures that last a few casts",
+      "direction": "content",
+      "hypothesis": "Players can plan a few catches ahead with lures whose effect and remaining casts are always visible.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Four lures join the reward pool: Shiny Spoon (more clams), Stink Bait (beefier fish, 4 reward cards), Glow Worm (catches come up dizzy) and Ghost Pepper Jig (catches come up burning). The progress chip shows the active lure and casts left, and the nameplate and the fish itself now show burn, stun, bleed and buffs.",
+      "path": "versions/v9/index.html",
       "date": "2026-12-15"
     }
   ]

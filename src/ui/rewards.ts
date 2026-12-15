@@ -9,8 +9,8 @@ import { icon } from '../art';
 import { el } from './lure';
 import { scene, wait } from './scene';
 
-export async function chooseReward(run: Run): Promise<Reward> {
-  const cards = rollRewards(run);
+export async function chooseReward(run: Run, n = 3): Promise<Reward> {
+  const cards = rollRewards(run, n);
   const box = el('div', 'rewards', `<h2>Pick one</h2><div class="cards"></div><p class="hint">${icon('clam')} ${run.player.clams} clams &middot; Guts ${run.player.hp}/${run.player.maxHp}</p>`);
   const row = box.querySelector('.cards')!;
   scene.ui.appendChild(box);
@@ -23,7 +23,7 @@ export async function chooseReward(run: Run): Promise<Reward> {
       const art = artEl(c.art, 'card-art', true);
       b.appendChild(art);
       const extra = c.kind === 'weapon' ? weaponLine(c.id.slice(2)) : '';
-      b.insertAdjacentHTML('beforeend', `<span class="kind">${c.kind === 'weapon' ? 'New weapon' : c.kind === 'rod' ? 'Rod upgrade' : c.kind === 'item' ? 'Supplies' : c.kind === 'heal' ? 'Rest' : 'Upgrade'}</span><b>${c.name}</b><span class="desc">${c.desc}</span>${extra}`);
+      b.insertAdjacentHTML('beforeend', `<span class="kind">${c.kind === 'weapon' ? 'New weapon' : c.kind === 'rod' ? 'Rod upgrade' : c.kind === 'item' ? 'Supplies' : c.kind === 'lure' ? `Lure &middot; ${c.desc.match(/\d+/)?.[0] ?? ''} casts` : c.kind === 'heal' ? 'Rest' : 'Upgrade'}</span><b>${c.name}</b><span class="desc">${c.desc}</span>${extra}`);
       b.addEventListener('click', () => res(c));
       row.appendChild(b);
     });

@@ -344,3 +344,15 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 @keyframes jarbump { 50% { transform: scale(1.35) rotate(-8deg); } }
 .bubble.mutter { font-size: clamp(10px, 3vh, 14px); padding: 6px 10px; opacity: .92; transform: translateY(40%); }
 .bubble.gone { opacity: 0; transition: opacity .3s; }
+.zone-chip .lure { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 4px; border-radius: 99px; background: rgba(255, 217, 138, .2); color: var(--sand); }
+.cards { flex-wrap: nowrap; }
+.plate .sts { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+.plate .st { font: 800 10px/1 var(--body); text-transform: uppercase; padding: 3px 6px; border-radius: 6px; background: #4a3442; letter-spacing: .05em; }
+.plate .st-burn { background: #c8483c; } .plate .st-stun { background: #8a6a20; } .plate .st-bleed { background: #7a1f2a; } .plate .st-guard { background: #3f6d75; } .plate .st-pumped { background: #6b4a7a; }
+.enemy.st-burn .enemy-art { animation: breathe 2.4s ease-in-out infinite, burnflick .35s steps(2) infinite; }
+@keyframes burnflick { 0% { filter: drop-shadow(0 -4px 6px rgba(255, 120, 40, .9)); } 50% { filter: drop-shadow(0 -10px 12px rgba(255, 70, 30, .95)); } }
+.enemy.st-stun::before { content: '\2605 \2605 \2605'; position: absolute; left: 50%; top: -4%; transform: translateX(-50%); font-size: 26px; color: #ffd98a; -webkit-text-stroke: 1.5px #2c222b; animation: orbit 1s linear infinite; white-space: nowrap; z-index: 2; }
+@keyframes orbit { 0% { transform: translateX(-50%) rotate(-8deg) scale(1); } 50% { transform: translateX(-50%) rotate(8deg) scale(1.15); } 100% { transform: translateX(-50%) rotate(-8deg) scale(1); } }
+.enemy.st-bleed .enemy-art { filter: drop-shadow(0 6px 0 rgba(160, 20, 30, .45)); }
+.enemy.st-guard .enemy-art { filter: drop-shadow(0 0 10px rgba(159, 224, 216, .9)); }
+.enemy.st-pumped .enemy-art { filter: drop-shadow(0 0 10px rgba(255, 90, 74, .9)); }
