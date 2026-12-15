@@ -586,3 +586,19 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 @keyframes cardpick { 50% { transform: translateY(-14px) scale(1.12) rotate(-2deg); } 100% { transform: translateY(-8px) scale(1.06) rotate(-1deg); } }
 .card.dropped { animation: carddrop .4s ease-in forwards; }
 @keyframes carddrop { to { transform: translateY(40vh) rotate(8deg); opacity: 0; } }
+/* knockout sequence */
+#world { transition: rotate 2.4s cubic-bezier(.5, 0, .7, .4), translate 2.4s cubic-bezier(.5, 0, .7, .4), filter 2.4s ease-in; }
+#stage.ko-fall #world { animation: none !important; rotate: -18deg; translate: 0 12%; filter: blur(3px) saturate(.6); }
+.arm { transition: translate 1.6s ease-in; }
+#stage.ko-fall .arm { translate: 0 80%; }
+.ko-lids { position: absolute; inset: 0; z-index: 45; pointer-events: none; }
+.ko-lids i { position: absolute; left: -5%; right: -5%; height: 52%; background: #0d0a0d; }
+.ko-lids .top { top: 0; border-radius: 0 0 50% 50% / 0 0 40% 40%; transform: translateY(-102%); animation: lidtop 2.6s cubic-bezier(.6, 0, .4, 1) forwards; }
+.ko-lids .bot { bottom: 0; border-radius: 50% 50% 0 0 / 40% 40% 0 0; transform: translateY(102%); animation: lidbot 2.6s cubic-bezier(.6, 0, .4, 1) forwards; }
+@keyframes lidtop { 0% { transform: translateY(-102%); } 35% { transform: translateY(-60%); } 45% { transform: translateY(-80%); } 75% { transform: translateY(-30%); } 82% { transform: translateY(-45%); } 100% { transform: translateY(0); } }
+@keyframes lidbot { 0% { transform: translateY(102%); } 35% { transform: translateY(60%); } 45% { transform: translateY(80%); } 75% { transform: translateY(30%); } 82% { transform: translateY(45%); } 100% { transform: translateY(0); } }
+.ko-voice { position: absolute; inset: 0; z-index: 46; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1vh; background: #0d0a0d; text-align: center; padding: 0 8vw; }
+.ko-voice small { font: 800 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #8a7a80; }
+.ko-voice p { margin: 0; font: italic 700 clamp(16px, 5.5vh, 30px)/1.3 var(--body); color: #e8d9b8; filter: blur(.6px); }
+.ko-voice p.in { animation: kovoice 1.7s ease both; }
+@keyframes kovoice { 0% { opacity: 0; transform: scale(.96); filter: blur(4px); } 25%, 75% { opacity: 1; transform: none; filter: blur(.4px); } 100% { opacity: 0; filter: blur(3px); } }

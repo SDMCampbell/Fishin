@@ -1,4 +1,5 @@
 import './styles.css';
+import { knockout } from './ui/ko';
 import { initSettings } from './ui/settingsPanel';
 import { clearRun, loadRun, saveRun } from './game/runsave';
 import { playMusic, stopMusic } from './audio/music';
@@ -162,6 +163,7 @@ async function main(): Promise<void> {
     }
     if (!resumed && save.runs > 0) { playMusic('dock'); await showShack(save, opening); }
     const { won, run } = await playRun(save, resumed);
+    if (!won) await knockout();
     resumed = null;
     clearRun();
     const banked = won ? run.player.clams : Math.ceil(run.player.clams / 2);
@@ -184,6 +186,7 @@ async function main(): Promise<void> {
 }
 
 expose('scene', scene);
+expose('ko', knockout);
 expose('event', (id: string) => { const r = newRun(); r.player.clams = 30; return playEvent(r, EVENTS.find(e => e.id === id)!); });
 expose('shop', () => { const r = newRun(); r.player.clams = 30; r.player.hp = 20; return openShop(r); });
 main();

@@ -1,5 +1,5 @@
 {
-  "current_best": 27,
+  "current_best": 28,
   "versions": [
     {
       "version": 0,
@@ -335,6 +335,18 @@
       "featured": false,
       "note": "Cards deal as bobber-backed card backs, flip in rarity order ~230 ms apart (common tick, rare/epic chime + glow), and can't be tapped until face up, so a stray tap can't pick a card blind. Rare/epic get a ribbon; epic picks play the fanfare. The picked card pops, the others drop off. Auto playtest passes; screenshots show deal, flip, all face up, and pick.",
       "path": "versions/v27/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 28,
+      "cycle": 5,
+      "title": "Blacking out, Marge's voice in the dark",
+      "direction": "narrative beat: losing",
+      "hypothesis": "Turning the loss from a cut to a black card into a short knockout (the world tips over and blurs, your eyelids flutter shut over a slowing heartbeat, then Marge's voice drifts in over the dark) will make dying funny and tie it to the reason you keep your boat.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "New ui/ko.ts runs before the blackout card: music fades, the lake tilts 18 degrees and blurs, your arms drop, eyelids close in three flutters with four slowing heartbeats, then 2-3 lines from Marge ('Dale, grab their ankles. No, the OTHER ankles.', with a bleeped one). Respects Less shaking (no tilt) and drunk sway. Losing full run (sloppy autoplay) ends in the blackout card, no errors; frames checked.",
+      "path": "versions/v28/index.html",
       "date": "2026-12-15"
     }
   ]
