@@ -1,5 +1,5 @@
 {
-  "current_best": 55,
+  "current_best": 56,
   "versions": [
     {
       "version": 0,
@@ -671,6 +671,18 @@
       "featured": false,
       "note": "Designer agent rewrote art/generators/backgrounds/shore.js: hazy far hills, a slate tree line, warm near pines, plus the leaky water tower with a band-aid, Marge's crooked BAIT shack with a cat in the window, a dock, a canoe, a glowing outhouse and a fish billboard with a crow. It is 25.4 KB after svgo, and check-svg reports ok. In game it reads in gold and dusk, a touch pale under the horizon haze. Reel playtest is clean on phone and desktop. (The generators need a CommonJS copy to run because package.json is ESM; noted in the brief.)",
       "path": "versions/v55/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 56,
+      "cycle": 10,
+      "title": "Designer repaint: three painted skies",
+      "direction": "art (Designer agent)",
+      "hypothesis": "Replacing the stacked-bubble clouds with painted cumulus (warm light on the sun side, cool shade under, wisps toward the horizon) and putting the sun and moons exactly on the bloom anchors will make the light layers and the sky agree.",
+      "outcome": "combined",
+      "featured": false,
+      "note": "Designer agent rewrote sky-gold.js and sky-night.js with a new shared sky-paint.js. Gold has a fish-skeleton cloud and a gull dropping a present; dusk has a bat carrying a tiny beer; toxic has a band-aid on the cracked moon. The sun and moons now sit within 5 units of the CSS bloom points (they used to be 10-20 off), and content is clipped to the viewBox. I softened the fish cloud to 55% opacity because at full strength it read as a bone sticker. Sizes after svgo: 25.9 / 25.2 / 23.5 KB; check-svg ok. The new gold clouds are less bold than the old big puffs but more painterly; dusk and toxic are clearly better.",
+      "path": "versions/v56/index.html",
       "date": "2026-12-15"
     }
   ]
