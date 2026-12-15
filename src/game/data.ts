@@ -196,12 +196,12 @@ export const ENEMIES: Record<string, EnemyDef> = {
     },
   },
   blobfish: {
-    key: 'blobfish', name: 'Dr. Blob', title: 'Life Coach (Unlicensed)', type: 'squishy', tier: 1, hp: 40, def: 1, voice: 100, clams: [8, 13], swears: true,
+    key: 'blobfish', name: 'Dr. Blob', title: 'Life Coach (Unlicensed)', type: 'squishy', tier: 1, hp: 32, def: 1, voice: 100, clams: [8, 13], swears: true,
     likes: ['cig'], hates: ['clams'],
     moves: [
       { name: 'Passive-Aggressive Lecture', power: 5, acc: 1, debuff: 'soaked', debuffTurns: 2, line: 'I\'m not mad. I\'m DISAPPOINTED.' },
-      { name: 'Jiggle Slam', power: 8, acc: 0.85 },
-      { name: 'Self-Care Day', heal: 9, weight: 0.5, line: 'I\'m putting myself first.' },
+      { name: 'Jiggle Slam', power: 7, acc: 0.85 },
+      { name: 'Self-Care Day', heal: 7, weight: 0.4, line: 'I\'m putting myself first.' },
     ],
     lines: {
       intro: ['Let\'s unpack why you felt the need to HOOK me.', 'This is a safe space, you little ####.'],
@@ -247,7 +247,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
     key: 'prawn', name: 'Mega Prawn', title: 'Never Skips Claw Day', type: 'crunchy', tier: 2, hp: 62, def: 3, voice: 125, clams: [15, 21], swears: true,
     likes: ['clams'], hates: ['worm'],
     moves: [
-      { name: 'Club Punch', power: 14, acc: 0.75, line: 'Fastest punch in the ####ing sea!' },
+      { name: 'Club Punch', power: 13, acc: 0.75, line: 'Fastest punch in the ####ing sea!' },
       { name: 'Rainbow Combo', power: 5, hits: 3, acc: 0.85 },
       { name: 'Flex', buff: 'pumped', weight: 0.6, line: 'Look at THESE ####ing guns.' },
     ],
@@ -274,10 +274,10 @@ export const ENEMIES: Record<string, EnemyDef> = {
     },
   },
   shark: {
-    key: 'shark', name: 'Chad', title: 'Swole Shark', type: 'crunchy', tier: 2, hp: 64, def: 3, voice: 90, clams: [16, 22], swears: true,
+    key: 'shark', name: 'Chad', title: 'Swole Shark', type: 'crunchy', tier: 2, hp: 58, def: 3, voice: 90, clams: [16, 22], swears: true,
     likes: ['beer'], hates: ['cig'],
     moves: [
-      { name: 'Protein Slam', power: 13, acc: 0.85 },
+      { name: 'Protein Slam', power: 12, acc: 0.85 },
       { name: 'Bro Hug', power: 8, acc: 0.95, debuff: 'tangled', debuffTurns: 1, line: 'Bring it IN, ######.' },
       { name: 'Shaker Break', heal: 12, weight: 0.5, line: 'Gotta hit my macros.' },
     ],

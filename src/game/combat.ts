@@ -40,7 +40,7 @@ export type Ev =
 
 export function newPlayer(): Player {
   return {
-    hp: 30, maxHp: 30, power: 0, aim: 0, tough: 0,
+    hp: 40, maxHp: 40, power: 0, aim: 0, tough: 0,
     buzz: 0, nerve: 1, maxNerve: 3,
     weapon: 'fists',
     items: { beer: 2, cig: 2, worm: 99, clams: 0 },
@@ -262,6 +262,14 @@ export function allyTurn(p: Player, e: Enemy, turn: number, r: Rng = defaultRng)
     }
   }
   return out;
+}
+
+/** After a fight you catch your breath and eat half a sandwich from the cooler. */
+export function breather(p: Player): number {
+  const h = Math.min(p.maxHp - p.hp, Math.max(4, Math.round(p.maxHp * 0.15)));
+  p.hp += h;
+  p.buzz = Math.max(0, p.buzz - 30);
+  return h;
 }
 
 /** Apply the reel result to the start of a fight. */

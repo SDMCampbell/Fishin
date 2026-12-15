@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 11,
-  "strongest_version": 11,
+  "last_completed_version": 12,
+  "strongest_version": 12,
   "in_progress_round": null,
-  "next_round_brief": "v11 strongest. Protect: allies acting visibly. Weakness: balance is unknown across 16 fights; zone 2 and 3 enemies may be impossible or trivial, and the run length is unmeasured. Next: a headless balance simulator using the real combat code (heuristic player, sampled reel scores) to measure win rate, deaths by zone and run time, then tune enemy HP/damage, rewards and the starting kit.",
-  "last_cycle_review": "Cycle 1 (v1-v6) built the whole skeleton: banjo duel reeling (v1), first-person typed combat (v2), beer/cig tradeoffs with drunk vision (v3), always-on Talk with gift odds (v4), 3-card rewards (v5) and a zoned run with bosses (v6). Biggest difference: v1's banjo duel and v2's PoV punch feedback; they define the game. Repetitive: every round added another menu layer to the same bottom-left panel. More ambitious next: real swearing audio, lures/instruments/allies so builds diverge, and a balance simulator. Directions tried: core-interaction (v1-v4) and content (v5-v6) plus a visual-style touch in v3; layout was never questioned, so cycle 2 opens with a layout experiment (two-thumb command layout). Foundation: v6.",
+  "next_round_brief": "v12 strongest. Protect: sim-backed numbers (npm run sim -- 400 0.75). Weakness: dying ends everything and nothing persists, though the pitch wants boat upgrades to carry over. Next cycle: boat upgrades bought with clams at Marge's Bait Shack between runs (fish finder, cooler, ashtray, radio, new boats).",
+  "last_cycle_review": "Cycle 2 (v7-v12): the layout experiment (two-thumb menu, v7) lost clearly; content rounds added nonstop bleeped mutters with a swear jar (v8), lures (v9), band instruments (v10) and allies (v11), and v12 added a run simulator that exposed a 5% win rate and fixed it to ~34% for a decent player. Biggest difference: v12's balance pass (the game went from nearly unwinnable to fair) and v11's allies (fights look different). Repetitive: four reward-pool additions in a row. More ambitious next: meta-progression between runs (Marge's Bait Shack, boat upgrades with new boats), and a visual-style/feel experiment on the fight presentation. Directions: layout, content, performance. Foundation: v12.",
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:40:53+00:00"
+  "updated": "2026-12-15T07:42:10+00:00"
 }

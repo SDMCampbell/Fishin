@@ -3,6 +3,7 @@ import { icon } from './art';
 import { sfx } from './audio/sfx';
 import { pick } from './game/rng';
 import { newRun, Run } from './game/run';
+import { breather } from './game/combat';
 import { catchScale, ZONES } from './game/zones';
 import { LURES } from './game/data';
 import { debug, expose } from './debug';
@@ -71,6 +72,8 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
       if (res === 'lose') return { won: false, run };
       if (res === 'win') run.caught++; else run.talked++;
       if (run.zone === ZONES.length - 1) return { won: true, run };
+      const h = breather(p);
+      if (h > 0) { const [x, y] = [scene.stage.clientWidth / 2, scene.stage.clientHeight * 0.45]; scene.pop(`+${h} GUTS: half a cooler sandwich`, x, y, 'heal small'); sfx.heal(); await wait(900); }
       await chooseReward(run, lure === 'stink' ? 4 : 3);
       await scene.setArm('rod');
     }

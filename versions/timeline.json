@@ -1,5 +1,5 @@
 {
-  "current_best": 11,
+  "current_best": 12,
   "versions": [
     {
       "version": 0,
@@ -143,6 +143,18 @@
       "featured": true,
       "note": "Up to two allies can join from epic reward cards and stand in the water beside your catch. Backup Fish pokes eyes and sometimes takes a hit for you, the Net Dancer can tangle the fish so it loses a turn or fire you up with Nerve, and the Mermaid heals you every turn and tail-slaps.",
       "path": "versions/v11/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 12,
+      "cycle": 2,
+      "title": "Balance pass from a run simulator",
+      "direction": "performance",
+      "hypothesis": "A decent player can win a full run roughly a third of the time in about 25 minutes of play, with deaths spread across zones instead of a single wall.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A headless simulator now plays hundreds of full runs with the real combat rules. The first pass found a 5% win rate and a wall at the Dusk Reeds. Fixes: 40 starting Guts, a half-sandwich heal after each fight, and softer Dr. Blob, Chad and Mega Prawn. Simulated win rate is now about 21% / 34% / 52% for shaky / decent / great reelers.",
+      "path": "versions/v12/index.html",
       "date": "2026-12-15"
     }
   ]
