@@ -9,7 +9,8 @@
     "snapshot": "node tools/snapshot.mjs",
     "site": "node tools/site.mjs",
     "sim": "esbuild tools/sim.ts --bundle --platform=node --outfile=/tmp/fishin-sim.cjs --log-level=warning && node /tmp/fishin-sim.cjs",
-    "art:opt": "svgo --config tools/svgo.config.cjs -r -f src/art -q && node tools/check-svg.cjs src/art/*/*.svg"
+    "art:opt": "svgo --config tools/svgo.config.cjs -r -f src/art -q && node tools/check-svg.cjs src/art/*/*.svg",
+    "gallery": "esbuild tools/npc-gallery.ts --bundle --platform=node --outfile=/tmp/fishin-gallery.cjs --log-level=warning && node /tmp/fishin-gallery.cjs"
   },
   "devDependencies": {
     "@fontsource/fredoka": "^5.1.0",
