@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 3,
-  "strongest_version": 3,
+  "last_completed_version": 4,
+  "strongest_version": 4,
   "in_progress_round": null,
-  "next_round_brief": "v3 strongest. Protect: the beer/cig tradeoffs and drunk-vision feedback. Weakness: no way to avoid a fight; every catch must be beaten. Next: an always-available Talk option where you can gift beer, cigs, worms or clams; odds depend on the fish's HP and whether it likes the gift, shown as plain-language odds.",
+  "next_round_brief": "v4 strongest. Protect: the always-on Talk with readable odds and the fish's reactions. Weakness: winning gives nothing but clams; there is no build to grow. Next: after each fight, pick 1 of 3 reward cards (weapon swaps, stat upgrades, beer/cig restocks, rod upgrades that widen the banjo hit ring).",
   "last_cycle_review": null,
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:16:14+00:00"
+  "updated": "2026-12-15T07:18:55+00:00"
 }

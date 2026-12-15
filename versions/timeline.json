@@ -1,5 +1,5 @@
 {
-  "current_best": 3,
+  "current_best": 4,
   "versions": [
     {
       "version": 0,
@@ -47,6 +47,18 @@
       "featured": true,
       "note": "A Fight / Stash menu arrives. Beer heals and adds Buzz: more power, worse aim, and the whole lake starts swaying with double vision. At full Buzz you might trip over your own boat. Cigs refill Nerve for specials but cost a little Guts. Your left arm finally shows up to hold them.",
       "path": "versions/v3/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 4,
+      "cycle": 1,
+      "title": "Talk it down: gifts and odds",
+      "direction": "core-interaction",
+      "hypothesis": "Players can always choose to talk a fish down instead of fighting, and understand that hurt fish and liked gifts give better odds.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A Talk button is always there. Chat, or offer a beer, cig, worm or clams; each option shows plain odds that improve as the fish gets hurt and jump for gifts it likes. Hated gifts make it angry. Talked-down fish swim off and still pay a few clams.",
+      "path": "versions/v4/index.html",
       "date": "2026-12-15"
     }
   ]

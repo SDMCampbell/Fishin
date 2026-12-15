@@ -55,6 +55,21 @@ const scenarios = {
     await page.waitForSelector('.root-menu button', { timeout: 40000 });
     await sleep(300); await shot('drunk');
   },
+  async talk(page, shot) {
+    await sleep(400);
+    await page.keyboard.press('Enter');
+    for (let i = 0; i < 6; i++) {
+      await page.waitForSelector('.root-menu button, .banner.peace, .banner', { timeout: 40000 });
+      if (await page.$('.banner.peace')) { await shot('calmed'); return; }
+      if (!(await page.$('.root-menu button'))) { await sleep(400); continue; }
+      await sleep(200);
+      await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+      await sleep(200); if (i === 0) await shot('talk-menu');
+      await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+      await sleep(700); if (i === 0) await shot('offer');
+      await sleep(1500); if (i === 0) await shot('reaction');
+    }
+  },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
     await page.exposeFunction('__snap', async name => { await shot(name); });

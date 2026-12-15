@@ -1,8 +1,8 @@
 // FIGHT MODE: first-person, turn-based. Plays back combat events with animations.
 import { sfx } from '../audio/sfx';
-import { ENEMIES, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
+import { ENEMIES, ITEMS, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
 import {
-  drink, smoke, Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
+  drink, smoke, talk, talkChance, Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
   enemyTurn, reelBonus, typeMult, weaponMoves,
 } from '../game/combat';
 import { pick } from '../game/rng';
@@ -82,6 +82,7 @@ class FightUI {
         grid.append(
           button('big', `${icon('type-blunt')}Fight`, () => { sfx.tap(); fight(); }),
           button('big teal', `${icon('beer')}Stash`, () => { sfx.tap(); stash(); }),
+          button('big red', `${icon('talk')}Talk`, () => { sfx.tap(); talkMenu(); }),
         );
         this.menu.appendChild(grid);
         focusFirst();
@@ -116,6 +117,24 @@ class FightUI {
           back(),
         );
         this.menu.appendChild(grid);
+        focusFirst();
+      };
+      const talkMenu = () => {
+        this.menu.innerHTML = `<div class="menu-title">Talk it down</div>`;
+        const grid = el('div', 'moves', '');
+        const opt = (gift: ItemId | null, label: string, count: string, disabled: boolean) => {
+          const { chance } = talkChance(e, gift);
+          const odds = chance < 0.05 ? ['No chance', 'bad'] : chance < 0.2 ? ['Long shot', 'bad'] : chance < 0.45 ? ['Maybe', ''] : chance < 0.7 ? ['Good odds', 'good'] : ['Sure thing', 'good'];
+          grid.appendChild(button('move talk-opt', `<span class="mname">${gift ? icon(ITEMS[gift].icon) : icon('talk')} ${label} ${count}</span><em class="eff ${odds[1]}">${odds[0]}</em>`, () => done({ kind: 'talk', gift }), disabled));
+        };
+        opt(null, 'Just chat', '', false);
+        opt('beer', 'Offer a beer', `<b class="count">\u00d7${p.items.beer}</b>`, p.items.beer <= 0);
+        opt('cig', 'Offer a cig', `<b class="count">\u00d7${p.items.cig}</b>`, p.items.cig <= 0);
+        opt('worm', 'Offer a worm', '', false);
+        opt('clams', 'Offer 5 clams', `<b class="count">(${p.clams})</b>`, p.clams < 5);
+        grid.appendChild(back());
+        this.menu.appendChild(grid);
+        this.narrate(`Hurt fish listen better. Gifts it likes work best; gifts it hates make it mad.`);
         focusFirst();
       };
       root();
@@ -160,8 +179,9 @@ export async function runFight(p: Player, key: string, reel: ReelResult): Promis
       if (!start.skip) {
         ui.narrate(`What will you do?`);
         const a = await ui.chooseAction(p, e);
-        const evs = a.kind === 'move' ? playerAttack(p, e, a.id) : a.kind === 'drink' ? drink(p) : a.kind === 'smoke' ? smoke(p) : [];
+        const evs = a.kind === 'move' ? playerAttack(p, e, a.id) : a.kind === 'drink' ? drink(p) : a.kind === 'smoke' ? smoke(p) : talk(p, e, a.gift);
         for (const ev of evs) await play(ev, p, e);
+        if (evs.some(ev => ev.k === 'talk' && ev.success)) { result = 'calm'; break; }
       }
       playerTurnEnd(p);
       ui.renderHud(p);
@@ -189,6 +209,17 @@ export async function runFight(p: Player, key: string, reel: ReelResult): Promis
     scene.ui.appendChild(b);
     sfx.fanfare();
     await wait(1700);
+    b.remove();
+    scene.clearEnemy();
+  } else if (result === 'calm') {
+    scene.enemyEl()?.classList.add('leave');
+    sfx.splash(false);
+    const clams = Math.round(def.clams[0] * 0.6);
+    p.clams += clams;
+    const b = el('div', 'banner peace', `TALKED DOWN<small>${def.name} swims off. ${icon('clam')} +${clams} clams for your trouble</small>`);
+    scene.ui.appendChild(b);
+    sfx.heal();
+    await wait(1900);
     b.remove();
     scene.clearEnemy();
   } else if (result === 'lose') {
@@ -319,12 +350,48 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       await wait(400);
       break;
     }
+    case 'talk': {
+      await scene.setArm('open');
+      const anim = scene.armAnim('offer', 900);
+      if (ev.gift) {
+        ui.narrate(`You hold out ${ev.gift === 'clams' ? 'five clams' : 'a ' + ITEMS[ev.gift].name.toLowerCase()}.`);
+        giftFly(ev.gift);
+      } else ui.narrate(`"Hey. Buddy. Let's not do this."`);
+      await anim;
+      await wait(300);
+      if (ev.success) {
+        await say(pick(def.lines.calm), def.voice);
+      } else if (ev.reaction === 'hated') {
+        scene.setFace('talk'); scene.shake('small'); sfx.bad();
+        await say(pick(def.lines.angry), def.voice);
+        ui.narrate(`${def.name} <b>hated</b> that. Now it's angry (hits harder, harder to calm).`);
+        await wait(900);
+      } else {
+        await say(pick(def.lines.talk), def.voice);
+        ui.narrate(e.hp / e.maxHp > 0.5 ? `It's not listening. Too much fight left in it.` : `Not quite. It keeps coming.`);
+        await wait(700);
+      }
+      clearBubble();
+      await scene.setArm(WEAPONS[p.weapon].arm);
+      break;
+    }
     case 'stumble':
       ui.narrate(`You're so hammered you trip over the tackle box. Turn lost.`);
       scene.shake('big'); sfx.bad(); scene.armAnim('recoil', 420);
       await wait(1200); break;
     default: break;
   }
+}
+
+function giftFly(gift: ItemId): void {
+  const sr = scene.stage.getBoundingClientRect();
+  const [ex, ey] = scene.enemyCenter();
+  const g = el('div', 'gift-fly', icon(ITEMS[gift].icon));
+  g.style.left = `${sr.width * 0.72}px`; g.style.top = `${sr.height * 0.6}px`;
+  g.style.setProperty('--dx', `${ex - sr.width * 0.72}px`);
+  g.style.setProperty('--dy', `${ey - sr.height * 0.6}px`);
+  scene.screenFx.appendChild(g);
+  window.setTimeout(() => g.remove(), 1000);
 }
 
 function smokePuffs(): void {
