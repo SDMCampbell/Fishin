@@ -37,14 +37,21 @@ function chip(run: Run, boss: boolean): HTMLDivElement {
 async function zoneIntro(run: Run): Promise<void> {
   if (run.zone > 0 && debug.zone === run.zone) { run.player.weapon = ['fists', 'knuckles', 'hooksword', 'flaregun'][run.zone]; run.player.maxHp += run.zone * 15; run.player.hp = run.player.maxHp; run.player.power += run.zone * 2; }
   const z = ZONES[run.zone];
-  scene.stage.classList.add('fade');
-  await wait(450);
+  const rm = scene.stage.classList.contains('reduce-motion');
+  const iris = rm ? null : el('div', 'iris close', '');
+  if (iris) { scene.screenFx.appendChild(iris); await wait(520); }
+  else { scene.stage.classList.add('fade'); await wait(450); }
   scene.setZone(z.id);
   scene.stage.classList.remove('fade');
-  const b = el('div', 'zone-title', `<small>${run.zone === 3 ? 'Final stretch' : `Zone ${run.zone + 1} of 3`}</small>${z.name}<em>${z.blurb}</em>`);
+  if (iris) { iris.className = 'iris open'; window.setTimeout(() => iris.remove(), 650); }
+  const n = run.zone;
+  const b = el('div', `postcard pc-${z.id}`, `<div class="pc-stamp" aria-hidden="true">${icon(['bobber', 'beer', 'skull', 'skull'][n] ?? 'bobber')}<span>${[5, 10, 25, 99][n] ?? 5}&cent;</span></div><i class="pc-mark" aria-hidden="true"><span>${n === 3 ? 'LAST<br>STOP' : `ZONE<br>${n + 1} OF 3`}</span></i><small>${n === 3 ? 'Wish you weren\'t here' : 'Greetings from'}</small><b>${z.name}</b><em>${z.blurb}</em>`);
+  b.setAttribute('role', 'status');
   scene.ui.appendChild(b);
   sfx.fanfare();
-  await wait(2400);
+  await wait(2300);
+  b.classList.add('out');
+  await wait(380);
   b.remove();
 }
 

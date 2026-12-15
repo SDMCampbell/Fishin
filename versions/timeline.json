@@ -1,5 +1,5 @@
 {
-  "current_best": 62,
+  "current_best": 63,
   "versions": [
     {
       "version": 0,
@@ -754,6 +754,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Damage, crit, heal and hurt pops now sit on a random ink-outlined paint splat (gold, orange-red for crits, red for hurt, green for heals) with drops, slamming in at 2.1x and settling. Moved the number right of the enemy so it no longer collides with the comic word. Super effective / not very effective are green and slate ribbon banners with notched tails, below the enemy. Reduce-motion uses a plain fade. Fight playtests clean on phone and desktop.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 63,
+      "cycle": 11,
+      "title": "Iris wipe and zone postcards",
+      "direction": "transitions",
+      "hypothesis": "A cartoon iris close/open and a slapped-down 'Greetings from' postcard make entering a zone feel like a scene change in a cartoon instead of a fade to black with floating text.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Zone changes now close a cartoon iris (orange and ink rim) onto the lake, swap the zone in the dark, and open again while a tilted paper postcard flies up: 'Greetings from' in serif script, the zone name in the zone's colour, the blurb as a handwritten line, a perforated stamp (bobber 5c, beer 10c, skull 25c/99c) and a red postmark 'ZONE 2 OF 3'. Earl's Hole reads 'Wish you weren't here' / 'LAST STOP'. It tosses away up-left after 2.3 s. Sizes to content on phone and desktop; reduce-motion keeps the old fade with a static card. Reel playtests clean.",
       "path": null,
       "date": "2026-12-15"
     }
