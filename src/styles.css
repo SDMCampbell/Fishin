@@ -830,3 +830,11 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 @keyframes shoot { 0% { transform: none; } 12% { transform: translate(2%, 4%) rotate(4deg); } 24% { transform: translate(-6vw, -8%) scale(.85) rotate(-6deg); } 40% { transform: translate(-2vw, 7%) rotate(17deg) scale(1.04); } 70% { transform: translate(1%, 1%) rotate(-3deg); } 100% { transform: none; } }
 @keyframes toss { 0% { transform: none; } 30% { transform: translate(8%, 10%) rotate(30deg); } 42% { transform: translate(9%, 11%) rotate(33deg) scale(1.04); } 56% { transform: translate(-14vw, -12%) rotate(-30deg) scale(.85); } 72% { transform: translate(-18vw, -4%) rotate(-44deg) scale(.85); } 90% { transform: translate(2%, 2%) rotate(4deg); } 100% { transform: none; } }
 @keyframes recoil { 0% { transform: none; } 15% { transform: translate(5%, 24%) rotate(14deg) scale(1.05, .92); } 45% { transform: translate(-1%, -3%) rotate(-3deg); } 70% { transform: translate(1%, 2%) rotate(2deg); } 100% { transform: none; } }
+/* --- v51 reel physics: bobber plop and dip, thrashing fish, straining arm --------- */
+.bobber.plop { animation: plop .48s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes plop { 0% { transform: translateY(6px) scale(1.5, .45); } 35% { transform: translateY(-8px) scale(.8, 1.3); } 65% { transform: translateY(2px) scale(1.1, .9); } 100% { transform: none; } }
+@keyframes dip { 0%, 100% { transform: none; } 30% { transform: translateY(16px) scale(1.25, .55); } 55% { transform: translateY(-6px) scale(.85, 1.2); } }
+.shadow-fish { animation: swimwag .55s ease-in-out infinite alternate; }
+.shadow-fish.thrash { animation-duration: .16s; }
+@keyframes swimwag { from { rotate: -7deg; scale: 1 1; } to { rotate: 7deg; scale: .92 1.08; } }
+#stage.reduce-motion .shadow-fish { animation: none; }

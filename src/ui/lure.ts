@@ -25,6 +25,8 @@ const PICK = (fill: string) => `<svg viewBox="-24 -24 48 48"><path d="M0 21C-6 1
 const BOBBER = `<svg viewBox="-16 -22 32 40"><path d="M0-21V-9" stroke="#2c222b" stroke-width="3"/><circle r="12" fill="#f1ead8" stroke="#2c222b" stroke-width="3.5"/><path d="M-12 0A12 12 0 0 1 12 0Z" fill="#c8483c" stroke="#2c222b" stroke-width="3"/><circle cx="-5" cy="-5" r="3" fill="#fff" opacity=".7"/></svg>`;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
+/** 0..1: how hard the hooked fish is fighting; the line thrums with it. */
+let lineShake = 0;
 
 export async function runLure(opts: LureOpts): Promise<ReelResult> {
   const ui = scene.ui;
@@ -38,7 +40,7 @@ export async function runLure(opts: LureOpts): Promise<ReelResult> {
       const [x0, y0] = scene.armPoint(40, 14);
       const [x1, y1] = lineTarget();
       const mx = (x0 + x1) / 2;
-      const my = Math.max(y0, y1) + 40 * slack;
+      const my = Math.max(y0, y1) + 40 * slack + Math.sin(performance.now() / 38) * 9 * lineShake;
       scene.setLine(`M${x0},${y0} Q${mx},${my} ${x1},${y1}`);
     } else scene.setLine('');
     raf = requestAnimationFrame(drawLine);
@@ -79,7 +81,8 @@ export async function runLure(opts: LureOpts): Promise<ReelResult> {
       step();
     });
     bob.style.transform = '';
-    bob.classList.add('bob');
+    bob.classList.add('plop');
+    window.setTimeout(() => { bob.classList.remove('plop'); bob.classList.add('bob'); }, 480);
     sfx.plop();
     ripple(tx, ty);
     slack = 1;
@@ -148,10 +151,13 @@ export async function runLure(opts: LureOpts): Promise<ReelResult> {
 
     // 3. The banjo duel --------------------------------------------------
     const result = await duel(opts, shadow, tx, ty);
+    lineShake = 0;
     lineTarget = null;
     return result;
   } finally {
     cancelAnimationFrame(raf);
+    lineShake = 0;
+    scene.armR.classList.remove('strain');
     scene.setLine('');
     fx.innerHTML = '';
   }
@@ -262,6 +268,9 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
     shadow.style.top = `${ty + 16 + (330 - ty) * k}px`;
     shadow.style.width = `${90 + k * 80}px`;
     shadow.style.height = `${34 + k * 24}px`;
+    lineShake = Math.min(1, tension / 80);
+    shadow.classList.toggle('thrash', tension > 30);
+    scene.armR.classList.toggle('strain', tension > 55);
   };
   const judge = (n: Note, dt: number) => {
     n.judged = true;
@@ -281,6 +290,7 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
     sfx.miss();
     const [zx, zy] = zoneScreen();
     scene.pop(n ? 'MISS' : 'CLUNK', zx, zy + 46, 'small bad');
+    if (n) ripple(parseFloat(shadow.style.left), parseFloat(shadow.style.top));
     scene.shake('small');
     updateMeters();
     if (tension >= 100) snapped = true;

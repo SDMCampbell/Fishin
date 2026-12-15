@@ -1,5 +1,5 @@
 {
-  "current_best": 50,
+  "current_best": 51,
   "versions": [
     {
       "version": 0,
@@ -611,6 +611,18 @@
       "featured": false,
       "note": "New keyframes for jab, haymaker, swing, shoot, toss and recoil; durations went up about 80-140 ms each, and the ANIM_MS impact times moved so damage still lands on the contact frame (CSS easing is per keyframe segment, so the percentages map to real time). The counter jab no longer cuts its animation short. Frame captures of a haymaker show the wind-up, contact and settle; fight and talk playtests are clean.",
       "path": "versions/v50/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 51,
+      "cycle": 9,
+      "title": "The line fights back",
+      "direction": "reel animation",
+      "hypothesis": "Squash-and-stretch on the bobber's plop and bite dip, a fish shadow that wags and thrashes harder as tension rises, a line that thrums and a straining arm will make the reel feel physical instead of a rhythm UI over a still picture.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Bobber: a plop squash on landing and a cartoon dip on the bite. Shadow: always wags, thrashes at 6 Hz when tension is over 30. Line: a sine thrum scaled by tension. Arm: the existing strain loop when tension is over 55. A miss splashes a ripple at the fish. All of it resets when the reel ends, and reduce-motion stops the wag. A sloppy-autoplay run confirmed thrash and strain both trigger; perfect and sloppy reels are clean.",
+      "path": "versions/v51/index.html",
       "date": "2026-12-15"
     }
   ]
