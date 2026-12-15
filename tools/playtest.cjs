@@ -91,6 +91,17 @@ const scenarios = {
     await sleep(1500); await shot('end');
     console.log('run took', Math.round((Date.now() - t0) / 1000), 's; result:', await page.$eval('.blackout h2', e => e.textContent));
   },
+  async swear(page, shot) {
+    // start in the dusk zone; wait at the menu so the fish mutters
+    await sleep(400);
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.root-menu button', { timeout: 90000 });
+    await page.waitForSelector('.bubble.mutter .censor', { timeout: 20000 });
+    await sleep(250); await shot('mutter');
+    await page.keyboard.press('Enter'); await sleep(200); await page.keyboard.press('Enter');
+    await page.waitForSelector('.bubble .censor', { timeout: 20000 });
+    await sleep(500); await shot('swear');
+  },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
     await page.exposeFunction('__snap', async name => { await shot(name); });

@@ -9,7 +9,7 @@ import { pick } from '../game/rng';
 import { icon } from '../art';
 import { debug } from '../debug';
 import { el, ReelResult } from './lure';
-import { clearBubble, say } from './speech';
+import { clearBubble, mutter, say, swearJar } from './speech';
 import { scene, wait } from './scene';
 
 export type FightResult = 'win' | 'lose' | 'calm';
@@ -55,7 +55,16 @@ class FightUI {
     this.plate.innerHTML = `
       <div class="name">${e.def.name}<small>${e.def.title}</small></div>
       <div class="bar ehp"><i style="width:${pct}%"></i></div>
-      <div class="type" style="--c:${t.color}">${icon(t.icon)}${t.label}</div>`;
+      <div class="type" style="--c:${t.color}">${icon(t.icon)}${t.label}</div>
+      ${e.def.swears ? `<div class="jar" title="Swear jar: pays out a clam per 3 bleeps">${icon('talk')}<span>${swearJar.count}</span></div>` : ''}`;
+  }
+
+  bumpJar(): void {
+    const j = this.plate.querySelector('.jar span');
+    if (!j) return;
+    j.textContent = String(swearJar.count);
+    const jar = j.parentElement!;
+    jar.classList.remove('bump'); void jar.offsetWidth; jar.classList.add('bump');
   }
 
   narrate(html: string): void {
@@ -66,9 +75,12 @@ class FightUI {
   /** Root menu -> submenus. Resolves with what the player decided to do. */
   chooseAction(p: Player, e: Enemy): Promise<Action> {
     return new Promise(res => {
-      const done = (a: Action) => { sfx.tap(); this.menu.innerHTML = ''; window.removeEventListener('keydown', esc); res(a); };
+      const done = (a: Action) => { stopMutter(); sfx.tap(); this.menu.innerHTML = ''; window.removeEventListener('keydown', esc); res(a); };
       const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape' || ev.key === 'Backspace') root(); };
       window.addEventListener('keydown', esc);
+      // fish that swear nonstop keep muttering while you decide
+      const mutterTimer = e.def.swears ? window.setInterval(() => { if (Math.random() < 0.7) mutter(pick(MUTTERS), e.def.voice); }, 3800) : 0;
+      const stopMutter = () => window.clearInterval(mutterTimer);
       const button = (cls: string, html: string, onClick: () => void, disabled = false) => {
         const b = el('button', `btn ${cls}`, html) as unknown as HTMLButtonElement;
         b.type = 'button'; b.disabled = disabled;
@@ -155,11 +167,15 @@ export type Action = { kind: 'move'; id: string } | { kind: 'drink' } | { kind: 
 
 const ui = new FightUI();
 
+const MUTTERS = ['####.', '#### ####ing ####.', 'Come ON, ######.', 'Any ####ing day now.', '...######.', 'Oh for ####\'s sake.', 'Tick tock, ####face.', 'I got ####ing places to be.', '#### this lake.'];
+
 export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string } = {}): Promise<FightResult> {
   const e = newEnemy(key, opts.scale ?? 1);
   if (opts.boss) e.def = { ...e.def, name: opts.boss.split(',')[0], title: opts.boss.split(',')[1]?.trim() ?? e.def.title };
   const def = e.def;
   ui.mount();
+  swearJar.count = 0;
+  swearJar.onBleep = () => ui.bumpJar();
   ui.renderHud(p);
   const bonus = reelBonus(e, reel.score, reel.snapped);
   ui.renderPlate(e);
@@ -206,7 +222,9 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
     sfx.splash(false);
     const clams = Math.round(def.clams[0] + Math.random() * (def.clams[1] - def.clams[0]));
     p.clams += clams;
-    const b = el('div', 'banner', `K.O.!<small>${icon('clam')} +${clams} clams</small>`);
+    const jar = Math.floor(swearJar.count / 3);
+    p.clams += jar;
+    const b = el('div', 'banner', `K.O.!<small>${icon('clam')} +${clams} clams${jar ? ` &middot; swear jar +${jar}` : ''}</small>`);
     scene.ui.appendChild(b);
     sfx.fanfare();
     await wait(1700);
@@ -226,6 +244,7 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
   } else if (result === 'lose') {
     await say(pick(def.lines.win), def.voice, { hold: 600 });
   }
+  swearJar.onBleep = null;
   ui.unmount();
   return result;
 }

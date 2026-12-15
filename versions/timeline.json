@@ -1,5 +1,5 @@
 {
-  "current_best": 6,
+  "current_best": 8,
   "versions": [
     {
       "version": 0,
@@ -95,6 +95,18 @@
       "featured": false,
       "note": "Tried splitting the command buttons between both thumbs. It scattered the controls, pushed the narration over the fish's face, and Talk landed mid-screen instead of under a thumb. The compact bottom-left panel stayed.",
       "path": "versions/v7/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 8,
+      "cycle": 2,
+      "title": "Nonstop swearing, fully bleeped, with a swear jar",
+      "direction": "content",
+      "hypothesis": "Players laugh at fish people who swear constantly, hear every swear bleeped, and get a small payoff for enduring it.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Fish people now mutter bleeped curses while you decide, on top of their bleeped barks. Every swear is a black BLEEP bar in text and a 1 kHz bleep in audio. A swear jar on the nameplate counts them and pays a clam per three.",
+      "path": "versions/v8/index.html",
       "date": "2026-12-15"
     }
   ]

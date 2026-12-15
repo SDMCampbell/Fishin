@@ -30,9 +30,15 @@ export function bleepHtml(line: string): string {
 
 let current: HTMLDivElement | null = null;
 
+/** Every bleep goes in the swear jar. The jar pays out after the fight. */
+export const swearJar = { count: 0, onBleep: null as null | (() => void) };
+
 /** Show a speech bubble from the enemy, type it out with a voice, and wait until it's read. */
+let speaking = false;
+
 export async function say(line: string, voice: number, opts: { hold?: number; side?: 'enemy' | 'narrator' } = {}): Promise<void> {
   current?.remove();
+  speaking = true;
   const bubble = el('div', 'bubble', '');
   scene.ui.appendChild(bubble);
   current = bubble;
@@ -51,6 +57,8 @@ export async function say(line: string, voice: number, opts: { hold?: number; si
       const dur = Math.max(0.18, p.text.length * 0.065);
       if (c) sfx.bleep(dur);
       bleeps++;
+      swearJar.count++;
+      swearJar.onBleep?.();
       for (let i = 0; i < Math.max(2, p.text.length); i++) { span.textContent += '█'; await wait(dur * 1000 / Math.max(2, p.text.length)); }
       bubble.classList.remove('jolt'); void bubble.offsetWidth; bubble.classList.add('jolt');
     } else {
@@ -67,6 +75,38 @@ export async function say(line: string, voice: number, opts: { hold?: number; si
   scene.stopTalking();
   scene.setFace('idle');
   await wait(opts.hold ?? Math.min(1600, 500 + line.length * 18 + bleeps * 150));
+  speaking = false;
+}
+
+/** A short muttered aside in a small bubble that doesn't block play. */
+export async function mutter(line: string, voice: number): Promise<void> {
+  if (speaking || document.querySelector('.bubble.mutter')) return;
+  clearBubble();
+  const b = el('div', 'bubble mutter', '');
+  scene.ui.appendChild(b);
+  place(b);
+  const c = audio();
+  for (const p of parse(line)) {
+    if (p.bleep) {
+      const span = document.createElement('span'); span.className = 'censor';
+      span.textContent = '\u2588'.repeat(Math.max(2, p.text.length));
+      b.appendChild(span);
+      const dur = Math.max(0.18, p.text.length * 0.065);
+      if (c) sfx.bleep(dur);
+      swearJar.count++; swearJar.onBleep?.();
+      scene.setFace('talk');
+      await wait(dur * 1000);
+      scene.setFace('idle');
+    } else {
+      b.appendChild(document.createTextNode(p.text));
+      for (let i = 0; i < p.text.length; i += 2) if (/[a-z]/i.test(p.text[i]) && c) sfx.blip(voice);
+      await wait(p.text.length * 22);
+    }
+  }
+  await wait(900);
+  b.classList.add('gone');
+  await wait(300);
+  b.remove();
 }
 
 export function clearBubble(): void {

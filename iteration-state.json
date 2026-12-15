@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 7,
-  "strongest_version": 6,
+  "last_completed_version": 8,
+  "strongest_version": 8,
   "in_progress_round": null,
-  "next_round_brief": "v6 still strongest (v7 layout discarded: scattered buttons, narration over the enemy). Protect: compact bottom-left panel. Next: make swearing real: bleep audio over gibberish voices is in, but fish people need nonstop swear barks; add idle taunts between turns for swear-heavy fish, a 'Swear Jar' counter for comedy, and give each enemy its own voice timbre.",
+  "next_round_brief": "v8 strongest. Protect: bleep timing and mutters. Weakness: builds barely diverge; no lures (lasting X casts), instruments or allies, which the pitch asks for. Next: lures that last a number of casts with clear effects on the next catches (spoon=more clams, stink=bigger fish/more rewards, glow=fish start stunned, hot=fish start burning), offered in rewards and shown on the reel HUD.",
   "last_cycle_review": "Cycle 1 (v1-v6) built the whole skeleton: banjo duel reeling (v1), first-person typed combat (v2), beer/cig tradeoffs with drunk vision (v3), always-on Talk with gift odds (v4), 3-card rewards (v5) and a zoned run with bosses (v6). Biggest difference: v1's banjo duel and v2's PoV punch feedback; they define the game. Repetitive: every round added another menu layer to the same bottom-left panel. More ambitious next: real swearing audio, lures/instruments/allies so builds diverge, and a balance simulator. Directions tried: core-interaction (v1-v4) and content (v5-v6) plus a visual-style touch in v3; layout was never questioned, so cycle 2 opens with a layout experiment (two-thumb command layout). Foundation: v6.",
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:31:53+00:00"
+  "updated": "2026-12-15T07:33:23+00:00"
 }
