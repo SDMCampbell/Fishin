@@ -91,15 +91,15 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 @keyframes strain { 0%,100% { transform: rotate(-3deg) translateY(1%); } 50% { transform: rotate(-1deg) translate(-1%, 0); } }
 .arm-r.yank { animation: yank .5s cubic-bezier(.3, 0, .2, 1); }
 @keyframes yank { 0% { transform: none; } 40% { transform: translate(8%, 14%) rotate(30deg) scale(1.1); } 100% { transform: translateY(90%) rotate(30deg); } }
-.arm-r.jab { animation: jab .38s cubic-bezier(.2, .9, .3, 1); }
+.arm-r.jab { animation: jab .46s cubic-bezier(.2, .9, .3, 1); }
 @keyframes jab { 0% { transform: none; } 45% { transform: translate(-36vw, -16%) scale(.62) rotate(-14deg); } 100% { transform: none; } }
-.arm-r.haymaker { animation: hay .62s cubic-bezier(.4, 0, .2, 1); }
+.arm-r.haymaker { animation: hay .76s cubic-bezier(.4, 0, .2, 1); }
 @keyframes hay { 0% { transform: none; } 30% { transform: translate(8%, 6%) rotate(28deg) scale(1.1); } 60% { transform: translate(-38vw, -18%) scale(.6) rotate(-34deg); } 100% { transform: none; } }
-.arm-r.swing { animation: swing .6s cubic-bezier(.4, 0, .2, 1); }
+.arm-r.swing { animation: swing .72s cubic-bezier(.4, 0, .2, 1); }
 @keyframes swing { 0% { transform: none; } 30% { transform: translate(6%, 4%) rotate(38deg); } 62% { transform: translate(-30vw, -6%) rotate(-58deg) scale(.8); } 100% { transform: none; } }
-.arm-r.shoot { animation: shoot .4s ease-out; }
+.arm-r.shoot { animation: shoot .46s ease-out; }
 @keyframes shoot { 0% { transform: none; } 15% { transform: translate(-6vw, -8%) scale(.85) rotate(-6deg); } 30% { transform: translate(-3vw, 4%) rotate(12deg); } 100% { transform: none; } }
-.arm-r.toss { animation: toss .6s ease-out; }
+.arm-r.toss { animation: toss .68s ease-out; }
 @keyframes toss { 0% { transform: none; } 30% { transform: translate(6%, 8%) rotate(26deg); } 55% { transform: translate(-14vw, -12%) rotate(-30deg) scale(.85); } 100% { transform: none; } }
 .arm-r.recoil { animation: recoil .42s ease-out; }
 @keyframes recoil { 0% { transform: none; } 20% { transform: translate(4%, 22%) rotate(12deg); } 100% { transform: none; } }
@@ -823,3 +823,10 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .enemy-art { transition: translate .07s ease-out, rotate .07s ease-out; }
 .enemy[data-face="talk"] .enemy-art { translate: 0 -4px; rotate: -1.2deg; }
 .enemy[data-face="hurt"] .enemy-art { translate: 0 3px; rotate: 2deg; }
+/* --- v50 arms: anticipation, squash on contact, follow-through, overshoot ------ */
+@keyframes jab { 0% { transform: none; } 18% { transform: translate(5%, 6%) rotate(10deg) scale(1.05); } 47.8% { transform: translate(-36vw, -16%) scale(.62, .54) rotate(-14deg); } 58% { transform: translate(-33vw, -15%) scale(.66, .7) rotate(-11deg); } 82% { transform: translate(2%, 3%) rotate(4deg); } 100% { transform: none; } }
+@keyframes hay { 0% { transform: none; } 30% { transform: translate(10%, 10%) rotate(34deg) scale(1.12); } 42% { transform: translate(11%, 12%) rotate(37deg) scale(1.13); } 62% { transform: translate(-38vw, -18%) scale(.6, .5) rotate(-34deg); } 73% { transform: translate(-42vw, -10%) scale(.6) rotate(-46deg); } 89% { transform: translate(3%, 4%) rotate(6deg); } 100% { transform: none; } }
+@keyframes swing { 0% { transform: none; } 30% { transform: translate(8%, 6%) rotate(44deg); } 42% { transform: translate(9%, 7%) rotate(48deg); } 62.5% { transform: translate(-30vw, -6%) rotate(-58deg) scale(.8, .7); } 77% { transform: translate(-38vw, 4%) rotate(-82deg) scale(.78); } 91% { transform: translate(2%, 2%) rotate(5deg); } 100% { transform: none; } }
+@keyframes shoot { 0% { transform: none; } 12% { transform: translate(2%, 4%) rotate(4deg); } 24% { transform: translate(-6vw, -8%) scale(.85) rotate(-6deg); } 40% { transform: translate(-2vw, 7%) rotate(17deg) scale(1.04); } 70% { transform: translate(1%, 1%) rotate(-3deg); } 100% { transform: none; } }
+@keyframes toss { 0% { transform: none; } 30% { transform: translate(8%, 10%) rotate(30deg); } 42% { transform: translate(9%, 11%) rotate(33deg) scale(1.04); } 56% { transform: translate(-14vw, -12%) rotate(-30deg) scale(.85); } 72% { transform: translate(-18vw, -4%) rotate(-44deg) scale(.85); } 90% { transform: translate(2%, 2%) rotate(4deg); } 100% { transform: none; } }
+@keyframes recoil { 0% { transform: none; } 15% { transform: translate(5%, 24%) rotate(14deg) scale(1.05, .92); } 45% { transform: translate(-1%, -3%) rotate(-3deg); } 70% { transform: translate(1%, 2%) rotate(2deg); } 100% { transform: none; } }

@@ -1,5 +1,5 @@
 {
-  "current_best": 49,
+  "current_best": 50,
   "versions": [
     {
       "version": 0,
@@ -599,6 +599,18 @@
       "featured": false,
       "note": "markEyes() finds eyeballs at runtime: light or *-eye gradient shapes with a dark pupil centred inside, using computed fill. A first pass with attribute fills missed Earl, the prawn, Roy and the sock; all 14 enemies are now detected. Eyes squash shut (scaleY .08, fill-box), sometimes as a double blink, only on the idle face, and not under reduce-motion. The lunge is now 800 ms with a squash-and-lean wind-up, and the hit lands at 520 ms (fight.ts waits match). Talk/hurt faces nudge the art. Fight playtest is clean on phone and desktop; combat logic is unchanged (sim).",
       "path": "versions/v49/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 50,
+      "cycle": 9,
+      "title": "Punches with wind-up and follow-through",
+      "direction": "player animation",
+      "hypothesis": "Retiming the arm moves with classic cartoon beats (pull-back anticipation, squash on contact, follow-through past the target, overshoot settle) will make each hit feel heavier without changing combat.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "New keyframes for jab, haymaker, swing, shoot, toss and recoil; durations went up about 80-140 ms each, and the ANIM_MS impact times moved so damage still lands on the contact frame (CSS easing is per keyframe segment, so the percentages map to real time). The counter jab no longer cuts its animation short. Frame captures of a haymaker show the wind-up, contact and settle; fight and talk playtests are clean.",
+      "path": "versions/v50/index.html",
       "date": "2026-12-15"
     }
   ]

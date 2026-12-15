@@ -26,7 +26,7 @@ const WORDS: Record<string, string[]> = {
 };
 const WORD_COLOR: Record<string, string> = { blunt: '#ffd98a', sharp: '#cfe3f0', hot: '#ff8a5c', ouch: '#ff9a8a' };
 
-const ANIM_MS: Record<string, [number, number]> = { jab: [380, 170], haymaker: [620, 360], swing: [600, 360], shoot: [400, 70], toss: [600, 320] };
+const ANIM_MS: Record<string, [number, number]> = { jab: [460, 220], haymaker: [760, 470], swing: [720, 450], shoot: [460, 110], toss: [680, 380] };
 
 class FightUI {
   root!: HTMLDivElement;
@@ -416,7 +416,8 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       ui.narrate(`${def.name} is sweating like crazy. Now he's <b>Slimy</b>!`);
       ui.renderPlate(e); await wait(1200); break;
     case 'counter': {
-      await scene.armAnim('jab', 260);
+      scene.armAnim('jab', 460);
+      await wait(220);
       sfx.punch(true);
       scene.enemyAnim('hit', 400);
       scene.setFace('hurt');
