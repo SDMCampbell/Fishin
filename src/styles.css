@@ -509,7 +509,7 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .ev-choices .btn { font-size: clamp(13px, 3.8vh, 19px); }
 .ev-result { font-weight: 700 !important; color: #2f3a1f; flex-basis: 100%; }
 /* first-run radio tips */
-.tip { position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-start; justify-content: center; padding: 2.5vh calc(max(3vw, 118px) + var(--safe-r)) 0 calc(max(3vw, 118px) + var(--safe-l)); background: rgba(28, 20, 27, .45); animation: fadein .2s ease both; }
+.tip { position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-start; justify-content: center; padding: 2.5vh calc(max(3vw, 166px) + var(--safe-r)) 0 calc(max(3vw, 70px) + var(--safe-l)); background: rgba(28, 20, 27, .45); animation: fadein .2s ease both; }
 .tip.out { animation: fadeout .22s ease both; }
 .tip-card { display: flex; gap: 14px; align-items: flex-start; max-width: 680px; padding: 1.8vh 18px 1.6vh 14px; background: #2f4a44; color: var(--cream); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); animation: cardin .4s cubic-bezier(.3, 1.5, .5, 1) both; }
 .tip-icon { flex: 0 0 auto; width: clamp(40px, 15vh, 76px); animation: radio-shake .5s steps(2) 3; }

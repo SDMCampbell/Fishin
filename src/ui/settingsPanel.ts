@@ -14,9 +14,12 @@ export function initSettings(): void {
 }
 
 let open: HTMLElement | null = null;
+/** Where keyboard focus was before the panel opened, so closing hands it back. */
+let returnFocus: HTMLElement | null = null;
 
 export function openSettings(stage: HTMLElement): void {
   if (open) { close(); return; }
+  returnFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
   unlockAudio();
   const canBuzz = typeof navigator.vibrate === 'function';
   const box = el('div', 'settings no-tap', `
@@ -69,7 +72,11 @@ export function openSettings(stage: HTMLElement): void {
   (box.querySelector('input') as HTMLInputElement).focus();
 }
 
-function close(): void { open?.remove(); open = null; window.removeEventListener('keydown', onKey); }
+function close(): void {
+  open?.remove(); open = null; window.removeEventListener('keydown', onKey);
+  const back = returnFocus?.isConnected ? returnFocus : (document.querySelector('.title-menu .btn, .menu button:not([disabled])') as HTMLElement | null);
+  back?.focus(); returnFocus = null;
+}
 function onKey(e: KeyboardEvent): void { if (e.key === 'Escape') { e.preventDefault(); close(); } }
 
 /** Plays 12 plucks at 100 bpm; the median gap between beat and tap becomes the offset. */

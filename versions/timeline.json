@@ -1,5 +1,5 @@
 {
-  "current_best": 70,
+  "current_best": 71,
   "versions": [
     {
       "version": 0,
@@ -850,6 +850,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Volume sliders are now a cream fishing line (filled part) over dark line with a red-and-white bobber hanging from it as the thumb (WebKit and Firefox styles); Less shaking and Vibration are pill toggles with a brass knob that springs across and a teal lit track. Tapping a toggle flips and saves, clicking a slider at 25% sets 0.25 and the fill follows; focus rings kept for keyboards.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 71,
+      "cycle": 12,
+      "title": "Radio clears the buttons; focus comes back",
+      "direction": "polish (layout + keyboard)",
+      "hypothesis": "Two small rough edges found in the final look: Marge's CB radio ran under the corner buttons on phones, and closing Settings dropped keyboard focus so Enter did nothing.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The tip overlay now reserves room on the right for the three bottle-cap buttons, so the radio's speaker grille and red light no longer sit under the gear. Settings remembers which control had focus when it opened and hands focus back on close (falling back to the title or fight menu), so Enter after closing starts the game again. Verified: the screens script that opens Settings, closes it and presses Enter now reaches the first tip; smoke tests clean.",
       "path": null,
       "date": "2026-12-15"
     }
