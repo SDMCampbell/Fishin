@@ -84,6 +84,18 @@
       "note": "The run takes shape: Golden Shallows (junk), Dusk Reeds (swearing fish people), Toxic Deep (mutants), each with 4 catches and a boss, then One-Eyed Earl himself. The sky changes per zone, a chip shows your progress, and blacking out explains why you lose your gear but keep your boat.",
       "path": "versions/v6/index.html",
       "date": "2026-12-15"
+    },
+    {
+      "version": 7,
+      "cycle": 2,
+      "title": "Two-thumb command layout (lost)",
+      "direction": "layout",
+      "hypothesis": "Splitting Fight/Stash to the left thumb and Talk to the right thumb makes commands faster to reach on a phone held sideways.",
+      "outcome": "discarded",
+      "featured": false,
+      "note": "Tried splitting the command buttons between both thumbs. It scattered the controls, pushed the narration over the fish's face, and Talk landed mid-screen instead of under a thumb. The compact bottom-left panel stayed.",
+      "path": "versions/v7/index.html",
+      "date": "2026-12-15"
     }
   ]
 }
