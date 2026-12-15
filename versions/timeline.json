@@ -1,5 +1,5 @@
 {
-  "current_best": 38,
+  "current_best": 39,
   "versions": [
     {
       "version": 0,
@@ -467,6 +467,18 @@
       "featured": false,
       "note": "Added haze, sunlight (bloom + rotating ray mask), grade (soft-light), new vignette and SVG-noise grain layers with gold/dusk/toxic variants; rays stop under reduce-motion. Screenshots of all three zones: the frame now has a light source and depth; fight playtest on phone has no errors.",
       "path": "versions/v38/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 39,
+      "cycle": 7,
+      "title": "The horizon rolls with the boat",
+      "direction": "camera",
+      "hypothesis": "Because the player is in a rowboat, slowly rolling and heaving the whole lake (with sky and shore moving less) will make the frame feel like a living first-person camera instead of a static slide.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "New .cam group wraps sky..world-fx; a rAF loop applies two-sine roll (about \u00b10.8\u00b0) and heave (about \u00b15px), scaled 1.05 around (520,250) so no edges show. Sky and shore counter-move for parallax; worldToScreen includes the camera, so the line still lands on the bobber/shadow. Found and fixed: the larger cam made #stage scroll inside overflow:hidden, so #stage now uses overflow:clip. reduce-motion holds the camera still. Reel playtest has no errors.",
+      "path": "versions/v39/index.html",
       "date": "2026-12-15"
     }
   ]

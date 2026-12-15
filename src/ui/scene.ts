@@ -7,6 +7,8 @@ import { artEl } from '../art';
 export const WORLD_W = 1040;
 export const WORLD_H = 450;
 export const HORIZON = 190;
+/** Camera group: scaled up a little around this origin so rolling never shows an edge. */
+const CAM_SCALE = 1.05, CAM_OX = 520, CAM_OY = 250;
 
 export type Zone = 'gold' | 'dusk' | 'toxic';
 export type Face = 'idle' | 'talk' | 'hurt';
@@ -27,6 +29,10 @@ class Scene {
   ui!: HTMLDivElement;
   lineSvg!: SVGSVGElement;
   water: WaterGL | null = null;
+  cam!: HTMLDivElement;
+  shoreEl!: HTMLDivElement;
+  camRoll = 0;
+  camHeave = 0;
   scale = 1;
   offX = 0;
   offY = 0;
@@ -40,6 +46,7 @@ class Scene {
     root.innerHTML = `
       <div id="stage" class="zone-gold">
         <div id="world">
+          <div class="cam">
           <div class="layer sky"></div>
           <div class="layer shore"></div>
           <div class="layer haze"></div>
@@ -51,6 +58,7 @@ class Scene {
           <div class="layer world-fx-back"></div>
           <div class="enemy-slot"></div>
           <div class="layer world-fx"></div>
+          </div>
           <div class="layer boat"></div>
         </div>
         <div class="grade"></div>
@@ -69,6 +77,8 @@ class Scene {
     this.enemySlot = $('.enemy-slot', this.world);
     this.worldFx = $('.world-fx', this.world);
     this.boat = $('.boat', this.world);
+    this.cam = $('.cam', this.world);
+    this.shoreEl = $('.shore', this.world);
     this.armR = $('.arm-r', this.stage);
     this.armL = $('.arm-l', this.stage);
     this.screenFx = $('.screen-fx', this.stage);
@@ -86,6 +96,23 @@ class Scene {
     window.addEventListener('resize', () => this.layout());
     window.visualViewport?.addEventListener('resize', () => this.layout());
     this.layout();
+    this.startCamera();
+  }
+
+  /** The camera rides the boat: the horizon slowly rolls and heaves, far layers move less. */
+  private startCamera(): void {
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = (now - t0) / 1000;
+      const k = settings.reduceMotion || document.hidden ? 0 : 1;
+      this.camRoll = k * (Math.sin(t * 0.97) * 0.55 + Math.sin(t * 0.41 + 1) * 0.25);
+      this.camHeave = k * (Math.sin(t * 1.46) * 3.2 + Math.sin(t * 0.63) * 1.6);
+      this.cam.style.transform = `translate(0px, ${this.camHeave.toFixed(2)}px) rotate(${this.camRoll.toFixed(3)}deg) scale(${CAM_SCALE})`;
+      this.sky.style.translate = `0 ${(-this.camHeave * 0.55).toFixed(2)}px`;
+      this.shoreEl.style.translate = `0 ${(-this.camHeave * 0.35).toFixed(2)}px`;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
   /** Fit the 1040x450 world to the screen like background-size: cover, anchored at the bottom. */
@@ -102,7 +129,11 @@ class Scene {
   }
 
   worldToScreen(x: number, y: number): [number, number] {
-    return [this.offX + x * this.scale, this.offY + y * this.scale];
+    // Apply the camera's roll/heave around its origin, then the world fit.
+    const a = this.camRoll * Math.PI / 180, c = Math.cos(a) * CAM_SCALE, s = Math.sin(a) * CAM_SCALE;
+    const dx = x - CAM_OX, dy = y - CAM_OY;
+    const wx = CAM_OX + c * dx - s * dy, wy = CAM_OY + s * dx + c * dy + this.camHeave;
+    return [this.offX + wx * this.scale, this.offY + wy * this.scale];
   }
 
   /** Visible part of the world, in world units. */
