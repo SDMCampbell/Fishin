@@ -1,5 +1,5 @@
 {
-  "current_best": 9,
+  "current_best": 10,
   "versions": [
     {
       "version": 0,
@@ -119,6 +119,18 @@
       "featured": true,
       "note": "Four lures join the reward pool: Shiny Spoon (more clams), Stink Bait (beefier fish, 4 reward cards), Glow Worm (catches come up dizzy) and Ghost Pepper Jig (catches come up burning). The progress chip shows the active lure and casts left, and the nameplate and the fish itself now show burn, stun, bleed and buffs.",
       "path": "versions/v9/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 10,
+      "cycle": 2,
+      "title": "Build a band: instruments as run upgrades",
+      "direction": "content",
+      "hypothesis": "Players hear their run grow as they add instruments to the reeling duel, and each instrument gives a perk they can feel.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Washboard, moonshine jug, harmonica and fiddle can join your band from reward cards. Each adds a layer to the banjo duel (scratchy backbeat, jug bass, harmonica chords, fiddle line), bops along on the reel HUD, and gives a perk: bigger hit ring, healing perfects, Nerve from perfects, or nastier perfect reels.",
+      "path": "versions/v10/index.html",
       "date": "2026-12-15"
     }
   ]

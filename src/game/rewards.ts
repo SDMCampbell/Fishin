@@ -1,11 +1,11 @@
 // Post-fight reward cards.
-import { LURES, WEAPONS } from './data';
+import { INSTRUMENTS, LURES, WEAPONS } from './data';
 import { Run } from './run';
 import { pick, rng, shuffle, weighted } from './rng';
 
 export type Rarity = 'common' | 'rare' | 'epic';
 export type Reward = {
-  id: string; kind: 'weapon' | 'stat' | 'item' | 'rod' | 'heal' | 'lure';
+  id: string; kind: 'weapon' | 'stat' | 'item' | 'rod' | 'heal' | 'lure' | 'instrument';
   name: string; desc: string; art: string; rarity: Rarity; weight: number;
   ok?: (r: Run) => boolean; apply: (r: Run) => void; once?: boolean;
 };
@@ -33,6 +33,12 @@ export const LURE_REWARDS: Reward[] = Object.values(LURES).map(l => ({
   apply: (r: Run) => { r.lure = { id: l.id, casts: l.casts }; },
 }));
 
+export const INSTRUMENT_REWARDS: Reward[] = INSTRUMENTS.map(i => ({
+  id: `i-${i.id}`, kind: 'instrument' as const, name: i.name, desc: i.desc, art: `icons/${i.icon}`, rarity: 'rare' as Rarity, weight: 0.75,
+  ok: (r: Run) => !r.instruments.includes(i.id),
+  apply: (r: Run) => { r.instruments.push(i.id); },
+}));
+
 export function weaponRewards(r: Run): Reward[] {
   const cur = WEAPONS[r.player.weapon].rank;
   const maxRank = r.zone * 2 + 2;
@@ -45,7 +51,7 @@ export function weaponRewards(r: Run): Reward[] {
 
 /** Three different reward cards. At most one weapon. */
 export function rollRewards(r: Run, n = 3): Reward[] {
-  const pool = [...REWARDS, ...LURE_REWARDS].filter(x => (!x.ok || x.ok(r)) && !(x.once && r.taken.includes(x.id)));
+  const pool = [...REWARDS, ...LURE_REWARDS, ...INSTRUMENT_REWARDS].filter(x => (!x.ok || x.ok(r)) && !(x.once && r.taken.includes(x.id)));
   const out: Reward[] = [];
   const weapons = weaponRewards(r);
   if (weapons.length && rng() < 0.75) out.push(pick(weapons));

@@ -319,3 +319,11 @@ export const LURES: Record<string, LureDef> = {
   glow: { id: 'glow', name: 'Glow Worm', icon: 'lure-glow', casts: 3, desc: 'Next 3 catches come up dizzy and lose their first turn.' },
   hot: { id: 'hot', name: 'Ghost Pepper Jig', icon: 'lure-hot', casts: 2, desc: 'Next 2 catches come up on fire (burn for 3 turns).' },
 };
+
+export type InstrumentDef = { id: 'washboard' | 'jug' | 'harmonica' | 'fiddle'; name: string; icon: string; desc: string };
+export const INSTRUMENTS: InstrumentDef[] = [
+  { id: 'washboard', name: 'Washboard', icon: 'washboard', desc: 'Adds a scratchy backbeat. Banjo hit ring +15%.' },
+  { id: 'jug', name: 'Moonshine Jug', icon: 'jug', desc: 'Adds a jug bass. Every perfect note heals 1 Guts.' },
+  { id: 'harmonica', name: 'Harmonica', icon: 'harmonica', desc: 'Adds harmonica chords. Every 4 perfect notes give 1 Nerve.' },
+  { id: 'fiddle', name: 'Fiddle', icon: 'fiddle', desc: 'Adds a fiddle line. Perfect reels hurt fish twice as much.' },
+];

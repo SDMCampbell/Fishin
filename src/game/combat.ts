@@ -232,9 +232,9 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
 }
 
 /** Apply the reel result to the start of a fight. */
-export function reelBonus(e: Enemy, score: number, snapped: boolean): 'perfect' | 'good' | 'ok' | 'sloppy' {
+export function reelBonus(e: Enemy, score: number, snapped: boolean, fiddle = false): 'perfect' | 'good' | 'ok' | 'sloppy' {
   if (snapped || score < 0.35) return 'sloppy';
-  if (score >= 0.9) { e.hp = Math.round(e.hp * 0.85); add(e.statuses, 'stun', 1); return 'perfect'; }
+  if (score >= 0.9) { e.hp = Math.round(e.hp * (fiddle ? 0.7 : 0.85)); add(e.statuses, 'stun', 1); return 'perfect'; }
   if (score >= 0.6) { e.hp = Math.round(e.hp * 0.92); return 'good'; }
   return 'ok';
 }

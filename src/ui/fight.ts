@@ -178,7 +178,7 @@ const ui = new FightUI();
 
 const MUTTERS = ['####.', '#### ####ing ####.', 'Come ON, ######.', 'Any ####ing day now.', '...######.', 'Oh for ####\'s sake.', 'Tick tock, ####face.', 'I got ####ing places to be.', '#### this lake.'];
 
-export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string; lure?: string | null } = {}): Promise<FightResult> {
+export async function runFight(p: Player, key: string, reel: ReelResult, opts: { scale?: number; boss?: string; lure?: string | null; fiddle?: boolean } = {}): Promise<FightResult> {
   const e = newEnemy(key, (opts.scale ?? 1) * (opts.lure === 'stink' ? 1.2 : 1));
   if (opts.lure === 'glow') e.statuses.push({ kind: 'stun', turns: 1 });
   if (opts.lure === 'hot') e.statuses.push({ kind: 'burn', turns: 3 });
@@ -188,7 +188,7 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
   swearJar.count = 0;
   swearJar.onBleep = () => ui.bumpJar();
   ui.renderHud(p);
-  const bonus = reelBonus(e, reel.score, reel.snapped);
+  const bonus = reelBonus(e, reel.score, reel.snapped, opts.fiddle);
   ui.renderPlate(e);
   await scene.setArm(WEAPONS[p.weapon].arm);
   await say(pick(def.lines.intro), def.voice);

@@ -40,6 +40,8 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
   const run = newRun();
   const p = run.player;
   const dl = new URLSearchParams(location.search).get('lure');
+  const di = new URLSearchParams(location.search).get('band');
+  if (di) run.instruments = di.split(',') as Run['instruments'];
   if (debug.zone >= 0 && dl && LURES[dl]) run.lure = { id: dl, casts: LURES[dl].casts };
   for (run.zone = debug.zone; run.zone < ZONES.length; run.zone++) {
     const z = debug.short ? { ...ZONES[run.zone], catches: Math.min(1, ZONES[run.zone].catches) } : ZONES[run.zone];
@@ -48,7 +50,10 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
       const boss = run.fightInZone === z.catches;
       const key = boss ? z.boss : pick(z.pool);
       const c = chip(run, boss);
-      const r = await runLure({ tier: boss ? Math.min(2, z.tier + 1) : z.tier, windowMul: run.rodWindow, exchanges: boss ? 4 : 3 });
+      const inst = new Set(run.instruments);
+      const r = await runLure({ tier: boss ? Math.min(2, z.tier + 1) : z.tier, windowMul: run.rodWindow * (inst.has('washboard') ? 1.15 : 1), exchanges: boss ? 4 : 3, layers: inst });
+      if (inst.has('jug') && r.perfect) p.hp = Math.min(p.maxHp, p.hp + Math.min(8, r.perfect));
+      if (inst.has('harmonica')) p.nerve = Math.min(p.maxNerve, p.nerve + Math.floor(r.perfect / 4));
       c.remove();
       const lure = run.lure?.id ?? null;
       if (run.lure && --run.lure.casts <= 0) run.lure = null;
@@ -60,7 +65,7 @@ async function playRun(): Promise<{ won: boolean; run: Run }> {
         await wait(1200);
         bb.remove();
       } else await reveal(key);
-      const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure });
+      const res = await runFight(p, key, r, { scale: boss ? z.bossScale : catchScale(run.fightInZone), boss: boss ? z.bossName : undefined, lure, fiddle: inst.has('fiddle') });
       if (res === 'lose') return { won: false, run };
       if (res === 'win') run.caught++; else run.talked++;
       if (run.zone === ZONES.length - 1) return { won: true, run };

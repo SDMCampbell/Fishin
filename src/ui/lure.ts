@@ -5,6 +5,7 @@ import { sfx } from '../audio/sfx';
 import { debug, waitScale } from '../debug';
 import { nextTap, onTap } from './input';
 import { scene, wait } from './scene';
+import { icon } from '../art';
 
 export type ReelResult = { score: number; perfect: number; good: number; miss: number; total: number; snapped: boolean };
 export type LureOpts = {
@@ -181,6 +182,11 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
   lane.append(tag, zone);
   const hud = el('div', 'reel-hud', `<span>REEL</span><div class="meter prog"><i></i></div><span>TENSION</span><div class="meter tension"><i></i></div>`);
   ui.append(lane, hud);
+  if (layers.size) {
+    const band = el('div', 'band', [...layers].map(l => `<span class="member" style="animation-duration:${beat}ms">${icon(l)}</span>`).join(''));
+    band.title = 'Your band';
+    hud.appendChild(band);
+  }
   const progBar = hud.querySelector('.prog i') as HTMLElement;
   const tensBar = hud.querySelector('.tension i') as HTMLElement;
   const laneW = () => lane.clientWidth;
