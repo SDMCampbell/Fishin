@@ -869,3 +869,24 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .marge-portrait svg, .marge-face svg { display: block; width: 100%; height: 100%; }
 .marge-portrait svg { background: linear-gradient(#8fb5a8, #5f8f88); }
 .tip-icon.marge-face { width: clamp(56px, 20vh, 96px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--ink); background: radial-gradient(circle at 40% 30%, #7fa596, #3a5a50); box-shadow: inset 0 0 0 3px #a9b3b0; animation: radio-shake .5s steps(2) 3; }
+
+/* v62: painted damage splats and effectiveness ribbons */
+.pop.splat { --sp: #f2b544; --sp2: #ffe2a0; display: grid; place-items: center; width: clamp(84px, 25vh, 140px); aspect-ratio: 1.2; text-shadow: none; animation: splat 1.15s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.pop.splat.crit { --sp: #e8603a; --sp2: #ffb27a; width: clamp(104px, 31vh, 176px); }
+.pop.splat.bad { --sp: #c8423a; --sp2: #f08a7a; }
+.pop.splat.heal { --sp: #6fbf5a; --sp2: #c4f0a8; }
+.pop.splat .splat-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.splat-bg .sp-out { fill: var(--sp); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.splat-bg .sp-in { fill: var(--sp2); opacity: .55; }
+.splat-bg .sp-drop { fill: var(--sp); stroke: var(--ink); stroke-width: 2.5; }
+.pop.splat b { position: relative; font: inherit; color: var(--cream); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 var(--ink); transform: rotate(calc(var(--r) * -1)); }
+@keyframes splat { 0% { transform: translate(-50%, -50%) rotate(var(--r)) scale(2.1); opacity: 0; } 10% { transform: translate(-50%, -50%) rotate(var(--r)) scale(.86); opacity: 1; } 22% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1.06); } 34% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } 78% { opacity: 1; } 100% { transform: translate(-50%, -95%) rotate(var(--r)) scale(.92); opacity: 0; } }
+.pop.ribbon { --rb: #5f9e3c; --rb2: #8cc95a; font-size: clamp(15px, 4.4vh, 26px); text-shadow: none; animation: ribbon 1.5s cubic-bezier(.2, 1.5, .4, 1) forwards; filter: drop-shadow(0 4px 0 rgba(44, 34, 43, .55)); }
+.pop.ribbon.resist { --rb: #6b7f91; --rb2: #9fb2c2; }
+.pop.ribbon b { position: relative; display: block; padding: .32em 1.1em .38em; font: inherit; letter-spacing: .03em; color: var(--cream); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; background: var(--grain), linear-gradient(var(--rb2), var(--rb) 60%); border: 3px solid var(--ink); border-radius: 4px; }
+.pop.ribbon::before, .pop.ribbon::after { content: ''; position: absolute; top: 30%; width: 1.4em; height: 85%; background: var(--rb); border: 3px solid var(--ink); z-index: -1; }
+.pop.ribbon::before { left: -.9em; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+.pop.ribbon::after { right: -.9em; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+@keyframes ribbon { 0% { transform: translate(-50%, -50%) rotate(calc(var(--r) - 10deg)) scale(1.7); opacity: 0; } 12% { transform: translate(-50%, -50%) rotate(var(--r)) scale(.94); opacity: 1; } 22% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1.03); } 30% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } 82% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); } 100% { transform: translate(-50%, -50%) rotate(var(--r)) scale(.9); opacity: 0; } }
+#stage.reduce-motion .pop.splat, #stage.reduce-motion .pop.ribbon { animation-name: popfade; }
+@keyframes popfade { 0% { transform: translate(-50%, -50%) rotate(var(--r)); opacity: 0; } 10%, 80% { transform: translate(-50%, -50%) rotate(var(--r)); opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(var(--r)); opacity: 0; } }

@@ -362,8 +362,14 @@ class Scene {
   /** Floating text at a screen position (px relative to the stage). */
   pop(text: string, x: number, y: number, cls = ''): void {
     const p = document.createElement('div');
-    p.className = `pop ${cls}`;
-    p.innerHTML = text;
+    const c = ` ${cls} `;
+    const ribbon = / (weak|resist) /.test(c) && c.includes(' small ');
+    const splat = !ribbon && / (dmg|crit|heal) /.test(c) && !c.includes(' small ');
+    p.className = `pop ${cls}${ribbon ? ' ribbon' : ''}${splat ? ' splat' : ''}`;
+    p.style.setProperty('--r', `${Math.round((Math.random() - 0.5) * (ribbon ? 6 : 16))}deg`);
+    if (splat) p.innerHTML = `${splatSvg()}<b>${text}</b>`;
+    else if (ribbon) p.innerHTML = `<b>${text}</b>`;
+    else p.innerHTML = text;
     p.style.left = `${x}px`;
     p.style.top = `${y}px`;
     this.screenFx.appendChild(p);
@@ -444,6 +450,20 @@ class Scene {
 }
 
 export const scene = new Scene();
+
+/** A lumpy paint splat (ink outline, two-tone fill, a few drops) behind a damage number. */
+function splatSvg(): string {
+  const pts = 11, off = Math.random() * 6.28, a: [number, number][] = [];
+  for (let i = 0; i < pts; i++) {
+    const t = off + (i / pts) * Math.PI * 2, m = i % 2 ? 0.78 + Math.random() * 0.12 : 0.95 + Math.random() * 0.12;
+    a.push([Math.cos(t) * 44 * m, Math.sin(t) * 34 * m]);
+  }
+  const mid = (i: number) => { const p = a[i % pts], q = a[(i + 1) % pts]; return `${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`; };
+  let d = `M${mid(0)}`;
+  for (let i = 1; i <= pts; i++) d += `Q${a[i % pts][0].toFixed(1)} ${a[i % pts][1].toFixed(1)} ${mid(i)}`;
+  const drops = [0, 1, 2].map(() => { const t = Math.random() * 6.28, r = 50 + Math.random() * 8; return `<circle cx="${(Math.cos(t) * r).toFixed(1)}" cy="${(Math.sin(t) * r * 0.8).toFixed(1)}" r="${(2.5 + Math.random() * 3).toFixed(1)}"/>`; }).join('');
+  return `<svg class="splat-bg" viewBox="-60 -50 120 100" aria-hidden="true"><g class="sp-drop">${drops}</g><path class="sp-out" d="${d}"/><path class="sp-in" d="${d}" transform="translate(-5 -5) scale(.8)"/></svg>`;
+}
 
 export function wait(ms: number): Promise<void> {
   return new Promise(r => window.setTimeout(r, ms));

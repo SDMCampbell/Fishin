@@ -336,7 +336,7 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
           scene.setFace('hurt');
           scene.enemyAnim('hit', 450);
           scene.shake(m.heavy || h.crit ? 'big' : 'small');
-          scene.pop(`${h.dmg}`, ex + 40, ey - 30, h.crit ? 'crit' : 'dmg');
+          scene.pop(`${h.dmg}`, ex + 78, ey - 14, h.crit ? 'crit' : 'dmg');
           if (h.crit) scene.pop('CRIT!', ex - 60, ey - 70, 'crit small');
         } else {
           sfx.whoosh();
@@ -348,8 +348,8 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       ui.renderPlate(e);
       await anim;
       if (ev.total > 0) {
-        if (ev.mult > 1) { scene.pop('SUPER EFFECTIVE', ex, ey + 70, 'weak small'); ui.narrate(`<b>${TYPE_INFO[m.type].label}</b> vs <b>${TYPE_INFO[e.type].label}</b>: super effective!`); }
-        else if (ev.mult < 1) { scene.pop('NOT VERY EFFECTIVE', ex, ey + 70, 'resist small'); ui.narrate(`${TYPE_INFO[e.type].label} things shrug off ${TYPE_INFO[m.type].label.toLowerCase()} hits.`); }
+        if (ev.mult > 1) { scene.pop('Super effective!', ex, ey + 92, 'weak small'); ui.narrate(`<b>${TYPE_INFO[m.type].label}</b> vs <b>${TYPE_INFO[e.type].label}</b>: super effective!`); }
+        else if (ev.mult < 1) { scene.pop('Not very effective', ex, ey + 92, 'resist small'); ui.narrate(`${TYPE_INFO[e.type].label} things shrug off ${TYPE_INFO[m.type].label.toLowerCase()} hits.`); }
       }
       if (ev.status) scene.pop(ev.status.toUpperCase(), ex - 50, ey + 30, 'small bad');
       await wait(380);

@@ -1,5 +1,5 @@
 {
-  "current_best": 61,
+  "current_best": 62,
   "versions": [
     {
       "version": 0,
@@ -742,6 +742,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Designer agent rebuilt boat-2 (riveted aluminium chipped back from marsh-green paint, duct-taped dent, red beacon, bench with stickers incl. a tiny cover anglerfish, taped bait cooler with a fish tail, steaming thermos) and boat-3 (mowed astroturf with spill and confetti, sunset-chrome rails with a dead bulb, grumpy tiki torch, sun-faded flamingo with a plaster, hibiscus koozie). Same hull geometry and bow apex; 26.9/28.7 KB after svgo. In-game shots with the boot show all three boats in one family.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 62,
+      "cycle": 11,
+      "title": "Paint-splat damage and effectiveness ribbons",
+      "direction": "combat effects",
+      "hypothesis": "Damage numbers on lumpy paint splats that slam in, and type-effectiveness shown as a ribbon banner, make hits read at a glance instead of as small plain text tucked under the comic word.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Damage, crit, heal and hurt pops now sit on a random ink-outlined paint splat (gold, orange-red for crits, red for hurt, green for heals) with drops, slamming in at 2.1x and settling. Moved the number right of the enemy so it no longer collides with the comic word. Super effective / not very effective are green and slate ribbon banners with notched tails, below the enemy. Reduce-motion uses a plain fade. Fight playtests clean on phone and desktop.",
       "path": null,
       "date": "2026-12-15"
     }
