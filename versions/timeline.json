@@ -1,5 +1,5 @@
 {
-  "current_best": 43,
+  "current_best": 44,
   "versions": [
     {
       "version": 0,
@@ -527,6 +527,18 @@
       "featured": true,
       "note": "CSS-only materials (shared --wood/--paper/--grain tokens). The opaque paper plate hid the enemy's head on phones, so plates are now compact under 500px height (subtitle inline, smaller pill). Nails on the small menu-title sign read as colons, so it uses unnailed wood. Fight playtest is clean on phone and desktop; text stays legible (ink on paper, cream with ink shadow on wood).",
       "path": "versions/v43/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 44,
+      "cycle": 8,
+      "title": "The rhythm lane is a banjo neck",
+      "direction": "UI materials (reel)",
+      "hypothesis": "Making the dark rhythm lane a rosewood banjo neck (frets, strings, pearl inlays, bone nut, brass capo ring for the hit zone) ties the reel screen to the banjo duel theme and removes the biggest flat panel on screen.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "CSS-only: layered gradients for frets, strings, inlays and grain; ::after nut; brass hit ring; bar lines become steel frets; brass-rimmed meters; plank zone chip. Inlays sat on the pick line at first and looked like notes, so they moved between strings. Also fixed a v42 bug: a regex cleanup left '.zone-dusk .zone-toxic' glued to the base .vignette rule, so the merged vignette/grade/grain layer had not been drawing since v42. It is restored, and 4x-throttled frames still hold 16.7 ms median. Reel playtest is clean on phone and desktop.",
+      "path": "versions/v44/index.html",
       "date": "2026-12-15"
     }
   ]
