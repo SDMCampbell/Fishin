@@ -1,5 +1,15 @@
 import cover from '../assets/cover.jpg';
-import { unlockAudio } from '../audio/audio';
+import { audio, unlockAudio } from '../audio/audio';
+import { pluck, strum } from '../audio/banjo';
+
+/** A little banjo hello when you cast off. */
+function flourish(): void {
+  const c = audio();
+  if (!c) return;
+  const t = c.currentTime + 0.05;
+  [67, 71, 74].forEach((m, i) => pluck(m, t + i * 0.09, 'banjo', 0.7));
+  strum([55, 59, 62, 67, 71], t + 0.3, 'banjo', 0.5, true);
+}
 import { el } from './lure';
 import { scene } from './scene';
 
@@ -11,9 +21,9 @@ export function timelineHref(): string {
 export function showTitle(saved: string | null = null): Promise<'new' | 'continue'> {
   return new Promise(res => {
     const t = el('div', 'title', `
-      <div class="poster" style="background-image:url(${cover})" role="img" aria-label="Cover art: a grumpy one-eyed anglerfish with fists"></div>
+      <div class="poster" style="background-image:url(${cover})" role="img" aria-label="Cover art: a grumpy one-eyed anglerfish with fists"><i class="lure-glow"></i></div>
       <div>
-        <h1 class="logo">FISH<span>IN'</span></h1>
+        <h1 class="logo" aria-label="FISHIN'">${[...'FISH'].map((c, i) => `<b style="--i:${i}">${c}</b>`).join('')}<span>${[..."IN'"].map((c, i) => `<b style="--i:${i + 4}">${c}</b>`).join('')}</span></h1>
         <p class="tagline">Reel 'em in to the banjo. Punch 'em in the face. Try not to black out.</p>
         <div class="title-menu">${saved ? `<button class="btn" data-cont>Keep fishing<small>${saved}</small></button><button class="btn ghost" data-go>New run</button>` : '<button class="btn" data-go>Cast off</button>'}</div>
         <div class="small-links"><a href="${timelineHref()}">Dev timeline</a></div>
@@ -24,8 +34,8 @@ export function showTitle(saved: string | null = null): Promise<'new' | 'continu
     (cont ?? btn).focus();
     btn.addEventListener('click', () => {
       if (cont && !btn.classList.contains('armed')) { btn.classList.add('armed'); btn.textContent = 'Tap again: current run is lost'; return; }
-      unlockAudio(); t.remove(); res('new');
+      unlockAudio(); flourish(); t.remove(); res('new');
     });
-    cont?.addEventListener('click', () => { unlockAudio(); t.remove(); res('continue'); });
+    cont?.addEventListener('click', () => { unlockAudio(); flourish(); t.remove(); res('continue'); });
   });
 }

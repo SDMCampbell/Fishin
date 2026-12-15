@@ -611,3 +611,11 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .trophies .tro { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 6px; border-radius: 99px; background: rgba(0, 0, 0, .3); border: 2px solid var(--ink); }
 .trophies .tro .icon { width: 22px; height: 22px; }
 .trophies .tro.gold { background: linear-gradient(#ffd98a, #c9793a); color: var(--ink); }
+/* title polish */
+.title .poster { position: relative; animation: posterIn .8s cubic-bezier(.3, 1.4, .5, 1), posterBob 5s ease-in-out .8s infinite; }
+@keyframes posterBob { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-6px); } }
+.title .lure-glow { position: absolute; left: 11.5%; top: 35%; width: 16%; aspect-ratio: 1; margin: -8% 0 0 -8%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 250, 200, .95) 0 12%, rgba(255, 217, 138, .55) 30%, transparent 70%); mix-blend-mode: screen; animation: lureglow 2.2s ease-in-out infinite; pointer-events: none; }
+@keyframes lureglow { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+.logo b { display: inline-block; font-weight: inherit; animation: logodrop .6s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.25s + var(--i) * .07s); }
+@keyframes logodrop { from { transform: translateY(-80%) rotate(-12deg); opacity: 0; } }
+#stage.reduce-motion .title .poster, #stage.reduce-motion .lure-glow { animation: none; }

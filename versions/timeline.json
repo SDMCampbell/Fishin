@@ -1,5 +1,5 @@
 {
-  "current_best": 30,
+  "current_best": 31,
   "versions": [
     {
       "version": 0,
@@ -371,6 +371,18 @@
       "featured": false,
       "note": "New ui/haptics.ts with named patterns and a 60 ms guard so rapid taps don't blur together; scene.shake no longer vibrates on its own. Checked with navigator.vibrate stubbed over 45 s of a sloppy autoplay run: bite, taps, misses, a heavy hit and a K.O. fired; with Vibration off in settings there were zero calls. No errors.",
       "path": "versions/v30/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 31,
+      "cycle": 6,
+      "title": "A title screen with a pulse",
+      "direction": "first impression",
+      "hypothesis": "Small motion on the title (the poster bobs, the anglerfish's lure glows, FISHIN' drops in letter by letter) and a banjo hello on Cast off will make the first five seconds feel alive without slowing anyone down.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Poster bob + pulsing lure glow placed on the cover's light bulb, logo letters drop in with a stagger (screen readers get one aria-label), a 3-note banjo pickup and strum on Cast off / Keep fishing. All off under Less shaking. Phone and desktop screenshots checked, no errors.",
+      "path": "versions/v31/index.html",
       "date": "2026-12-15"
     }
   ]
