@@ -107,6 +107,7 @@ const scenarios = {
     // start in the dusk zone; wait at the menu so the fish mutters
     await sleep(400);
     await page.keyboard.press('Enter');
+    await skipSpots(page);
     await page.waitForSelector('.root-menu button', { timeout: 90000 });
     await page.waitForSelector('.bubble.mutter .censor', { timeout: 20000 });
     await sleep(250); await shot('mutter');

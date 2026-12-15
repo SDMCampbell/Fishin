@@ -815,3 +815,4 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .gazette .icon { width: 1em; height: 1em; vertical-align: -.12em; }
 .gazette .btn { align-self: center; }
 #stage.reduce-motion .gazette { animation: none; }
+.lane .tag { padding: 3px 9px 2px; border-radius: 99px; background: rgba(29, 15, 9, .82); border: 1.5px solid rgba(255, 220, 170, .25); }
