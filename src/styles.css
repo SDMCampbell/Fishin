@@ -570,3 +570,19 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .pt-d-crunchy { width: 16px; height: 12px; border-radius: 3px 6px 2px 5px; background: #c9793a; border: 2px solid #2c222b; }
 .pt-d-squishy { width: 15px; height: 15px; border-radius: 50% 50% 50% 0; background: #d9737a; border: 2px solid #2c222b; }
 .pt-d-slimy { width: 17px; height: 14px; border-radius: 60% 40% 55% 45%; background: #8fbf5a; border: 2px solid #2c222b; }
+/* reward card deal + flip */
+.card { position: relative; }
+.card.facedown > * { visibility: hidden; }
+.card.facedown { background: repeating-linear-gradient(45deg, #3f6d75 0 10px, #4a8a90 10px 20px) !important; cursor: default; }
+.card.facedown::after { content: ''; position: absolute; inset: 22% 28%; border-radius: 50%; border: 4px solid var(--ink); background: radial-gradient(circle at 50% 30%, #fff1c9 0 18%, #c8483c 19% 50%, #f1ead8 51%); }
+.card:disabled { opacity: 1; }
+.card.flip { animation: cardflip .28s ease-in-out both; }
+@keyframes cardflip { 0% { transform: scaleX(1); } 48% { transform: scaleX(0.02); } 100% { transform: scaleX(1); } }
+.card .ribbon { position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg); padding: 3px 10px 2px; border: 3px solid var(--ink); border-radius: 8px; font: 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; background: #6fe3d0; color: var(--ink); }
+.card.epic .ribbon { background: var(--orange); }
+.card.shine { box-shadow: 0 6px 0 var(--ink), 0 0 0 4px #ffd98a, 0 0 34px 8px rgba(255, 190, 90, .75); animation: epicglow 1.4s ease-in-out infinite alternate; }
+@keyframes epicglow { to { box-shadow: 0 6px 0 var(--ink), 0 0 0 4px #fff1c9, 0 0 46px 14px rgba(255, 190, 90, .45); } }
+.card.picked { animation: cardpick .5s cubic-bezier(.3, 1.6, .5, 1) forwards; z-index: 2; }
+@keyframes cardpick { 50% { transform: translateY(-14px) scale(1.12) rotate(-2deg); } 100% { transform: translateY(-8px) scale(1.06) rotate(-1deg); } }
+.card.dropped { animation: carddrop .4s ease-in forwards; }
+@keyframes carddrop { to { transform: translateY(40vh) rotate(8deg); opacity: 0; } }

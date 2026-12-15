@@ -1,5 +1,5 @@
 {
-  "current_best": 26,
+  "current_best": 27,
   "versions": [
     {
       "version": 0,
@@ -323,6 +323,18 @@
       "featured": false,
       "note": "scene.particles(): 10 sparks (16 on heavy/crit) + 3-6 debris per hit, CSS transform/opacity only, halved with Less shaking on; each burst cleans up its own pieces so multi-hits don't cut each other off. First version was too small and faint at phone size; made the pieces bigger with ink outlines. Fight playtest passes, no errors.",
       "path": "versions/v26/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 27,
+      "cycle": 5,
+      "title": "Loot cards deal face down and flip",
+      "direction": "juice: rewards",
+      "hypothesis": "Dealing the reward cards face down and flipping them one at a time (rarest last, with a ribbon, glow and chime) and then popping the chosen card while the rest fall away will make picking loot feel like the payoff it is.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Cards deal as bobber-backed card backs, flip in rarity order ~230 ms apart (common tick, rare/epic chime + glow), and can't be tapped until face up, so a stray tap can't pick a card blind. Rare/epic get a ribbon; epic picks play the fanfare. The picked card pops, the others drop off. Auto playtest passes; screenshots show deal, flip, all face up, and pick.",
+      "path": "versions/v27/index.html",
       "date": "2026-12-15"
     }
   ]
