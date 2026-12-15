@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// Headless playtest: opens a build at phone-landscape and desktop sizes, runs a
+// scenario, saves screenshots and reports console errors.
+// Usage: node tools/playtest.cjs <path/to/index.html> <outdir> <scenario> [--only phone|desktop|portrait]
+const { chromium } = require('playwright');
+const path = require('path');
+const fs = require('fs');
+
+const VIEWPORTS = {
+  phone: { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
+  desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 },
+  portrait: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
+};
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Each scenario gets (page, shot, vpName) and drives the game.
+const scenarios = {
+  async smoke(page, shot) {
+    await sleep(600); await shot('title');
+  },
+  async reel(page, shot) {
+    await sleep(500); await shot('title');
+    await page.keyboard.press('Enter');
+    await sleep(1500); await shot('cast');
+    await page.waitForSelector('.lane', { timeout: 15000 });
+    await sleep(4200); await shot('duel');
+    await page.waitForSelector('.enemy', { timeout: 30000 });
+    await sleep(1800); await shot('reveal');
+  },
+  async run(page, shot) {
+    // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
+    await page.exposeFunction('__snap', async name => { await shot(name); });
+    await page.evaluate(() => { window.__fishin && window.__fishin.drive && window.__fishin.drive(); });
+    await page.waitForFunction(() => window.__fishinDone === true, null, { timeout: 240000 });
+  },
+};
+
+(async () => {
+  const args = process.argv.slice(2);
+  const [file, outdir, scenarioName = 'smoke'] = args;
+  const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : ['phone', 'desktop'];
+  const query = args.includes('--query') ? args[args.indexOf('--query') + 1] : 'test&autoplay=perfect&fast';
+  fs.mkdirSync(outdir, { recursive: true });
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  let failures = 0;
+  for (const vp of only) {
+    const ctx = await browser.newContext(VIEWPORTS[vp]);
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('pageerror', e => errors.push(String(e)));
+    const url = 'file://' + path.resolve(file) + '?' + query;
+    await page.goto(url);
+    const shot = async name => { await page.screenshot({ path: path.join(outdir, `${vp}-${name}.png`) }); };
+    try {
+      await scenarios[scenarioName](page, shot, vp);
+    } catch (e) {
+      errors.push('SCENARIO FAILED: ' + e.message);
+      await shot('failure');
+    }
+    console.log(`[${vp}] ${errors.length ? 'ERRORS:\n  ' + errors.join('\n  ') : 'no console errors'}`);
+    if (errors.length) failures++;
+    await ctx.close();
+  }
+  await browser.close();
+  process.exit(failures ? 1 : 0);
+})();

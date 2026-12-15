@@ -1,0 +1,25 @@
+{
+  "project": "FISHIN'",
+  "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
+  "settings": {
+    "rounds_per_cycle": 6,
+    "cycles_per_run": 6,
+    "viewports": [
+      "phone landscape 844x390",
+      "desktop 1280x800",
+      "portrait 390x844 (rotate prompt only)"
+    ],
+    "min_directions_per_cycle": 2
+  },
+  "run_number": 1,
+  "run_start_version": 0,
+  "target_version": 36,
+  "last_completed_version": 1,
+  "strongest_version": 1,
+  "in_progress_round": null,
+  "next_round_brief": "v1 strongest. Protect: the banjo duel (the fish plays a lick, you answer) and the painted lake. Weakness: after the reveal nothing happens; the catch just stares. Next: turn-based first-person combat against the junk enemies with fists.",
+  "last_cycle_review": null,
+  "unverified": [],
+  "next_run_starting_brief": null,
+  "updated": "2026-12-15T07:05:26+00:00"
+}

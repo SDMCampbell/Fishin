@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FISHIN' dev timeline</title>
+<meta name="claude:search" content="Development timeline for FISHIN', a first-person roguelike fishing game. Step through every version built by the agile loop, read what changed and why, and play any version, including experiments that lost.">
+<style>
+:root { --ink:#2c222b; --cream:#fff1c9; --sand:#f4c98a; --orange:#e0934a; --teal:#4a8a90; --red:#c8483c; --muted:#b9a99a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #241c24; color: var(--cream); font: 500 16px/1.45 'Trebuchet MS', system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px clamp(12px, 3vw, 32px); background: var(--ink); border-bottom: 3px solid #000; position: sticky; top: 0; z-index: 5; }
+h1 { margin: 0; font: 900 clamp(20px, 3.4vw, 30px)/1 Impact, 'Arial Black', sans-serif; letter-spacing: .03em; color: var(--orange); }
+h1 span { color: var(--cream); font-weight: 500; font-size: .55em; letter-spacing: .08em; margin-left: .5em; text-transform: uppercase; }
+.btn { font: 800 15px/1 'Trebuchet MS', sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--ink); background: var(--sand); border: 3px solid #000; border-radius: 10px; padding: 10px 14px; min-height: 44px; cursor: pointer; box-shadow: 0 4px 0 #000; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+.btn:focus-visible, .card:focus-visible, select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn.alt { background: #6f9e95; }
+.btn[disabled] { opacity: .45; cursor: default; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); gap: 18px; padding: 16px clamp(12px, 3vw, 32px) 40px; max-width: 1500px; margin: 0 auto; }
+.player { min-width: 0; }
+.frame { position: relative; width: 100%; aspect-ratio: 844 / 390; background: #000; border: 3px solid #000; border-radius: 12px; overflow: hidden; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.meta { margin-top: 12px; padding: 14px 16px; background: var(--ink); border-radius: 12px; border: 2px solid #000; }
+.meta h2 { margin: 0 0 4px; font-size: 22px; color: var(--sand); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 99px; background: #3f6d75; }
+.tag.kept, .tag.combined { background: #5c7a3a; }
+.tag.discarded { background: #7a3a3a; }
+.tag.best { background: var(--orange); color: var(--ink); }
+.meta p { margin: 6px 0; }
+.meta .hyp { color: var(--muted); font-style: italic; }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+.list { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 4px; position: sticky; top: 90px; }
+.filter { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; font-size: 14px; }
+.card { text-align: left; width: 100%; background: var(--ink); color: var(--cream); border: 2px solid #000; border-radius: 10px; padding: 10px 12px; cursor: pointer; font: inherit; display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: start; }
+.card .num { font: 900 20px/1 Impact, sans-serif; color: var(--sand); text-align: center; padding-top: 2px; }
+.card .t { font-weight: 800; font-size: 15px; line-height: 1.25; }
+.card .s { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.card.featured { border-color: var(--orange); }
+.card.featured .num::after { content: '\2605'; display: block; font-size: 13px; color: var(--orange); margin-top: 3px; }
+.card.discarded { opacity: .8; background: repeating-linear-gradient(-45deg, var(--ink), var(--ink) 8px, #34262f 8px, #34262f 16px); }
+.card[aria-current="true"] { background: #4a3442; border-color: var(--cream); }
+.cycle-h { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+  .list { max-height: none; position: static; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>FISHIN' <span>dev timeline</span></h1>
+  <div class="nav">
+    <a class="btn" id="playBest" href="index.html">&#9654; Play the best version</a>
+  </div>
+</header>
+<main>
+  <section class="player" aria-label="Selected version">
+    <div class="frame"><iframe id="frame" title="Selected version of the game" allow="autoplay; fullscreen"></iframe></div>
+    <div class="meta" aria-live="polite">
+      <h2 id="mTitle"></h2>
+      <div class="tags" id="mTags"></div>
+      <p id="mNote"></p>
+      <p class="hyp" id="mHyp"></p>
+      <div class="nav">
+        <button class="btn alt" id="prev" type="button">&larr; Previous milestone</button>
+        <button class="btn alt" id="next" type="button">Next milestone &rarr;</button>
+        <button class="btn" id="best" type="button">&#9733; Back to current best</button>
+        <a class="btn alt" id="open" href="#" target="_blank" rel="noopener">Open full screen</a>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <div class="filter"><label><input type="checkbox" id="featuredOnly"> Milestones only</label></div>
+    <nav class="list" id="list" aria-label="All versions"></nav>
+  </aside>
+</main>
+<script id="timeline-data" type="application/json">__TIMELINE_DATA__</script>
+<script>
+(async function () {
+  let data;
+  try { data = JSON.parse(document.getElementById('timeline-data').textContent); }
+  catch (e) { data = await (await fetch('versions/timeline.json')).json(); }
+  const versions = data.versions.slice().sort((a, b) => a.version - b.version);
+  const best = data.current_best;
+  const $ = id => document.getElementById(id);
+  let current = null;
+  let featuredOnly = false;
+  const visible = () => versions.filter(v => !featuredOnly || v.featured || v.version === best);
+  const milestones = () => versions.filter(v => v.featured || v.version === best);
+  function outcomeLabel(v) { return v.outcome === 'discarded' ? 'Lost experiment' : v.outcome === 'combined' ? 'Combined' : 'Kept'; }
+  function renderList() {
+    const list = $('list'); list.innerHTML = '';
+    let lastCycle = -1;
+    for (const v of visible()) {
+      if (v.cycle !== lastCycle) { lastCycle = v.cycle; const h = document.createElement('div'); h.className = 'cycle-h'; h.textContent = v.cycle === 0 ? 'Start' : 'Cycle ' + v.cycle; list.appendChild(h); }
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'card' + (v.featured ? ' featured' : '') + (v.outcome === 'discarded' ? ' discarded' : '');
+      b.dataset.v = v.version;
+      b.innerHTML = '<div class="num">v' + v.version + '</div><div><div class="t"></div><div class="s"></div></div>';
+      b.querySelector('.t').textContent = v.title;
+      b.querySelector('.s').textContent = (v.version === best ? 'Current best · ' : '') + outcomeLabel(v) + ' · ' + v.direction;
+      b.addEventListener('click', () => select(v.version, true));
+      list.appendChild(b);
+    }
+    markCurrent();
+  }
+  function markCurrent() {
+    document.querySelectorAll('.card').forEach(c => c.setAttribute('aria-current', String(+c.dataset.v === current)));
+  }
+  function select(n, fromList) {
+    const v = versions.find(x => x.version === n); if (!v) return;
+    current = n;
+    $('frame').src = v.path;
+    $('open').href = v.path;
+    $('mTitle').textContent = 'v' + v.version + ': ' + v.title;
+    $('mNote').textContent = v.note || '';
+    $('mHyp').textContent = v.hypothesis ? 'Experiment: ' + v.hypothesis : '';
+    const tags = $('mTags'); tags.innerHTML = '';
+    const add = (t, c) => { const s = document.createElement('span'); s.className = 'tag ' + (c || ''); s.textContent = t; tags.appendChild(s); };
+    if (v.version === best) add('Current best', 'best');
+    add(outcomeLabel(v), v.outcome);
+    add(v.direction);
+    if (v.featured) add('Milestone');
+    if (v.cycle) add('Cycle ' + v.cycle);
+    const ms = milestones();
+    $('prev').disabled = !ms.some(x => x.version < n);
+    $('next').disabled = !ms.some(x => x.version > n);
+    $('best').disabled = n === best;
+    markCurrent();
+    if (location.hash !== '#v' + n) history.replaceState(null, '', '#v' + n);
+    if (!fromList) { const c = document.querySelector('.card[data-v="' + n + '"]'); if (c) c.scrollIntoView({ block: 'nearest' }); }
+  }
+  function step(dir) {
+    const ms = milestones();
+    const cand = dir < 0 ? ms.filter(x => x.version < current).pop() : ms.find(x => x.version > current);
+    if (cand) select(cand.version);
+  }
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
+  $('best').addEventListener('click', () => select(best));
+  $('playBest').href = 'index.html';
+  $('featuredOnly').addEventListener('change', e => { featuredOnly = e.target.checked; renderList(); });
+  window.addEventListener('keydown', e => {
+    if (e.target.closest('input, iframe')) return;
+    if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+    if (e.key === 'b' || e.key === 'Home') { select(best); e.preventDefault(); }
+  });
+  renderList();
+  const m = /^#v(\d+)$/.exec(location.hash);
+  select(m ? +m[1] : best);
+})();
+</script>
+</body>
+</html>

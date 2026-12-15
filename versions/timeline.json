@@ -1,0 +1,29 @@
+{
+  "current_best": 1,
+  "versions": [
+    {
+      "version": 0,
+      "cycle": 0,
+      "title": "An empty repo and a cover painting",
+      "direction": "baseline",
+      "hypothesis": null,
+      "outcome": "kept",
+      "featured": true,
+      "note": "Where the project began: no code, one grumpy anglerfish.",
+      "path": "versions/v0/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 1,
+      "cycle": 1,
+      "title": "Cast, wait, and win a banjo duel to reel it in",
+      "direction": "core-interaction",
+      "hypothesis": "A first-time player can cast, hook and reel in a catch by tapping along to a banjo call-and-response, without reading instructions.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The lake, the hairy first-person rod arm and the signature banjo duel: the fish plays a lick, you tap it back. Good taps reel it closer; misses build line tension until it snaps.",
+      "path": "versions/v1/index.html",
+      "date": "2026-12-15"
+    }
+  ]
+}

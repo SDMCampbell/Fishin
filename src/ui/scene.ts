@@ -1,0 +1,295 @@
+// The first-person lake: layered painted SVGs in a scaled "world", plus the
+// player's arms and effect layers in screen space.
+import { artEl } from '../art';
+
+export const WORLD_W = 1040;
+export const WORLD_H = 450;
+export const HORIZON = 190;
+
+export type Zone = 'gold' | 'dusk' | 'toxic';
+export type Face = 'idle' | 'talk' | 'hurt';
+export type ArmKind = 'fist' | 'rod' | 'open' | 'beer' | 'cig' | 'knuckles' | 'bat' | 'hooksword' | 'flaregun' | 'dynamite' | 'none';
+
+const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
+
+class Scene {
+  stage!: HTMLDivElement;
+  world!: HTMLDivElement;
+  sky!: HTMLDivElement;
+  enemySlot!: HTMLDivElement;
+  worldFx!: HTMLDivElement;
+  boat!: HTMLDivElement;
+  armR!: HTMLDivElement;
+  armL!: HTMLDivElement;
+  screenFx!: HTMLDivElement;
+  ui!: HTMLDivElement;
+  lineSvg!: SVGSVGElement;
+  scale = 1;
+  offX = 0;
+  offY = 0;
+  zone: Zone = 'gold';
+  armKind: ArmKind = 'none';
+  private armToken = 0;
+  enemyKey: string | null = null;
+  private talkTimer = 0;
+
+  mount(root: HTMLElement): void {
+    root.innerHTML = `
+      <div id="stage" class="zone-gold">
+        <div id="world">
+          <div class="layer sky"></div>
+          <div class="layer shore"></div>
+          <div class="layer water"></div>
+          <div class="layer sun-glint"></div>
+          <div class="layer waves a"></div>
+          <div class="layer waves b"></div>
+          <div class="layer world-fx-back"></div>
+          <div class="enemy-slot"></div>
+          <div class="layer world-fx"></div>
+          <div class="layer boat"></div>
+        </div>
+        <div class="vignette"></div>
+        <svg class="line-layer" aria-hidden="true"><path class="fishing-line" d=""/></svg>
+        <div class="arm arm-l hidden"></div>
+        <div class="arm arm-r hidden"></div>
+        <div class="screen-fx"></div>
+        <div id="ui"></div>
+      </div>
+      <div id="rotate"><div class="phone"></div><p>Turn your phone sideways.<br><small>Fishin' is a landscape game.</small></p></div>`;
+    this.stage = $('#stage', root);
+    this.world = $('#world', root);
+    this.sky = $('.sky', this.world);
+    this.enemySlot = $('.enemy-slot', this.world);
+    this.worldFx = $('.world-fx', this.world);
+    this.boat = $('.boat', this.world);
+    this.armR = $('.arm-r', this.stage);
+    this.armL = $('.arm-l', this.stage);
+    this.screenFx = $('.screen-fx', this.stage);
+    this.ui = $('#ui', this.stage);
+    this.lineSvg = this.stage.querySelector('.line-layer') as SVGSVGElement;
+
+    $('.shore', this.world).appendChild(artEl('bg/shore'));
+    $('.water', this.world).appendChild(artEl('bg/water'));
+    $('.waves.a', this.world).appendChild(artEl('bg/waves', '', true));
+    $('.waves.b', this.world).appendChild(artEl('bg/waves', '', true));
+    this.setZone('gold');
+    this.setBoat(1);
+    window.addEventListener('resize', () => this.layout());
+    window.visualViewport?.addEventListener('resize', () => this.layout());
+    this.layout();
+  }
+
+  /** Fit the 1040x450 world to the screen like background-size: cover, anchored at the bottom. */
+  layout(): void {
+    const W = this.stage.clientWidth;
+    const H = this.stage.clientHeight;
+    this.scale = Math.max(W / WORLD_W, H / WORLD_H);
+    this.offX = (W - WORLD_W * this.scale) / 2;
+    this.offY = H - WORLD_H * this.scale;
+    this.world.style.transform = `translate(${this.offX}px, ${this.offY}px) scale(${this.scale})`;
+    this.lineSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    this.stage.style.setProperty('--vh', `${H / 100}px`);
+  }
+
+  worldToScreen(x: number, y: number): [number, number] {
+    return [this.offX + x * this.scale, this.offY + y * this.scale];
+  }
+
+  /** Visible part of the world, in world units. */
+  visibleWorld(): { x0: number; x1: number; y0: number } {
+    const W = this.stage.clientWidth;
+    return { x0: -this.offX / this.scale, x1: (W - this.offX) / this.scale, y0: -this.offY / this.scale };
+  }
+
+  setZone(z: Zone): void {
+    this.zone = z;
+    this.sky.innerHTML = '';
+    this.sky.appendChild(artEl(`bg/sky-${z}`));
+    this.stage.classList.remove('zone-gold', 'zone-dusk', 'zone-toxic');
+    this.stage.classList.add(`zone-${z}`);
+  }
+
+  setBoat(n: 1 | 2 | 3): void {
+    this.boat.innerHTML = '';
+    this.boat.appendChild(artEl(`bg/boat-${n}`));
+  }
+
+  // --- arms -------------------------------------------------------------
+
+  /** Swap what the right hand holds: the arm ducks out of view and comes back. */
+  async setArm(kind: ArmKind, instant = false): Promise<void> {
+    const token = ++this.armToken;
+    if (kind === this.armKind && !instant) return;
+    const el = this.armR;
+    if (!instant && this.armKind !== 'none') {
+      el.classList.add('lowered');
+      await wait(220);
+      if (token !== this.armToken) return;
+    }
+    this.armKind = kind;
+    el.innerHTML = '';
+    el.className = `arm arm-r arm-${kind}`;
+    if (kind === 'none') { el.classList.add('hidden'); return; }
+    el.appendChild(artEl(`arms/${kind}`));
+    el.classList.add('lowered');
+    void el.offsetWidth;
+    el.classList.remove('lowered');
+    if (!instant) await wait(260);
+  }
+
+  /** Bring the left (mirrored) arm in holding something, run an animation class, then drop it. */
+  async leftArm(kind: ArmKind, anim: string, ms: number): Promise<void> {
+    const el = this.armL;
+    el.innerHTML = '';
+    el.className = `arm arm-l arm-${kind} lowered`;
+    el.appendChild(artEl(`arms/${kind}`, '', true));
+    void el.offsetWidth;
+    el.classList.remove('lowered');
+    el.classList.add(anim);
+    await wait(ms);
+    el.classList.add('lowered');
+    await wait(250);
+    el.classList.add('hidden');
+  }
+
+  /** Play a one-shot CSS animation class on the right arm. */
+  async armAnim(cls: string, ms: number): Promise<void> {
+    const el = this.armR;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    await wait(ms);
+    el.classList.remove(cls);
+  }
+
+  /** Screen position of a point inside the right arm's SVG (360x520 viewBox). */
+  armPoint(x: number, y: number): [number, number] {
+    const svg = this.armR.querySelector('svg');
+    if (!svg) return [0, 0];
+    const m = (svg as SVGSVGElement).getScreenCTM();
+    const stageR = this.stage.getBoundingClientRect();
+    if (!m) return [0, 0];
+    const p = new DOMPoint(x, y).matrixTransform(m);
+    return [p.x - stageR.left, p.y - stageR.top];
+  }
+
+  // --- enemy --------------------------------------------------------------
+
+  showEnemy(key: string): HTMLDivElement {
+    this.enemySlot.innerHTML = '';
+    this.enemyKey = key;
+    const wrap = document.createElement('div');
+    wrap.className = 'enemy';
+    const art = artEl(`enemies/${key}`, 'enemy-art', true);
+    wrap.appendChild(art);
+    const splash = artEl('bg/splash', 'enemy-splash', true);
+    wrap.appendChild(splash);
+    this.enemySlot.appendChild(wrap);
+    this.setFace('idle');
+    return wrap;
+  }
+
+  clearEnemy(): void {
+    this.enemySlot.innerHTML = '';
+    this.enemyKey = null;
+    this.stopTalking();
+  }
+
+  enemyEl(): HTMLDivElement | null {
+    return this.enemySlot.querySelector('.enemy');
+  }
+
+  setFace(face: Face): void {
+    const el = this.enemyEl();
+    if (!el) return;
+    el.dataset.face = face;
+  }
+
+  /** Flap the mouth between idle and talk for ms. */
+  talk(ms: number): void {
+    this.stopTalking();
+    const start = performance.now();
+    let open = false;
+    const tick = () => {
+      if (performance.now() - start > ms) { this.setFace('idle'); return; }
+      open = !open;
+      this.setFace(open ? 'talk' : 'idle');
+      this.talkTimer = window.setTimeout(tick, open ? 120 + Math.random() * 60 : 70 + Math.random() * 60);
+    };
+    tick();
+  }
+
+  stopTalking(): void {
+    clearTimeout(this.talkTimer);
+  }
+
+  async enemyAnim(cls: string, ms: number): Promise<void> {
+    const el = this.enemyEl();
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    await wait(ms);
+    el.classList.remove(cls);
+  }
+
+  // --- effects ---------------------------------------------------------------
+
+  shake(strength: 'small' | 'big' = 'small'): void {
+    this.stage.classList.remove('shake-small', 'shake-big');
+    void this.stage.offsetWidth;
+    this.stage.classList.add(`shake-${strength}`);
+    window.setTimeout(() => this.stage.classList.remove(`shake-${strength}`), 450);
+    if (strength === 'big' && navigator.vibrate) try { navigator.vibrate(60); } catch { /* ignore */ }
+  }
+
+  flash(color: string, ms = 260): void {
+    const f = document.createElement('div');
+    f.className = 'flash';
+    f.style.background = color;
+    f.style.animationDuration = `${ms}ms`;
+    this.screenFx.appendChild(f);
+    window.setTimeout(() => f.remove(), ms + 50);
+  }
+
+  /** Floating text at a screen position (px relative to the stage). */
+  pop(text: string, x: number, y: number, cls = ''): void {
+    const p = document.createElement('div');
+    p.className = `pop ${cls}`;
+    p.innerHTML = text;
+    p.style.left = `${x}px`;
+    p.style.top = `${y}px`;
+    this.screenFx.appendChild(p);
+    window.setTimeout(() => p.remove(), 1300);
+  }
+
+  /** A comic impact burst at a screen point. */
+  impact(x: number, y: number, cls = ''): void {
+    const b = document.createElement('div');
+    b.className = `impact ${cls}`;
+    b.style.left = `${x}px`;
+    b.style.top = `${y}px`;
+    b.innerHTML = `<svg viewBox="-50 -50 100 100"><path d="M0-46L10-18L38-30L22-6L48 6L18 14L26 42L2 22L-16 44L-14 16L-44 18L-22 -2L-40-26L-12-18Z" fill="#ffd98a" stroke="#2c222b" stroke-width="5" stroke-linejoin="round"/><path d="M0-26L6-10L20-16L12-2L26 4L10 8L14 24L1 12L-9 25L-8 9L-24 10L-12-1L-22-14L-7-10Z" fill="#fff1c9"/></svg>`;
+    this.screenFx.appendChild(b);
+    window.setTimeout(() => b.remove(), 500);
+  }
+
+  /** Center of the enemy on screen. */
+  enemyCenter(): [number, number] {
+    const el = this.enemyEl()?.querySelector('.enemy-art');
+    const sr = this.stage.getBoundingClientRect();
+    if (!el) return [sr.width / 2, sr.height * 0.4];
+    const r = el.getBoundingClientRect();
+    return [r.left + r.width / 2 - sr.left, r.top + r.height * 0.45 - sr.top];
+  }
+
+  setLine(d: string): void {
+    (this.lineSvg.firstElementChild as SVGPathElement).setAttribute('d', d);
+  }
+}
+
+export const scene = new Scene();
+
+export function wait(ms: number): Promise<void> {
+  return new Promise(r => window.setTimeout(r, ms));
+}

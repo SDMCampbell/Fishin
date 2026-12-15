@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs>
+<linearGradient id="backupfish-gb" x1="0.2" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#3f6d75"/><stop offset="0.36" stop-color="#4a8a90"/><stop offset="0.58" stop-color="#a39a6a"/><stop offset="0.76" stop-color="#e0934a"/><stop offset="1" stop-color="#c9793a"/>
+</linearGradient>
+<linearGradient id="backupfish-gf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e0934a"/><stop offset="1" stop-color="#a8607a"/>
+</linearGradient>
+<clipPath id="backupfish-cb"><path d="M50 114C62 108 72 84 98 68C124 53 162 55 186 76C202 90 210 110 206 132C202 160 178 186 146 193C116 199 86 187 70 162C64 152 58 144 50 142C46 134 46 122 50 114Z"/></clipPath>
+<clipPath id="backupfish-ce"><path d="M171 116C170 105 178 98 188 98C199 98 205 107 204 117C203 127 195 133 186 132C177 131 172 125 171 116Z"/></clipPath>
+</defs>
+<g stroke="#2c222b" stroke-linejoin="round" stroke-linecap="round">
+<!-- tail -->
+<path d="M56 112C44 106 30 94 13 90C17 99 16 106 19 112L27 113L24 121C25 123 25 124 26 126C15 137 12 152 16 167C23 160 27 162 33 155C36 158 46 150 56 144Z" fill="url(#backupfish-gf)" stroke-width="4"/>
+<path d="M50 120L26 104M50 128L30 127M50 136L24 152" fill="none" stroke="#794b46" stroke-width="2" opacity="0.7"/>
+<path d="M22 96C26 104 24 112 30 124" fill="none" stroke="#f4c98a" stroke-width="2.5" opacity="0.6"/>
+<!-- dorsal fin with a chip bitten out -->
+<path d="M68 90L60 54L74 63L80 34L95 51L104 25L113 41C110 51 116 57 122 55C124 60 132 58 134 51L142 33L148 58L160 53L158 76Z" fill="url(#backupfish-gf)" stroke-width="4"/>
+<path d="M72 80L67 62M86 72L83 46M102 66L104 38M146 68L143 46" fill="none" stroke="#794b46" stroke-width="2" opacity="0.7"/>
+<path d="M65 60L71 67M83 42L90 52M105 32L109 44" fill="none" stroke="#ffd98a" stroke-width="2.5" opacity="0.7"/>
+<!-- anal fin -->
+<path d="M88 178C80 190 68 198 54 199C59 190 58 180 66 168Z" fill="url(#backupfish-gf)" stroke-width="4"/>
+<path d="M78 180L64 192" fill="none" stroke="#794b46" stroke-width="2" opacity="0.7"/>
+<!-- back arm -->
+<path d="M112 184C110 198 102 206 90 206" fill="none" stroke-width="14"/>
+<path d="M112 184C110 198 102 206 90 206" fill="none" stroke="#c9793a" stroke-width="7.5"/>
+<path d="M92 197C86 193 77 196 74 203C71 210 75 218 83 219C91 220 96 214 96 207C96 203 95 199 92 197Z" fill="#e0934a" stroke-width="3.5"/>
+<path d="M78 201C80 205 80 210 78 214M84 199C86 204 86 211 84 216" fill="none" stroke-width="2"/>
+<path d="M88 214C92 212 94 208 93 204" fill="none" stroke="#794b46" stroke-width="2.5" opacity="0.6"/>
+<!-- body -->
+<path d="M50 114C62 108 72 84 98 68C124 53 162 55 186 76C202 90 210 110 206 132C202 160 178 186 146 193C116 199 86 187 70 162C64 152 58 144 50 142C46 134 46 122 50 114Z" fill="url(#backupfish-gb)" stroke-width="4.5"/>
+<g clip-path="url(#backupfish-cb)" stroke="none">
+<path d="M60 152C84 174 108 166 126 170C150 176 188 166 210 138L214 204L56 204Z" fill="#e0934a" opacity="0.7"/><path d="M124 140C134 128 150 130 160 134C150 136 138 142 132 152C128 150 124 146 124 140Z" fill="#e0934a" opacity="0.5"/><path d="M170 138C182 132 196 134 204 138C200 142 186 140 176 144Z" fill="#f4c98a" opacity="0.45"/>
+<path d="M128 170C150 176 180 168 200 150C194 172 172 188 146 192C136 192 130 182 128 170Z" fill="#f4c98a" opacity="0.55"/>
+<path d="M70 88C64 110 66 138 76 162M86 76C79 104 80 140 90 172M101 70C95 100 96 140 106 176" fill="none" stroke="#33515a" stroke-width="7" opacity="0.5"/>
+<path d="M208 104C208 150 176 180 140 188C110 194 84 184 66 160L56 204L216 204Z" fill="#6b4a7a" opacity="0.38"/>
+<path d="M76 104C82 84 106 68 134 66C116 74 100 86 90 106C86 112 76 112 76 104Z" fill="#92b6a4" opacity="0.6"/>
+<path d="M140 62C152 60 166 64 176 72" fill="none" stroke="#92b6a4" stroke-width="4" opacity="0.6"/>
+</g>
+<!-- scales and speckles -->
+<path d="M74 122C78 126 82 126 85 122M88 134C92 138 96 138 99 134M76 144C80 148 84 148 87 144M94 112C98 116 102 116 105 112M98 154C102 158 106 158 109 154" fill="none" stroke="#2c3643" stroke-width="2" opacity="0.6"/>
+<g stroke="none"><circle cx="122" cy="178" r="2" fill="#794b46"/><circle cx="134" cy="184" r="1.6" fill="#794b46"/><circle cx="112" cy="172" r="1.4" fill="#794b46"/><circle cx="94" cy="92" r="2" fill="#92b6a4"/><circle cx="106" cy="84" r="1.5" fill="#92b6a4"/></g>
+<!-- gill line and dark ear flap -->
+<path d="M118 90C108 110 110 150 126 174" fill="none" stroke-width="3"/><path d="M122 96C115 114 116 146 130 168" fill="none" stroke="#92b6a4" stroke-width="2" opacity="0.45"/>
+<path d="M100 122C108 119 116 125 115 135C112 144 100 143 96 135C94 129 95 124 100 122Z" fill="#2c3643" stroke-width="3"/>
+<path d="M100 128C102 126 106 126 108 129" fill="none" stroke="#8a5a8f" stroke-width="2.2"/>
+<g stroke="none"><circle cx="150" cy="182" r="1.8" fill="#794b46" opacity="0.7"/><circle cx="162" cy="178" r="1.3" fill="#794b46" opacity="0.7"/><circle cx="86" cy="104" r="1.6" fill="#92b6a4" opacity="0.8"/><circle cx="78" cy="132" r="1.4" fill="#92b6a4" opacity="0.7"/><path d="M96 180C108 188 124 190 138 188C126 194 106 192 96 180Z" fill="#fff1c9" opacity="0.25"/></g>
+<!-- scar -->
+<path d="M132 160L146 170M135 167L139 161M140 170L144 164" fill="none" stroke="#673b3f" stroke-width="2"/>
+<!-- bandana -->
+<path d="M96 74C84 66 76 74 60 66C66 78 74 84 92 86Z" fill="#c8483c" stroke-width="3.5"/>
+<path d="M98 82C88 86 82 98 66 98C74 104 90 104 104 92Z" fill="#a8383a" stroke-width="3.5"/>
+<path d="M112 70C140 61 176 67 203 92L207 109C180 86 142 79 114 88Z" fill="#c8483c" stroke-width="4"/>
+<path d="M122 82C146 76 180 84 205 104L207 109C180 86 142 79 114 88Z" fill="#4c2c39" opacity="0.45" stroke="none"/>
+<path d="M120 72C140 66 164 68 184 80" fill="none" stroke="#ffd98a" stroke-width="2.5" opacity="0.6"/>
+<g stroke="none" fill="#f1ead8"><circle cx="134" cy="74" r="2.2"/><circle cx="156" cy="74" r="2.2"/><circle cx="177" cy="82" r="2.2"/><circle cx="194" cy="94" r="2"/></g>
+<path d="M100 70C108 66 116 70 116 79C116 88 108 92 100 88C94 84 94 74 100 70Z" fill="#c8483c" stroke-width="3.5"/>
+<path d="M103 75C106 79 106 83 103 86" fill="none" stroke-width="2"/>
+<!-- squinty near eye -->
+<path d="M132 110C136 102 152 102 158 110C156 120 138 122 132 110Z" fill="#f1ead8" stroke-width="3"/>
+<circle cx="148" cy="111" r="3.6" fill="#2c222b" stroke="none"/>
+<path d="M134 116L139 114" fill="none" stroke="#c8483c" stroke-width="1.2"/>
+<path d="M126 98C136 92 152 96 162 108C150 104 138 104 128 108Z" fill="#33515a" stroke-width="3.5"/>
+<path d="M132 122C140 126 150 126 158 120" fill="none" stroke="#33515a" stroke-width="3"/>
+<!-- big bulging eye -->
+<path d="M171 116C170 105 178 98 188 98C199 98 205 107 204 117C203 127 195 133 186 132C177 131 172 125 171 116Z" fill="#f1ead8" stroke-width="3.5"/>
+<g clip-path="url(#backupfish-ce)" stroke="none">
+<path d="M204 112C202 126 192 132 180 130L186 138L210 134Z" fill="#bfa878" opacity="0.8"/>
+<path d="M200 122L194 119M198 127L192 122M176 126L181 121" fill="none" stroke="#c8483c" stroke-width="1.3"/>
+<circle cx="184" cy="117" r="6.5" fill="#794b46"/><circle cx="183.5" cy="117" r="3.8" fill="#2c222b"/><circle cx="181.5" cy="114.5" r="1.8" fill="#fff1c9"/>
+</g>
+<path d="M165 110C172 100 190 92 208 96C204 102 190 104 180 108C174 110 170 114 165 110Z" fill="#33515a" stroke-width="3.5"/>
+<path d="M150 99C156 101 160 104 163 108" fill="none" stroke="#92b6a4" stroke-width="2" opacity="0.7"/>
+<path d="M160 100C162 104 162 108 160 112M166 98C167 102 167 105 166 108" fill="none" stroke="#2c3643" stroke-width="2" opacity="0.7"/><path d="M128 132C126 142 128 150 132 156M208 140C208 146 206 150 204 152" fill="none" stroke="#673b3f" stroke-width="2.5" opacity="0.7"/><g stroke="none"><circle cx="140" cy="136" r="2.2" fill="#f4c98a" opacity="0.8"/><circle cx="148" cy="140" r="1.5" fill="#f4c98a" opacity="0.8"/><circle cx="196" cy="140" r="1.6" fill="#794b46" opacity="0.7"/><circle cx="128" cy="96" r="2" fill="#92b6a4" opacity="0.8"/></g>
+<!-- nostrils -->
+<circle cx="166" cy="130" r="1.8" fill="#2c222b" stroke="none"/><circle cx="174" cy="129" r="1.8" fill="#2c222b" stroke="none"/>
+<!-- toothpick -->
+<path d="M186 150L231 133L233 136L188 154Z" fill="#dcbe89" stroke-width="2.2"/>
+<!-- mouth: fat underbite frown -->
+<path d="M134 158C146 144 186 140 205 150C204 162 188 168 168 168C152 168 140 164 134 158Z" fill="#c98a8f" stroke-width="3.5"/>
+<path d="M144 162C156 166 184 166 200 156C196 164 184 168 168 168C156 168 148 166 144 162Z" fill="#a8607a" stroke="none"/>
+<path d="M146 152C156 147 172 146 184 147" fill="none" stroke="#fff1c9" stroke-width="2.5" opacity="0.6"/>
+<path d="M132 160C144 146 186 141 206 151" fill="none" stroke-width="3.5"/>
+<path d="M152 150L156 139L162 148Z" fill="#f1ead8" stroke-width="2.5"/>
+<path d="M130 156C130 160 132 163 135 164" fill="none" stroke-width="2.5"/>
+<!-- front arm and raised fist -->
+<path d="M176 180C178 193 190 198 199 191L204 182" fill="none" stroke-width="16"/>
+<path d="M176 180C178 193 190 198 199 191L204 182" fill="none" stroke="#e0934a" stroke-width="9.5"/><path d="M180 192C186 197 194 196 199 191" fill="none" stroke="#794b46" stroke-width="3" opacity="0.5"/>
+<path d="M197 168C198 161 208 157 215 161C222 165 222 176 217 182C211 187 200 186 197 179C195 175 196 171 197 168Z" fill="#e0934a" stroke-width="3.5"/>
+<path d="M203 160C205 164 205 168 203 171M209 159C211 163 211 168 209 171M215 162C216 166 215 170 213 172" fill="none" stroke-width="2"/>
+<path d="M198 174C203 171 210 172 213 176" fill="none" stroke-width="2.5"/>
+<path d="M204 183C210 184 216 181 218 176" fill="none" stroke="#794b46" stroke-width="2.5" opacity="0.6"/>
+<path d="M200 164C202 161 205 160 207 160" fill="none" stroke="#ffd98a" stroke-width="2" opacity="0.8"/>
+</g>
+</svg>
