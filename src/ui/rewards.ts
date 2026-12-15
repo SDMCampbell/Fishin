@@ -7,6 +7,7 @@ import { Run } from '../game/run';
 import { debug } from '../debug';
 import { icon } from '../art';
 import { el } from './lure';
+import { tip } from './tips';
 import { scene, wait } from './scene';
 
 export async function chooseReward(run: Run, n = 3): Promise<Reward> {
@@ -15,6 +16,7 @@ export async function chooseReward(run: Run, n = 3): Promise<Reward> {
   const row = box.querySelector('.cards')!;
   scene.ui.appendChild(box);
   sfx.ding();
+  await tip('reward', 'Pick your loot', 'After every fish you get to pick one thing. It\'s yours until you black out. Then I keep it all for the bar tab. Boat stuff from my shack, though? That stays yours forever.');
   const chosen = await new Promise<Reward>(res => {
     cards.forEach((c, i) => {
       const b = el('button', `card ${c.rarity} kind-${c.kind}`, '') as unknown as HTMLButtonElement;

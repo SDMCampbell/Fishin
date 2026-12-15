@@ -10,6 +10,7 @@ import { icon } from '../art';
 import { debug } from '../debug';
 import { el, ReelResult } from './lure';
 import { clearBubble, mutter, say, swearJar } from './speech';
+import { tip } from './tips';
 import { scene, wait } from './scene';
 
 export type FightResult = 'win' | 'lose' | 'calm';
@@ -218,6 +219,7 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
       if (p.hp <= 0) { result = 'lose'; break; }
       if (!start.skip) {
         ui.narrate(`What will you do?`);
+        await tip('fight', 'Throwin\' hands', '<b>Fight</b> picks a move. Match the types: Blunt cracks Crunchy, Sharp cuts Squishy, Hot cooks Slimy. <b>Stash</b>: a beer heals and hits harder but your aim gets sloppy, and a smoke gives Nerve for specials but costs a little Guts. <b>Talk</b>: hand it a gift and it might just leave. Tired fish listen better.');
         const a = await ui.chooseAction(p, e);
         const evs = a.kind === 'move' ? playerAttack(p, e, a.id) : a.kind === 'drink' ? drink(p) : a.kind === 'smoke' ? smoke(p) : talk(p, e, a.gift);
         for (const ev of evs) await play(ev, p, e);

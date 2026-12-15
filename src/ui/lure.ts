@@ -4,6 +4,7 @@ import { backingBar, LICKS, Layer, Lick, pluck, setBandOutput, warmPlucks } from
 import { sfx } from '../audio/sfx';
 import { debug, waitScale } from '../debug';
 import { nextTap, onTap } from './input';
+import { tip } from './tips';
 import { scene, wait } from './scene';
 import { icon } from '../art';
 
@@ -82,6 +83,7 @@ export async function runLure(opts: LureOpts): Promise<ReelResult> {
     slack = 1;
 
     // 2. Wait for a bite -------------------------------------------------
+    await tip('bite', 'Wait for a bite', 'Watch the bobber. When it dips and you see <b>TAP!</b>, tap anywhere, quick, to set the hook.');
     const shadow = el('div', 'shadow-fish', '');
     shadow.style.left = `${tx + 140}px`; shadow.style.top = `${ty + 40}px`;
     fx.insertBefore(shadow, bob);
@@ -139,6 +141,7 @@ export async function runLure(opts: LureOpts): Promise<ReelResult> {
     ui.appendChild(hookedBanner);
     await wait(waitScale(1500));
     hookedBanner.remove();
+    await tip('duel', 'Banjo duel', 'Fish down here settle things with a banjo. It plays a lick first on the <b class="t-teal">teal picks</b>: just listen. Then you answer: tap when each <b class="t-orange">orange pick</b> hits the ring. Misses raise tension, and if it maxes out the line snaps. Reel it in clean and you start the fight ahead.');
 
     // 3. The banjo duel --------------------------------------------------
     const result = await duel(opts, shadow, tx, ty);

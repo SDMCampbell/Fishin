@@ -1,5 +1,5 @@
 {
-  "current_best": 17,
+  "current_best": 18,
   "versions": [
     {
       "version": 0,
@@ -215,6 +215,18 @@
       "featured": true,
       "note": "Six events, roughly 1 in 4 chance after a reward, each seen once per run. Two choices each with a funny outcome (some gamble). Swears bleeped. Tested forced events in the run flow on phone, no errors.",
       "path": "versions/v17/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 18,
+      "cycle": 3,
+      "title": "Marge talks you through your first run",
+      "direction": "onboarding",
+      "hypothesis": "Four short radio tips from Marge (bite, banjo duel, fight menu, loot) the first time each comes up will let a new player understand the duel and the fight without reading anything else, and never bother them again.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Tips show once each (saved in localStorage), with Got it / Skip all tips, Enter or Esc to dismiss. Checked on phone and desktop: all four show in order, none on the second catch, no errors. Fixed the radio icon size and kept the card clear of the mute/fullscreen buttons.",
+      "path": "versions/v18/index.html",
       "date": "2026-12-15"
     }
   ]

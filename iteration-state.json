@@ -1,25 +1,25 @@
 {
-  "project": "FISHIN'",
-  "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
-  "settings": {
-    "rounds_per_cycle": 6,
-    "cycles_per_run": 6,
-    "viewports": [
-      "phone landscape 844x390",
-      "desktop 1280x800",
-      "portrait 390x844 (rotate prompt only)"
-    ],
-    "min_directions_per_cycle": 2
-  },
-  "run_number": 1,
-  "run_start_version": 0,
-  "target_version": 36,
-  "last_completed_version": 17,
-  "strongest_version": 17,
-  "in_progress_round": null,
-  "next_round_brief": "v17 strongest. Protect: spots, shop, lake events. Weakness: a first-time player is dropped into the rhythm duel with no explanation of fish lick vs. your answer, or what Talk/Stash do. Next: light onboarding on the first run (Marge on the radio walks you through the first cast and first fight in 3-4 short bubbles, skippable, never again after).",
-  "last_cycle_review": "Cycle 2 (v7-v12): the layout experiment (two-thumb menu, v7) lost clearly; content rounds added nonstop bleeped mutters with a swear jar (v8), lures (v9), band instruments (v10) and allies (v11), and v12 added a run simulator that exposed a 5% win rate and fixed it to ~34% for a decent player. Biggest difference: v12's balance pass (the game went from nearly unwinnable to fair) and v11's allies (fights look different). Repetitive: four reward-pool additions in a row. More ambitious next: meta-progression between runs (Marge's Bait Shack, boat upgrades with new boats), and a visual-style/feel experiment on the fight presentation. Directions: layout, content, performance. Foundation: v12.",
-  "unverified": [],
-  "next_run_starting_brief": null,
-  "updated": "2026-12-15T08:02:39+00:00"
+ "project": "FISHIN'",
+ "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
+ "settings": {
+  "rounds_per_cycle": 6,
+  "cycles_per_run": 6,
+  "viewports": [
+   "phone landscape 844x390",
+   "desktop 1280x800",
+   "portrait 390x844 (rotate prompt only)"
+  ],
+  "min_directions_per_cycle": 2
+ },
+ "run_number": 1,
+ "run_start_version": 0,
+ "target_version": 36,
+ "last_completed_version": 18,
+ "strongest_version": 18,
+ "in_progress_round": null,
+ "next_round_brief": "v18 strongest. Protect: onboarding, events, spots. Cycle 3 review next. Weakness: the fight has no music, so it goes quiet after the banjo duel, and the title is silent too. Next: a looping original fight groove (banjo + jug + stomp) that ramps up for bosses and Earl. Cycle 4 plan: fight music, mid-run save/resume, pause + settings with rhythm latency calibration, sim balance including boat upgrades, phone performance, and an experiment telegraphing enemy intent.",
+ "last_cycle_review": "Cycle 3 (v13-v18): Marge's Bait Shack with persistent boat upgrades (v13) gave runs a reason to repeat and explained the reset; comic hit feel with onomatopoeia and hitstop (v14) changed how fights feel more than any stat change; Earl's cinematic entrance and phase 2 (v15) made the final boss an event; choosing a fishing spot plus a bait-shop dock (v16) added the first real route decision; lake events (v17) and Marge's first-run radio tips (v18) added surprise and onboarding. Biggest difference: v16 spot choice (runs now have decisions between fights) and v14 hit feel. Repetitive: more overlay-card UIs (shop, spots, events, tips) all look alike. More ambitious next: sound and music (fights are silent), mid-run save so a phone call doesn't kill a run, and a settings/latency calibration screen for real phones. Directions tried: meta-progression, visual feel, structure/navigation, content, onboarding. Foundation: v18.",
+ "unverified": [],
+ "next_run_starting_brief": null,
+ "updated": "2026-12-15T08:08:27+00:00"
 }
