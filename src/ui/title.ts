@@ -21,9 +21,9 @@ export function timelineHref(): string {
 export function showTitle(saved: string | null = null): Promise<'new' | 'continue'> {
   return new Promise(res => {
     const t = el('div', 'title', `
-      <div class="poster" style="background-image:url(${cover})" role="img" aria-label="Cover art: a grumpy one-eyed anglerfish with fists"><i class="lure-glow"></i></div>
+      <div class="poster" style="background-image:url(${cover})" role="img" aria-label="Cover art: a grumpy one-eyed anglerfish with fists"><i class="lure-glow"></i><span class="plaque" aria-hidden="true">One-Eyed Earl &middot; King of the Lake</span></div>
       <div>
-        <h1 class="logo" aria-label="FISHIN'">${[...'FISH'].map((c, i) => `<b style="--i:${i}">${c}</b>`).join('')}<span>${[..."IN'"].map((c, i) => `<b style="--i:${i + 4}">${c}</b>`).join('')}</span></h1>
+        <h1 class="logo" aria-label="FISHIN'">${[...'FISH'].map((c, i) => `<b style="--i:${i}">${c}</b>`).join('')}<span>${[..."IN'"].map((c, i) => `<b style="--i:${i + 4}">${c}</b>`).join('')}</span><i class="logo-line" aria-hidden="true"><svg viewBox="0 0 30 60"><path d="M15 0V30Q15 50 6 50Q-1 50 0 41L4 44" fill="none" stroke="#2c222b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 0V30Q15 50 6 50Q-1 50 0 41L4 44" fill="none" stroke="#c9ccd1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="3" r="3.5" fill="#c9ccd1" stroke="#2c222b" stroke-width="2"/></svg></i></h1>
         <p class="tagline">Reel 'em in to the banjo. Punch 'em in the face. Try not to black out.</p>
         <div class="title-menu">${saved ? `<button class="btn" data-cont>Keep fishing<small>${saved}</small></button><button class="btn ghost" data-go>New run</button>` : '<button class="btn" data-go>Cast off</button>'}</div>
       </div>`);

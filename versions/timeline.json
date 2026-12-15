@@ -1,5 +1,5 @@
 {
-  "current_best": 68,
+  "current_best": 69,
   "versions": [
     {
       "version": 0,
@@ -826,6 +826,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Full run with automove (phone, short mode): 189 s, zone postcard over the opening iris, low-guts heartbeat at the boss, KO Gazette with Big Mudflap's photo; no console errors. Fixed the fullrun scenario to also accept a blackout before the boss (a sloppy run that died early waited 10 minutes for a boss card). The swear jar on swearing fish is now a tilted glass jar with a brass lid, coins piling up inside (up to 7), the bleep count on a paper label and a 'swear jar' tag. Swear playtests clean on phone and desktop.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 69,
+      "cycle": 12,
+      "title": "Title: logo on the hook, cover in a frame",
+      "direction": "title screen",
+      "hypothesis": "Hanging the FISHIN' logo off a fishing line by its apostrophe, putting the tagline on a taped paper strip and the cover in a wood frame with a brass plaque makes the first screen look made, not typed.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The logo now hangs by its apostrophe from a steel hook on a line running off the top of the screen and sways slowly (static under reduce-motion). The tagline is a taped paper strip instead of floating text, and the cover painting sits in a wood frame with an ink inner line and a brass 'One-Eyed Earl - King of the Lake' plaque. Checked on phone and desktop; smoke tests clean.",
       "path": null,
       "date": "2026-12-15"
     }
