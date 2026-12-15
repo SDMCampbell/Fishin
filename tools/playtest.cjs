@@ -97,8 +97,8 @@ const scenarios = {
     await page.keyboard.press('Enter');
     const t0 = Date.now();
     await sleep(600); await shot('zone-intro');
-    await page.waitForSelector('.intro-card.boss', { timeout: 600000 });
-    await sleep(900); await shot('boss');
+    await page.waitForSelector('.intro-card.boss, .blackout', { timeout: 600000 });
+    if (await page.$('.intro-card.boss')) { await sleep(900); await shot('boss'); }
     await page.waitForSelector('.blackout', { timeout: 900000 });
     await sleep(1500); await shot('end');
     console.log('run took', Math.round((Date.now() - t0) / 1000), 's; result:', await page.$eval('.blackout h2', e => e.textContent));

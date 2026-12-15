@@ -340,8 +340,10 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .blackout.win { background: radial-gradient(circle at 50% 40%, #6b4a2a, #1d1410); }
 .blackout.win h2 { color: var(--sand); }
 .blackout .small { font-size: clamp(11px, 3vh, 15px); opacity: .8; }
-.plate .jar { position: absolute; left: -14px; bottom: -14px; display: flex; align-items: center; gap: 2px; padding: 3px 8px 3px 4px; background: #111; color: #ff5a4a; border: 2px solid var(--ink); border-radius: 99px; font: 800 13px/1 var(--body); }
-.plate .jar .icon { width: 18px; height: 18px; }
+.plate .jar { position: absolute; left: -22px; bottom: -30px; width: 46px; height: 54px; transform-origin: 50% 100%; rotate: -6deg; filter: drop-shadow(0 3px 0 rgba(44, 34, 43, .45)); }
+.plate .jar svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate .jar span { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-3deg); min-width: 26px; padding: 2px 3px 1px; background: var(--paper); border: 2px solid var(--ink); border-radius: 2px; font: 15px/1 var(--display); color: #c8483c; text-align: center; }
+.plate .jar small { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 1px; padding: 1px 4px; background: var(--ink); color: var(--cream); border-radius: 3px; font: 800 8px/1.1 var(--body); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .plate .jar.bump { animation: jarbump .3s ease-out; }
 @keyframes jarbump { 50% { transform: scale(1.35) rotate(-8deg); } }
 .bubble.mutter { font-size: clamp(10px, 3vh, 14px); padding: 6px 10px; opacity: .92; transform: translateY(40%); }

@@ -72,7 +72,7 @@ class FightUI {
       <div class="type" style="--c:${t.color}">${icon(t.icon)}${t.label}</div>
       ${intentHtml(e)}
       ${e.statuses.length ? `<div class="sts">${e.statuses.map(x => `<span class="st st-${x.kind}">${x.kind} ${x.turns}</span>`).join('')}</div>` : ''}
-      ${e.def.swears ? `<div class="jar" title="Swear jar: pays out a clam per 3 bleeps">${icon('talk')}<span>${swearJar.count}</span></div>` : ''}`;
+      ${e.def.swears ? `<div class="jar" title="Swear jar: pays out a clam per 3 bleeps"><svg viewBox="0 0 44 52" aria-hidden="true"><rect x="9" y="2" width="26" height="8" rx="2" fill="#b5893a" stroke="#2c222b" stroke-width="2.5"/><path d="M8 13Q4 13 4 19V44Q4 50 10 50H34Q40 50 40 44V19Q40 13 36 13Z" fill="rgba(190,230,235,.55)" stroke="#2c222b" stroke-width="2.5"/>${Array.from({ length: Math.min(7, swearJar.count) }, (_, i) => `<ellipse cx="${12 + ((i * 7) % 21)}" cy="${45 - Math.floor(i / 3) * 4}" rx="5" ry="2.4" fill="#e9b949" stroke="#7a5418" stroke-width="1.2"/>`).join('')}<path d="M10 17V40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><span>${swearJar.count}</span><small>swear jar</small></div>` : ''}`;
   }
 
   // reflect statuses on the enemy art

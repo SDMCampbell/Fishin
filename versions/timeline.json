@@ -1,5 +1,5 @@
 {
-  "current_best": 67,
+  "current_best": 68,
   "versions": [
     {
       "version": 0,
@@ -814,6 +814,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Touring the whole loop at phone size showed the damage splat and comic word on the tall sponge hidden under the paper enemy sign (screen effects sat below the UI layer). Added an fx-top layer above the UI (below the corner buttons) for splats, ribbons and comic words; sparks, impacts and flashes stay below. Also checked the reward-card 'overlap' seen in a screenshot: it was the pick animation dropping unpicked cards, not a layout bug, so no change there. Fight playtests clean.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 68,
+      "cycle": 12,
+      "title": "Full-run check and a real swear jar",
+      "direction": "verification + polish",
+      "hypothesis": "Playing a whole run end to end will surface leftover flat UI; the black LED-style swear-jar pill (read as '1 0') is one, and a little glass jar with a paper count label explains itself.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Full run with automove (phone, short mode): 189 s, zone postcard over the opening iris, low-guts heartbeat at the boss, KO Gazette with Big Mudflap's photo; no console errors. Fixed the fullrun scenario to also accept a blackout before the boss (a sloppy run that died early waited 10 minutes for a boss card). The swear jar on swearing fish is now a tilted glass jar with a brass lid, coins piling up inside (up to 7), the bleep count on a paper label and a 'swear jar' tag. Swear playtests clean on phone and desktop.",
       "path": null,
       "date": "2026-12-15"
     }

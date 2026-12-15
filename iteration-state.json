@@ -14,10 +14,10 @@
   "run_number": 2,
   "run_start_version": 36,
   "target_version": 72,
-  "last_completed_version": 67,
-  "strongest_version": 67,
+  "last_completed_version": 68,
+  "strongest_version": 68,
   "in_progress_round": null,
-  "next_round_brief": "Cycle 12 next: full sloppy run end to end with screenshots of every screen; then title polish if anything still reads flat.",
+  "next_round_brief": "Cycle 12 next: title screen polish, then v72 final review, publish and run report.",
   "last_cycle_review": "Cycle 11 (v61-v66): effects and transitions. Designer-painted jon boat and party barge (v61), paint-splat damage numbers and effectiveness ribbons (v62), cartoon iris wipe and 'Greetings from' zone postcards (v63), red hurt burst and low-guts heartbeat (v64), halftoned photos of your nemesis / Earl belly-up in the Gazette (v65), review with no idle cost (v66). Biggest difference: v63 postcards and v62 splats. Foundation: v66.",
   "unverified": [
     "v19: Music mix and feel by ear (can't listen in the test environment)",
@@ -28,6 +28,6 @@
     "v37-v42: Real phone GPU cost of WebGL water plus the atmosphere layers (headless only)"
   ],
   "next_run_starting_brief": "Strongest: v36 (default in site/). Protect: the banjo duel feel (timing windows, calibration, ResizeObserver-cached lane), intent + Brace/counter, Marge's shack meta loop and the KO/victory beats, the art style in art/STYLE.md. Open questions: (1) Does the duel feel fair on real phones with Bluetooth audio, and is calibration found? Needs real-device playtests with Samuel. (2) Is ~25-35 min the right run length, and is Chad/Earl the right difficulty wall (sim: fresh 22-30%, full boat ~80%)? (3) Which art reads weakest on a phone now that the crab is redone (net dancer, sponge, splash, Bass Boat)? Ambitious direction: a second biome set or an endless 'Night Fishing' mode after beating Earl, with new fish, a new boss and a new instrument, reusing the systems.",
-  "updated": "2026-12-15T14:28:37+00:00",
+  "updated": "2026-12-15T14:43:41+00:00",
   "run_focus": "Samuel (2026-12-15): 'make this game look significantly better than it does now. This looks more like a powerpoint presentation.' Visual run: painterly, cartoony, alive, like the cover art."
 }
