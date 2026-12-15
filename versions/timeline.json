@@ -1,5 +1,5 @@
 {
-  "current_best": 23,
+  "current_best": 24,
   "versions": [
     {
       "version": 0,
@@ -287,6 +287,18 @@
       "featured": false,
       "note": "Measured with Chrome tracing at 6x CPU throttle, 844x390 at 3x pixel density. The duel loop read the lane width after writing each pick's position, forcing a style/layout pass per pick per frame (style recalc grew to 29% of main-thread time). Now the width is cached with a ResizeObserver and off-screen picks are skipped: style 8-29% -> 9-13%, frames hold ~55 fps at 6x throttle (60 fps at 4x). No SVG filters in the art; the remaining long tasks (~25 ms unthrottled) are enemy art being inserted at reveal. Reel playtest passes on phone and desktop.",
       "path": "versions/v23/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 24,
+      "cycle": 4,
+      "title": "See its next move, brace and counter",
+      "direction": "core interaction: fight decisions",
+      "hypothesis": "Showing the fish's next move under its name (with rough damage) and adding a Brace move that eats most of the hit and swings back will turn fights from 'pick the best attack' into reading the fish, and reward players who do.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Enemies now pick their move a turn ahead (planEnemy); the plate shows 'Next: Tentacle Flurry 5x3 dmg', red and pulsing for big hits. Brace (in the Fight menu): 60% less damage from its next attack, +1 Nerve, and a counter punch (5 + power). First sim version made bracing a trap (15% win vs 30%) because the brace status expired at the end of your own turn; fixed. Now a player who braces against big hits wins 37.5% vs 30% at the same skill. UI tested: intent line on phone, Brace menu, COUNTER! for 9 against Kraken Jr., no errors.",
+      "path": "versions/v24/index.html",
       "date": "2026-12-15"
     }
   ]

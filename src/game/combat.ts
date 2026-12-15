@@ -20,6 +20,8 @@ export type Player = {
 export type Enemy = {
   def: EnemyDef; hp: number; maxHp: number; statuses: Status[]; type: EnemyDef['type'];
   phase: number; angry: boolean;
+  /** The move it will use next turn, shown to the player. */
+  intent: EnemyMove | null;
 };
 
 export type Hit = { hit: boolean; dmg: number; crit: boolean };
@@ -27,6 +29,8 @@ export type Ev =
   | { k: 'attack'; move: Move; hits: Hit[]; mult: number; total: number; status?: StatusKind }
   | { k: 'eattack'; move: EnemyMove; hits: Hit[]; total: number; debuff?: StatusKind; steal?: number; drain?: number }
   | { k: 'eheal'; move: EnemyMove; amount: number }
+  | { k: 'brace'; nerve: number }
+  | { k: 'counter'; dmg: number }
   | { k: 'ebuff'; move: EnemyMove; kind: StatusKind }
   | { k: 'esulk'; move: EnemyMove }
   | { k: 'tick'; who: 'enemy' | 'player'; kind: StatusKind; dmg: number }
@@ -57,7 +61,28 @@ export const TIER_DMG = [1, 1.15, 1.2, 1.1];
 export function newEnemy(key: string, scale = 1): Enemy {
   const def = ENEMIES[key];
   const hp = Math.round(def.hp * scale * TIER_HP[def.tier]);
-  return { def, hp, maxHp: hp, statuses: [], type: def.type, phase: 1, angry: false };
+  const e: Enemy = { def, hp, maxHp: hp, statuses: [], type: def.type, phase: 1, angry: false, intent: null };
+  planEnemy(e);
+  return e;
+}
+
+/** Pick (and telegraph) the enemy's next move. */
+export function planEnemy(e: Enemy, r: Rng = defaultRng): void {
+  const hpFrac = e.hp / e.maxHp;
+  const options = e.def.moves.filter(m => {
+    if (m.heal) return hpFrac < 0.6;
+    if (m.buff) return !has(e.statuses, m.buff);
+    return true;
+  });
+  e.intent = weighted(options.length ? options : e.def.moves, r);
+}
+
+/** Brace: take half damage from the next hit and steady your nerve. */
+export function brace(p: Player): Ev[] {
+  add(p.statuses, 'brace', 2); // survives the end-of-turn tick; cleared after the enemy acts
+  const n = p.nerve < p.maxNerve ? 1 : 0;
+  p.nerve += n;
+  return [{ k: 'brace', nerve: n }];
 }
 
 export const has = (s: Status[], k: StatusKind) => s.some(x => x.kind === k);
@@ -201,13 +226,8 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
     tickDown(e.statuses);
     return out;
   }
-  const hpFrac = e.hp / e.maxHp;
-  const options = e.def.moves.filter(m => {
-    if (m.heal) return hpFrac < 0.6;
-    if (m.buff) return !has(e.statuses, m.buff);
-    return true;
-  });
-  const m = weighted(options.length ? options : e.def.moves, r);
+  const m = e.intent ?? e.def.moves[0];
+  const done = () => { p.statuses = p.statuses.filter(s => s.kind !== 'brace'); planEnemy(e, r); tickDown(e.statuses); return out; };
   if (m.sulk) out.push({ k: 'esulk', move: m });
   else if (m.heal) {
     const amount = Math.min(m.heal, e.maxHp - e.hp);
@@ -218,11 +238,10 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
     out.push({ k: 'ebuff', move: m, kind: m.buff });
   } else {
     const hits: Hit[] = [];
-    const mul = TIER_DMG[e.def.tier] * (has(e.statuses, 'pumped') ? 1.5 : 1) * (e.angry ? 1.2 : 1) * (e.phase === 2 ? 1.15 : 1);
+    const mul = TIER_DMG[e.def.tier] * (has(e.statuses, 'pumped') ? 1.5 : 1) * (e.angry ? 1.2 : 1) * (e.phase === 2 ? 1.15 : 1) * (has(p.statuses, 'brace') ? 0.4 : 1);
     if (p.allies.includes('backupfish') && roll(0.2, r)) {
       out.push({ k: 'block', who: 'backupfish', move: m });
-      tickDown(e.statuses);
-      return out;
+      return done();
     }
     for (let i = 0; i < (m.hits ?? 1); i++) {
       const hit = roll(m.acc ?? 0.9, r);
@@ -238,9 +257,14 @@ export function enemyTurn(p: Player, e: Enemy, r: Rng = defaultRng): Ev[] {
     if (total > 0 && m.stealClams) { const s = Math.min(p.clams, m.stealClams); p.clams -= s; ev.steal = s; }
     if (total > 0 && m.drainNerve) { const d = Math.min(p.nerve, m.drainNerve); p.nerve -= d; ev.drain = d; }
     out.push(ev);
+    if (has(p.statuses, 'brace') && p.hp > 0) {
+      // braced: you eat the hit and swing back
+      const dmg = Math.round(5 + p.power + buzzPower(p));
+      e.hp = Math.max(0, e.hp - dmg);
+      out.push({ k: 'counter', dmg });
+    }
   }
-  tickDown(e.statuses);
-  return out;
+  return done();
 }
 
 export const ALLY_INFO: Record<string, { name: string; desc: string }> = {

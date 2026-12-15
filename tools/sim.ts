@@ -2,7 +2,7 @@
 // Build+run: npx esbuild tools/sim.ts --bundle --platform=node --outfile=/tmp/sim.cjs && node /tmp/sim.cjs [runs] [skill]
 import {
   allyTurn, breather, drink, enemyTurn, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
-  reelBonus, smoke, talk, talkChance, typeMult, weaponMoves, Enemy, buzzPower,
+  reelBonus, smoke, brace, talk, talkChance, typeMult, weaponMoves, Enemy, buzzPower,
 } from '../src/game/combat';
 import { ItemId, WEAPONS } from '../src/game/data';
 import { rollRewards } from '../src/game/rewards';
@@ -28,9 +28,12 @@ function expected(p: Player, e: Enemy, id: string): number {
   return (m.power + p.power + buzzPower(p)) * typeMult(m, e) * hitChance(p, m) * (m.hits ?? 1);
 }
 
-type Choice = { kind: 'move'; id: string } | { kind: 'drink' } | { kind: 'smoke' } | { kind: 'talk'; gift: ItemId | null };
+type Choice = { kind: 'move'; id: string } | { kind: 'drink' } | { kind: 'smoke' } | { kind: 'brace' } | { kind: 'talk'; gift: ItemId | null };
+const USE_BRACE = process.argv.includes('--brace');
+let lastBrace = false;
 function decide(p: Player, e: Enemy): Choice {
   if (p.hp < p.maxHp * 0.38 && p.items.beer > 0 && p.buzz < 80) return { kind: 'drink' };
+  if (USE_BRACE && !lastBrace && e.intent?.power && e.intent.power * (e.intent.hits ?? 1) >= 11 && p.hp < p.maxHp * 0.6) return { kind: 'brace' };
   if (!e.def.boss && e.hp < e.maxHp * 0.4) {
     for (const g of ['beer', 'cig', 'clams', 'worm'] as ItemId[]) {
       const have = g === 'clams' ? p.clams >= 5 : g === 'worm' || p.items[g] > 0;
@@ -63,7 +66,8 @@ function fight(run: Run, key: string, scale: number, reelScore: number, lure: st
       if (p.hp <= 0) return { zone: run.zone, boss: !!e.def.boss || scale > 1.4, turns, result: 'lose', hpIn, hpOut: 0, key };
       if (!st.skip) {
         const c = decide(p, e);
-        const evs = c.kind === 'move' ? playerAttack(p, e, c.id) : c.kind === 'drink' ? drink(p) : c.kind === 'smoke' ? smoke(p) : talk(p, e, c.gift);
+        lastBrace = c.kind === 'brace';
+        const evs = c.kind === 'move' ? playerAttack(p, e, c.id) : c.kind === 'drink' ? drink(p) : c.kind === 'smoke' ? smoke(p) : c.kind === 'brace' ? brace(p) : talk(p, e, c.gift);
         if (evs.some(x => x.k === 'talk' && x.success)) { playerTurnEnd(p); return { zone: run.zone, boss: scale > 1.4, turns, result: 'calm', hpIn, hpOut: p.hp, key }; }
       }
       playerTurnEnd(p);

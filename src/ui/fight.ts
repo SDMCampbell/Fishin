@@ -3,7 +3,7 @@ import { sfx } from '../audio/sfx';
 import { ITEMS, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
 import {
   allyTurn, ALLY_INFO, drink, smoke, talk, talkChance, Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
-  enemyTurn, reelBonus, typeMult, weaponMoves,
+  enemyTurn, reelBonus, typeMult, weaponMoves, brace, has, TIER_DMG, Enemy as EnemyT,
 } from '../game/combat';
 import { pick } from '../game/rng';
 import { icon } from '../art';
@@ -68,6 +68,7 @@ class FightUI {
       <div class="name">${e.def.name}<small>${e.def.title}</small></div>
       <div class="bar ehp"><i style="width:${pct}%"></i></div>
       <div class="type" style="--c:${t.color}">${icon(t.icon)}${t.label}</div>
+      ${intentHtml(e)}
       ${e.statuses.length ? `<div class="sts">${e.statuses.map(x => `<span class="st st-${x.kind}">${x.kind} ${x.turns}</span>`).join('')}</div>` : ''}
       ${e.def.swears ? `<div class="jar" title="Swear jar: pays out a clam per 3 bleeps">${icon('talk')}<span>${swearJar.count}</span></div>` : ''}`;
   }
@@ -136,6 +137,9 @@ class FightUI {
           b.title = m.desc;
           grid.appendChild(b);
         }
+        const br = button('move brace', `<span class="mname">Brace</span><span class="minfo"><span>Eat its next hit (60% less) and swing back</span><span class="cost">+1 ${icon('cigs')}</span></span>`, () => done({ kind: 'brace' }));
+        br.title = 'Hunker down behind the cooler. Good when it is winding up something big.';
+        grid.appendChild(br);
         grid.appendChild(back());
         this.menu.appendChild(grid);
         focusFirst();
@@ -183,7 +187,25 @@ class FightUI {
   }
 }
 
-export type Action = { kind: 'move'; id: string } | { kind: 'drink' } | { kind: 'smoke' } | { kind: 'talk'; gift: ItemId | null };
+export type Action = { kind: 'move'; id: string } | { kind: 'drink' } | { kind: 'smoke' } | { kind: 'brace' } | { kind: 'talk'; gift: ItemId | null };
+
+/** "Next: Belly Flop ~9" line on the enemy plate, so you can plan around it. */
+function intentHtml(e: EnemyT): string {
+  const m = e.intent;
+  if (!m || e.hp <= 0) return '';
+  let tag: string, cls = '';
+  if (m.sulk) { tag = 'sulking'; cls = 'calm'; }
+  else if (m.heal) { tag = `heal ${m.heal}`; cls = 'heal'; }
+  else if (m.buff) { tag = m.buff === 'guard' ? 'guard up' : m.buff === 'pumped' ? 'pump up' : m.buff; cls = 'buff'; }
+  else {
+    const mul = TIER_DMG[e.def.tier] * (has(e.statuses, 'pumped') ? 1.5 : 1) * (e.angry ? 1.2 : 1) * (e.phase === 2 ? 1.15 : 1);
+    const per = Math.round((m.power ?? 0) * mul);
+    const total = per * (m.hits ?? 1);
+    tag = `${m.hits ? `${per}\u00d7${m.hits}` : `~${per}`} dmg${m.debuff ? ` + ${m.debuff}` : ''}`;
+    cls = total >= 12 ? 'heavy' : '';
+  }
+  return `<div class="intent ${cls}" title="What it will do on its next turn">${icon('skull')}<span>Next: <b>${m.name}</b> <em>${tag}</em></span></div>`;
+}
 
 const ui = new FightUI();
 
@@ -223,9 +245,9 @@ export async function runFight(p: Player, key: string, reel: ReelResult, opts: {
       if (p.hp <= 0) { result = 'lose'; break; }
       if (!start.skip) {
         ui.narrate(`What will you do?`);
-        await tip('fight', 'Throwin\' hands', '<b>Fight</b> picks a move. Match the types: Blunt cracks Crunchy, Sharp cuts Squishy, Hot cooks Slimy. <b>Stash</b>: a beer heals and hits harder but your aim gets sloppy, and a smoke gives Nerve for specials but costs a little Guts. <b>Talk</b>: hand it a gift and it might just leave. Tired fish listen better.');
+        await tip('fight', 'Throwin\' hands', '<b>Fight</b> picks a move. Match the types: Blunt cracks Crunchy, Sharp cuts Squishy, Hot cooks Slimy. <b>Stash</b>: a beer heals and hits harder but your aim gets sloppy, and a smoke gives Nerve for specials but costs a little Guts. <b>Talk</b>: hand it a gift and it might just leave. Tired fish listen better. Its <b>next move</b> shows under its name: if it is winding up something big, <b>Brace</b> and hit it back.');
         const a = await ui.chooseAction(p, e);
-        const evs = a.kind === 'move' ? playerAttack(p, e, a.id) : a.kind === 'drink' ? drink(p) : a.kind === 'smoke' ? smoke(p) : talk(p, e, a.gift);
+        const evs = a.kind === 'move' ? playerAttack(p, e, a.id) : a.kind === 'drink' ? drink(p) : a.kind === 'smoke' ? smoke(p) : a.kind === 'brace' ? brace(p) : talk(p, e, a.gift);
         for (const ev of evs) await play(ev, p, e);
         if (evs.some(ev => ev.k === 'talk' && ev.success)) { result = 'calm'; break; }
       }
@@ -386,6 +408,28 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       await say("You think I'm ####ing DONE? I'm just getting ####ing SWEATY.", def.voice, { hold: 500 }); clearBubble();
       ui.narrate(`${def.name} is sweating like crazy. Now he's <b>Slimy</b>!`);
       ui.renderPlate(e); await wait(1200); break;
+    case 'counter': {
+      await scene.armAnim('jab', 260);
+      sfx.punch(true);
+      scene.enemyAnim('hit', 400);
+      scene.setFace('hurt');
+      const [cx, cy] = scene.enemyCenter();
+      scene.comic('COUNTER!', cx, cy - 60, '#ffd98a');
+      scene.pop(`${ev.dmg}`, cx, cy - 10, 'dmg');
+      ui.narrate(`You were ready for that. <b>Counter</b> for ${ev.dmg}!`);
+      ui.renderPlate(e);
+      await wait(700);
+      break;
+    }
+    case 'brace': {
+      ui.narrate(`You hunker down behind the cooler.${ev.nerve ? ' <b>+1 Nerve</b>.' : ''}`);
+      scene.armAnim('recoil', 500);
+      sfx.whoosh();
+      scene.pop('BRACED', sr.width * 0.5, sr.height * 0.55, 'small perfect');
+      ui.renderHud(p);
+      await wait(800);
+      break;
+    }
     case 'drink': {
       ui.narrate(`You crack a cold one.`);
       const arm = scene.leftArm('beer', 'drink', 1500);

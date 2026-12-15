@@ -4,7 +4,7 @@ import type { ArmKind } from '../ui/scene';
 
 export type AtkType = 'blunt' | 'sharp' | 'hot';
 export type EnemyType = 'crunchy' | 'squishy' | 'slimy';
-export type StatusKind = 'soaked' | 'blind' | 'stun' | 'burn' | 'bleed' | 'guard' | 'pumped' | 'tangled' | 'charmed';
+export type StatusKind = 'soaked' | 'blind' | 'stun' | 'burn' | 'bleed' | 'guard' | 'pumped' | 'tangled' | 'charmed' | 'brace';
 
 export const TYPE_INFO: Record<AtkType | EnemyType, { label: string; icon: string; color: string }> = {
   blunt: { label: 'Blunt', icon: 'type-blunt', color: '#e0934a' },

@@ -547,3 +547,12 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
   .set-row { min-height: 34px; }
   .cal-pad { min-height: 14vh; }
 }
+/* enemy intent telegraph */
+.plate .intent { display: flex; align-items: center; gap: 5px; margin-top: 4px; font: 600 clamp(10px, 2.9vh, 13px)/1.2 var(--body); color: var(--cream); opacity: .95; }
+.plate .intent .icon { width: 1.1em; height: 1.1em; flex: 0 0 auto; }
+.plate .intent em { font-style: normal; font-weight: 800; color: var(--sand); }
+.plate .intent.heavy em { color: #ff8a70; animation: lowpulse .8s ease-in-out infinite; }
+.plate .intent.heal em { color: #9be39b; }
+.plate .intent.calm em { color: #b9c4c9; }
+.plate .intent.buff em { color: #ffd98a; }
+.move.brace { background: linear-gradient(#d6e8e3, #a9cbc3); }
