@@ -625,3 +625,21 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 #stage.gl .water { filter: none !important; }
 #stage.gl .water .art svg > path:nth-of-type(1), #stage.gl .water .art svg > path:nth-of-type(2), #stage.gl .water .art svg > path:nth-of-type(3) { display: none; }
 #stage.gl .sun-glint { display: none; }
+/* --- v38 atmosphere: haze, sunlight, grading, grain ------------------------ */
+.layer.haze { background: linear-gradient(to bottom, transparent 96px, var(--haze, rgba(255, 230, 180, .0)) 150px, var(--haze, rgba(255, 230, 180, .35)) 186px, transparent 200px); }
+.zone-gold { --haze: rgba(255, 228, 176, .42); --sun-x: 685px; --sun-y: 135px; --bloom: rgba(255, 214, 140, .55); --ray: rgba(255, 236, 190, .16); }
+.zone-dusk { --haze: rgba(206, 160, 214, .38); --sun-x: 771px; --sun-y: 58px; --bloom: rgba(230, 190, 240, .32); --ray: rgba(235, 210, 255, .07); }
+.zone-toxic { --haze: rgba(190, 230, 120, .3); --sun-x: 289px; --sun-y: 69px; --bloom: rgba(190, 240, 110, .3); --ray: rgba(200, 255, 140, .08); }
+.layer.sunlight { mix-blend-mode: screen; overflow: hidden; }
+.sunlight i { position: absolute; left: var(--sun-x); top: var(--sun-y); border-radius: 50%; pointer-events: none; }
+.sunlight .bloom { width: 560px; height: 380px; margin: -190px 0 0 -280px; background: radial-gradient(closest-side, var(--bloom), transparent); animation: bloompulse 6s ease-in-out infinite alternate; }
+.sunlight .rays { width: 1400px; height: 1400px; margin: -700px 0 0 -700px; background: repeating-conic-gradient(from 0deg, var(--ray) 0deg 4deg, transparent 4deg 13deg, var(--ray) 13deg 15deg, transparent 15deg 27deg); -webkit-mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 75%); mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 75%); animation: raysturn 90s linear infinite; }
+@keyframes bloompulse { from { opacity: .75; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes raysturn { to { transform: rotate(360deg); } }
+/* one light for the whole frame: warm from above, cool shadow below */
+.grade { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: linear-gradient(to bottom, rgba(255, 214, 150, .55), rgba(255, 214, 150, .1) 45%, rgba(40, 60, 90, .35) 100%); }
+.zone-dusk .grade { background: linear-gradient(to bottom, rgba(210, 150, 230, .45), rgba(120, 90, 160, .1) 45%, rgba(20, 20, 50, .5)); }
+.zone-toxic .grade { background: linear-gradient(to bottom, rgba(180, 240, 110, .35), rgba(90, 140, 60, .1) 45%, rgba(10, 30, 20, .55)); }
+.vignette { background: radial-gradient(ellipse 80% 90% at 50% 42%, transparent 50%, rgba(60, 30, 45, .28) 75%, rgba(30, 18, 28, .62)); }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.5%20%200%200%200%200%20.45%20%200%200%200%200%20.4%20%200%200%200%20.9%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E"); background-size: 220px 220px; }
+#stage.reduce-motion .sunlight i { animation: none; }

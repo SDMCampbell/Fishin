@@ -14,10 +14,10 @@
   "run_number": 2,
   "run_start_version": 36,
   "target_version": 72,
-  "last_completed_version": 37,
-  "strongest_version": 37,
+  "last_completed_version": 38,
+  "strongest_version": 38,
   "in_progress_round": null,
-  "next_round_brief": "v37 strongest. Protect: shader water. Next v38: atmosphere and colour grading per zone: sun glow/bloom over the horizon, haze over the shore, light rays, a paper/canvas grain and painterly vignette so the whole frame shares one light.",
+  "next_round_brief": "Next v39: camera life. A gentle boat bob and roll on the world, with parallax so sky/shore/water/enemy/boat move at different rates, and a camera push-in on hits. Must respect reduce-motion and not disturb reel tap timing.",
   "last_cycle_review": "Cycle 6 (v31-v36): title polish (v31), accessibility pass (v32), a real-speed run plus a run clock (v33), a 32% smaller download (v34), final balance with a spot tip and a fix for a loot-screen text bug the walkthrough caught (v35), and wrap-up with replayable tips and a README (v36). Biggest difference: v34 load size and v35's new-player walkthrough (it found a real bug). Directions: first impression, accessibility, verification, performance, balance, docs. Foundation: v36.",
   "unverified": [
     "v19: Music mix and feel by ear (can't listen in the test environment)",
@@ -27,6 +27,6 @@
     "v32: Real screen reader run (VoiceOver/TalkBack)"
   ],
   "next_run_starting_brief": "Strongest: v36 (default in site/). Protect: the banjo duel feel (timing windows, calibration, ResizeObserver-cached lane), intent + Brace/counter, Marge's shack meta loop and the KO/victory beats, the art style in art/STYLE.md. Open questions: (1) Does the duel feel fair on real phones with Bluetooth audio, and is calibration found? Needs real-device playtests with Samuel. (2) Is ~25-35 min the right run length, and is Chad/Earl the right difficulty wall (sim: fresh 22-30%, full boat ~80%)? (3) Which art reads weakest on a phone now that the crab is redone (net dancer, sponge, splash, Bass Boat)? Ambitious direction: a second biome set or an endless 'Night Fishing' mode after beating Earl, with new fish, a new boss and a new instrument, reusing the systems.",
-  "updated": "2026-12-15T11:54:11+00:00",
+  "updated": "2026-12-15T11:56:53+00:00",
   "run_focus": "Samuel (2026-12-15): 'make this game look significantly better than it does now. This looks more like a powerpoint presentation.' Visual run: painterly, cartoony, alive, like the cover art."
 }

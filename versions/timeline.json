@@ -1,5 +1,5 @@
 {
-  "current_best": 37,
+  "current_best": 38,
   "versions": [
     {
       "version": 0,
@@ -455,6 +455,18 @@
       "featured": true,
       "note": "New ui/water.ts: one fragment shader, 30 fps, backing store capped at 1.5x DPR, pauses when the tab is hidden, per-zone palettes (gold/dusk/toxic). The SVG lily pads and streaks stay on top; the SVG base fill and CSS sun glint are hidden when WebGL works, and the old SVG water is the fallback. First pass had big blobby strokes near the boat and a scalloped white horizon line; softened both. Checked in all three zones; reel and fight playtests pass.",
       "path": "versions/v37/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 38,
+      "cycle": 7,
+      "title": "One light for the whole frame",
+      "direction": "atmosphere",
+      "hypothesis": "A per-zone sun bloom, slow light rays, shore haze, soft-light colour grade and paper grain will make sky, shore, water and enemy feel lit by the same light, like a painted poster instead of stacked slides.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Added haze, sunlight (bloom + rotating ray mask), grade (soft-light), new vignette and SVG-noise grain layers with gold/dusk/toxic variants; rays stop under reduce-motion. Screenshots of all three zones: the frame now has a light source and depth; fight playtest on phone has no errors.",
+      "path": "versions/v38/index.html",
       "date": "2026-12-15"
     }
   ]

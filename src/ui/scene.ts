@@ -42,16 +42,20 @@ class Scene {
         <div id="world">
           <div class="layer sky"></div>
           <div class="layer shore"></div>
+          <div class="layer haze"></div>
           <div class="layer water"></div>
           <div class="layer sun-glint"></div>
           <div class="layer waves a"></div>
           <div class="layer waves b"></div>
+          <div class="layer sunlight"><i class="bloom"></i><i class="rays"></i></div>
           <div class="layer world-fx-back"></div>
           <div class="enemy-slot"></div>
           <div class="layer world-fx"></div>
           <div class="layer boat"></div>
         </div>
+        <div class="grade"></div>
         <div class="vignette"></div>
+        <div class="grain"></div>
         <svg class="line-layer" aria-hidden="true"><path class="fishing-line" d=""/></svg>
         <div class="arm arm-l hidden"></div>
         <div class="arm arm-r hidden"></div>
