@@ -1,0 +1,85 @@
+// Speech bubbles with gibberish voices. Swears (runs of #) become black censor
+// bars in the text and a 1 kHz bleep in the audio.
+import { audio } from '../audio/audio';
+import { sfx } from '../audio/sfx';
+import { el } from './lure';
+import { scene, wait } from './scene';
+
+type Piece = { text: string; bleep: boolean };
+
+function parse(line: string): Piece[] {
+  const out: Piece[] = [];
+  const re = /#+/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(line))) {
+    if (m.index > last) out.push({ text: line.slice(last, m.index), bleep: false });
+    out.push({ text: m[0], bleep: true });
+    last = m.index + m[0].length;
+  }
+  if (last < line.length) out.push({ text: line.slice(last), bleep: false });
+  return out;
+}
+
+const escape = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+/** Static HTML for a line (used in logs and choices). */
+export function bleepHtml(line: string): string {
+  return parse(line).map(p => p.bleep ? `<span class="censor" aria-label="bleep">${'&#9608;'.repeat(Math.max(2, p.text.length))}</span>` : escape(p.text)).join('');
+}
+
+let current: HTMLDivElement | null = null;
+
+/** Show a speech bubble from the enemy, type it out with a voice, and wait until it's read. */
+export async function say(line: string, voice: number, opts: { hold?: number; side?: 'enemy' | 'narrator' } = {}): Promise<void> {
+  current?.remove();
+  const bubble = el('div', 'bubble', '');
+  scene.ui.appendChild(bubble);
+  current = bubble;
+  place(bubble);
+  const pieces = parse(line);
+  const charMs = 28;
+  const c = audio();
+  scene.talk(Math.min(2600, line.length * charMs + 200));
+  let bleeps = 0;
+  for (const p of pieces) {
+    if (p.bleep) {
+      const span = document.createElement('span');
+      span.className = 'censor';
+      span.setAttribute('aria-label', 'bleep');
+      bubble.appendChild(span);
+      const dur = Math.max(0.18, p.text.length * 0.065);
+      if (c) sfx.bleep(dur);
+      bleeps++;
+      for (let i = 0; i < Math.max(2, p.text.length); i++) { span.textContent += '█'; await wait(dur * 1000 / Math.max(2, p.text.length)); }
+      bubble.classList.remove('jolt'); void bubble.offsetWidth; bubble.classList.add('jolt');
+    } else {
+      const node = document.createTextNode('');
+      bubble.appendChild(node);
+      for (let i = 0; i < p.text.length; i++) {
+        const ch = p.text[i];
+        node.data += ch;
+        if (/[a-z]/i.test(ch) && i % 2 === 0 && c) sfx.blip(voice);
+        await wait(/[.!?,]/.test(ch) ? charMs * 4 : charMs);
+      }
+    }
+  }
+  scene.stopTalking();
+  scene.setFace('idle');
+  await wait(opts.hold ?? Math.min(1600, 500 + line.length * 18 + bleeps * 150));
+}
+
+export function clearBubble(): void {
+  current?.remove();
+  current = null;
+}
+
+function place(b: HTMLDivElement): void {
+  const sr = scene.stage.getBoundingClientRect();
+  const art = scene.enemyEl()?.querySelector('.enemy-art');
+  if (!art) { b.style.left = '50%'; b.style.top = '18%'; return; }
+  const r = art.getBoundingClientRect();
+  const left = r.right - sr.left - r.width * 0.12;
+  b.style.left = `${Math.min(left, sr.width * 0.62)}px`;
+  b.style.top = `${Math.max(8, r.top - sr.top + r.height * 0.02)}px`;
+}

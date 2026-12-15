@@ -1,0 +1,283 @@
+// FIGHT MODE: first-person, turn-based. Plays back combat events with animations.
+import { sfx } from '../audio/sfx';
+import { ENEMIES, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
+import {
+  Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
+  enemyTurn, reelBonus, typeMult, weaponMoves,
+} from '../game/combat';
+import { pick } from '../game/rng';
+import { icon } from '../art';
+import { debug } from '../debug';
+import { el, ReelResult } from './lure';
+import { clearBubble, say } from './speech';
+import { scene, wait } from './scene';
+
+export type FightResult = 'win' | 'lose' | 'calm';
+
+const ANIM_MS: Record<string, [number, number]> = { jab: [380, 170], haymaker: [620, 360], swing: [600, 360], shoot: [400, 70], toss: [600, 320] };
+
+class FightUI {
+  root!: HTMLDivElement;
+  hud!: HTMLDivElement;
+  plate!: HTMLDivElement;
+  menu!: HTMLDivElement;
+  narr!: HTMLDivElement;
+
+  mount(): void {
+    this.root = el('div', 'fight', `
+      <div class="hud"></div>
+      <div class="plate"></div>
+      <div class="narr" aria-live="polite"></div>
+      <div class="menu"></div>`);
+    scene.ui.appendChild(this.root);
+    this.hud = this.root.querySelector('.hud')!;
+    this.plate = this.root.querySelector('.plate')!;
+    this.menu = this.root.querySelector('.menu')!;
+    this.narr = this.root.querySelector('.narr')!;
+  }
+
+  unmount(): void { this.root.remove(); clearBubble(); }
+
+  renderHud(p: Player): void {
+    const pct = Math.round((p.hp / p.maxHp) * 100);
+    const pips = Array.from({ length: p.maxNerve }, (_, i) => `<i class="${i < p.nerve ? 'on' : ''}"></i>`).join('');
+    this.hud.innerHTML = `
+      <div class="row">${icon('guts')}<b>GUTS</b><div class="bar hp ${pct < 30 ? 'low' : ''}"><i style="width:${pct}%"></i></div><span>${p.hp}/${p.maxHp}</span></div>
+      <div class="row">${icon('cigs')}<b>NERVE</b><div class="pips">${pips}</div></div>`;
+  }
+
+  renderPlate(e: Enemy): void {
+    const pct = Math.round((e.hp / e.maxHp) * 100);
+    const t = TYPE_INFO[e.type];
+    this.plate.innerHTML = `
+      <div class="name">${e.def.name}<small>${e.def.title}</small></div>
+      <div class="bar ehp"><i style="width:${pct}%"></i></div>
+      <div class="type" style="--c:${t.color}">${icon(t.icon)}${t.label}</div>`;
+  }
+
+  narrate(html: string): void {
+    this.narr.innerHTML = `<span>${html}</span>`;
+    this.narr.classList.remove('in'); void this.narr.offsetWidth; this.narr.classList.add('in');
+  }
+
+  /** Show the move buttons and resolve with the chosen move id. */
+  chooseMove(p: Player, e: Enemy): Promise<string> {
+    return new Promise(res => {
+      const moves = weaponMoves(p);
+      this.menu.innerHTML = `<div class="menu-title">${WEAPONS[p.weapon].name}</div>`;
+      const grid = el('div', 'moves', '');
+      for (const m of moves) {
+        const t = TYPE_INFO[m.type];
+        const mult = typeMult(m, e);
+        const afford = p.nerve >= m.nerve && (m.id !== 'flick' || p.items.cig > 0);
+        const eff = mult > 1 ? '<em class="eff good">Super effective</em>' : mult < 1 ? '<em class="eff bad">Weak</em>' : '';
+        const b = el('button', 'btn move', `
+          <span class="mname">${m.name}</span>
+          <span class="minfo"><span class="mtype" style="--c:${t.color}">${icon(t.icon)}${t.label}</span>
+          <span>${m.power}${m.hits ? '×' + m.hits : ''} dmg</span><span>${Math.round(hitChance(p, m) * 100)}%</span>
+          ${m.nerve ? `<span class="cost">${icon('cigs')}${m.nerve}</span>` : ''}</span>${eff}`) as unknown as HTMLButtonElement;
+        b.type = 'button';
+        b.disabled = !afford;
+        b.title = m.desc;
+        b.addEventListener('click', () => { sfx.tap(); this.menu.innerHTML = ''; res(m.id); });
+        grid.appendChild(b);
+      }
+      this.menu.appendChild(grid);
+      (grid.querySelector('button:not([disabled])') as HTMLButtonElement | null)?.focus();
+      if (debug.automove) {
+        const best = moves.filter(m => p.nerve >= m.nerve).sort((a, b) => typeMult(b, e) * b.power - typeMult(a, e) * a.power)[0];
+        window.setTimeout(() => { this.menu.innerHTML = ''; res(best.id); }, 250);
+      }
+    });
+  }
+}
+
+const ui = new FightUI();
+
+export async function runFight(p: Player, key: string, reel: ReelResult): Promise<FightResult> {
+  const e = newEnemy(key);
+  const def = ENEMIES[key];
+  ui.mount();
+  ui.renderHud(p);
+  const bonus = reelBonus(e, reel.score, reel.snapped);
+  ui.renderPlate(e);
+  await scene.setArm(WEAPONS[p.weapon].arm);
+  await say(pick(def.lines.intro), def.voice);
+  if (bonus === 'perfect') { ui.narrate(`<b>Perfect reel!</b> ${def.name} is dizzy and bruised from the boat.`); await wait(1300); }
+  else if (bonus === 'good') { ui.narrate(`Nice reeling. ${def.name} took a few knocks on the way up.`); await wait(1100); }
+  let enemyFirst = bonus === 'sloppy';
+  if (enemyFirst) { ui.narrate(`<b>Sloppy reel!</b> ${def.name} gets the first swing.`); await wait(1100); }
+
+  let result: FightResult | null = null;
+  while (!result) {
+    if (!enemyFirst) {
+      // --- player turn
+      const start = playerTurnStart(p);
+      for (const ev of start.evs) await play(ev, p, e);
+      if (p.hp <= 0) { result = 'lose'; break; }
+      if (!start.skip) {
+        ui.narrate(`What will you do?`);
+        const id = await ui.chooseMove(p, e);
+        const evs = playerAttack(p, e, id);
+        for (const ev of evs) await play(ev, p, e);
+      }
+      playerTurnEnd(p);
+      ui.renderHud(p);
+      if (e.hp <= 0) { result = 'win'; break; }
+    }
+    enemyFirst = false;
+    // --- enemy turn
+    await wait(250);
+    const evs = enemyTurn(p, e);
+    for (const ev of evs) await play(ev, p, e);
+    ui.renderHud(p);
+    if (e.hp <= 0) { result = 'win'; break; }
+    if (p.hp <= 0) { result = 'lose'; break; }
+  }
+
+  if (result === 'win') {
+    scene.setFace('hurt');
+    await say(pick(def.lines.lose), def.voice, { hold: 700 });
+    clearBubble();
+    scene.enemyEl()?.classList.add('sink');
+    sfx.splash(false);
+    const clams = Math.round(def.clams[0] + Math.random() * (def.clams[1] - def.clams[0]));
+    p.clams += clams;
+    const b = el('div', 'banner', `K.O.!<small>${icon('clam')} +${clams} clams</small>`);
+    scene.ui.appendChild(b);
+    sfx.fanfare();
+    await wait(1700);
+    b.remove();
+    scene.clearEnemy();
+  } else if (result === 'lose') {
+    await say(pick(def.lines.win), def.voice, { hold: 600 });
+  }
+  ui.unmount();
+  return result;
+}
+
+async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
+  const def = e.def;
+  const [ex, ey] = scene.enemyCenter();
+  const sr = scene.stage.getBoundingClientRect();
+  switch (ev.k) {
+    case 'attack': {
+      const m = ev.move;
+      const [dur, impactAt] = ANIM_MS[m.anim];
+      ui.narrate(`You use <b>${m.name}</b>!`);
+      if (m.anim === 'swing' || m.heavy) sfx.whoosh(); else sfx.swing();
+      const anim = scene.armAnim(m.anim, dur);
+      await wait(impactAt);
+      if (m.anim === 'shoot' || m.anim === 'toss') await projectile(m.anim);
+      for (const [i, h] of ev.hits.entries()) {
+        if (i > 0) await wait(160);
+        if (h.hit) {
+          sfx.punch(!!m.heavy || h.crit);
+          scene.impact(ex + (Math.random() - 0.5) * 60, ey + (Math.random() - 0.5) * 50, m.type);
+          scene.setFace('hurt');
+          scene.enemyAnim('hit', 450);
+          scene.shake(m.heavy || h.crit ? 'big' : 'small');
+          scene.pop(`${h.dmg}`, ex + 40, ey - 30, h.crit ? 'crit' : 'dmg');
+          if (h.crit) scene.pop('CRIT!', ex - 60, ey - 70, 'crit small');
+        } else {
+          sfx.whoosh();
+          scene.enemyAnim('dodge', 450);
+          scene.pop('MISS', ex, ey - 40, 'miss');
+        }
+      }
+      ui.renderPlate(e);
+      await anim;
+      if (ev.total > 0) {
+        if (ev.mult > 1) { scene.pop('SUPER EFFECTIVE', ex, ey + 70, 'weak small'); ui.narrate(`<b>${TYPE_INFO[m.type].label}</b> vs <b>${TYPE_INFO[e.type].label}</b>: super effective!`); }
+        else if (ev.mult < 1) { scene.pop('NOT VERY EFFECTIVE', ex, ey + 70, 'resist small'); ui.narrate(`${TYPE_INFO[e.type].label} things shrug off ${TYPE_INFO[m.type].label.toLowerCase()} hits.`); }
+      }
+      if (ev.status) scene.pop(ev.status.toUpperCase(), ex - 50, ey + 30, 'small bad');
+      await wait(380);
+      if (e.hp > 0 && ev.total > 0 && Math.random() < 0.55) await say(pick(def.lines.hurt), def.voice, { hold: 500 });
+      else scene.setFace('idle');
+      clearBubble();
+      break;
+    }
+    case 'eattack': {
+      const m = ev.move;
+      await say(m.line ?? pick(def.lines.attack), def.voice, { hold: 250 });
+      clearBubble();
+      ui.narrate(`${def.name} uses <b>${m.name}</b>!`);
+      scene.setFace('talk');
+      scene.enemyAnim('lunge', 550);
+      await wait(300);
+      for (const [i, h] of ev.hits.entries()) {
+        if (i > 0) await wait(180);
+        if (h.hit) {
+          sfx.hurt();
+          scene.flash('rgba(200,72,60,.7)');
+          scene.shake('big');
+          scene.armAnim('recoil', 420);
+          scene.pop(`-${h.dmg}`, sr.width * 0.5, sr.height * 0.62, 'dmg bad');
+        } else {
+          sfx.whoosh();
+          scene.pop('DODGED', sr.width * 0.5, sr.height * 0.6, 'miss');
+        }
+      }
+      ui.renderHud(p);
+      await wait(450);
+      scene.setFace('idle');
+      if (ev.debuff) { ui.narrate(`You are <b>${ev.debuff}</b>!`); await wait(700); }
+      if (ev.steal) { ui.narrate(`${def.name} pinched <b>${ev.steal} clams</b>!`); await wait(800); }
+      if (ev.drain) { ui.narrate(`You lose <b>${ev.drain} Nerve</b>. You need a smoke.`); await wait(800); }
+      break;
+    }
+    case 'eheal':
+      await say(ev.move.line ?? '...', def.voice, { hold: 300 }); clearBubble();
+      ui.narrate(`${def.name} uses <b>${ev.move.name}</b> and recovers ${ev.amount}.`);
+      sfx.heal(); scene.pop(`+${ev.amount}`, ex, ey - 40, 'heal');
+      ui.renderPlate(e); await wait(800); break;
+    case 'ebuff':
+      await say(ev.move.line ?? '...', def.voice, { hold: 300 }); clearBubble();
+      ui.narrate(`${def.name} uses <b>${ev.move.name}</b>! (${ev.kind === 'guard' ? 'defense up' : 'attack up'})`);
+      scene.enemyAnim('hit', 300); await wait(800); break;
+    case 'esulk':
+      await say(ev.move.line ?? '...', def.voice, { hold: 300 }); clearBubble();
+      ui.narrate(`${def.name} is sulking and does nothing.`); await wait(900); break;
+    case 'tick':
+      if (ev.who === 'enemy') { scene.pop(`${ev.dmg}`, ex, ey - 20, 'dmg small'); scene.setFace('hurt'); ui.narrate(`${def.name} takes ${ev.dmg} from ${ev.kind}.`); ui.renderPlate(e); }
+      else { scene.flash('rgba(183,227,106,.5)'); scene.pop(`-${ev.dmg}`, sr.width * 0.5, sr.height * 0.6, 'dmg bad small'); ui.narrate(`You take ${ev.dmg} from ${ev.kind}.`); ui.renderHud(p); }
+      await wait(800); scene.setFace('idle'); break;
+    case 'skip':
+      ui.narrate(ev.who === 'enemy' ? `${def.name} is ${ev.kind === 'stun' ? 'seeing stars' : ev.kind} and can't move!` : `You're ${ev.kind === 'stun' ? 'stunned' : 'tangled up'} and lose your turn!`);
+      if (ev.who === 'enemy') scene.pop('★ DIZZY ★', ex, ey - 60, 'small');
+      await wait(1000); break;
+    case 'phase':
+      scene.shake('big'); sfx.bad();
+      ui.narrate(`${def.name} is sweating like crazy. Now he's <b>Slimy</b>!`);
+      ui.renderPlate(e); await wait(1200); break;
+    default: break;
+  }
+}
+
+async function projectile(kind: 'shoot' | 'toss'): Promise<void> {
+  const [sx, sy] = scene.armPoint(kind === 'shoot' ? 96 : 150, kind === 'shoot' ? 120 : 40);
+  const [ex, ey] = scene.enemyCenter();
+  const pEl = el('div', `projectile ${kind}`, '');
+  pEl.style.left = `${sx}px`; pEl.style.top = `${sy}px`;
+  scene.screenFx.appendChild(pEl);
+  const t0 = performance.now();
+  const dur = 260;
+  await new Promise<void>(res => {
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / dur);
+      pEl.style.left = `${sx + (ex - sx) * k}px`;
+      pEl.style.top = `${sy + (ey - sy) * k - Math.sin(k * Math.PI) * (kind === 'toss' ? 90 : 20)}px`;
+      pEl.style.transform = `scale(${1 - k * 0.5}) rotate(${k * 720}deg)`;
+      if (k < 1) requestAnimationFrame(step); else res();
+    };
+    step();
+  });
+  pEl.remove();
+  const boom = el('div', 'boom', '');
+  boom.style.left = `${ex}px`; boom.style.top = `${ey}px`;
+  scene.screenFx.appendChild(boom);
+  window.setTimeout(() => boom.remove(), 600);
+}
+
+export const _test = { MOVES };

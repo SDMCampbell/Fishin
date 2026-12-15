@@ -28,6 +28,19 @@ const scenarios = {
     await page.waitForSelector('.enemy', { timeout: 30000 });
     await sleep(1800); await shot('reveal');
   },
+  async fight(page, shot) {
+    await sleep(400);
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.btn.move', { timeout: 40000 });
+    await sleep(300); await shot('fight-menu');
+    let shots = 0;
+    for (let i = 0; i < 40; i++) {
+      const state = await page.evaluate(() => document.querySelector('.blackout') ? 'lose' : document.querySelector('.btn.move:not([disabled])') ? 'menu' : document.querySelector('.lane, .prompt') ? 'next' : 'busy');
+      if (state === 'lose' || state === 'next') { await shot('after-fight'); return; }
+      if (state === 'menu') { await page.keyboard.press('Enter'); await sleep(450); if (shots++ < 1) await shot('attack'); }
+      else { await sleep(300); if (shots === 1 && await page.$('.bubble')) { await shot('enemy-turn'); shots++; } }
+    }
+  },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
     await page.exposeFunction('__snap', async name => { await shot(name); });

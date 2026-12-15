@@ -1,5 +1,5 @@
 {
-  "current_best": 1,
+  "current_best": 2,
   "versions": [
     {
       "version": 0,
@@ -23,6 +23,18 @@
       "featured": true,
       "note": "The lake, the hairy first-person rod arm and the signature banjo duel: the fish plays a lick, you tap it back. Good taps reel it closer; misses build line tension until it snaps.",
       "path": "versions/v1/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 2,
+      "cycle": 1,
+      "title": "First-person fisticuffs with a type chart",
+      "direction": "core-interaction",
+      "hypothesis": "After reeling something in, the player can fight it turn by turn with first-person punches and immediately see which moves are strong or weak against it.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Turn-based combat arrives: your fist jabs into the screen, the catch lunges at the camera, talks back in speech bubbles, and type badges (Blunt beats Crunchy, Sharp beats Squishy, Hot beats Slimy) show what works. A good reel softens the fish up; a sloppy one gives it the first swing.",
+      "path": "versions/v2/index.html",
       "date": "2026-12-15"
     }
   ]

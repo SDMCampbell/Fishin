@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 1,
-  "strongest_version": 1,
+  "last_completed_version": 2,
+  "strongest_version": 2,
   "in_progress_round": null,
-  "next_round_brief": "v1 strongest. Protect: the banjo duel (the fish plays a lick, you answer) and the painted lake. Weakness: after the reveal nothing happens; the catch just stares. Next: turn-based first-person combat against the junk enemies with fists.",
+  "next_round_brief": "v2 strongest. Protect: the PoV punch/lunge feedback and the readable type badges on move buttons. Weakness: beer and cigs aren't usable yet and nerve never refills, so Haymaker is used once and gone; the HUD has no Buzz. Next: a root combat menu with Booze & Smokes (beer = guts + buzz with sloppy aim and screen wobble, cig = nerve for a little guts) using the mirrored left arm.",
   "last_cycle_review": null,
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:05:26+00:00"
+  "updated": "2026-12-15T07:12:49+00:00"
 }

@@ -7,6 +7,8 @@ export const debug = {
   autoplay: (params.get('autoplay') as 'perfect' | 'sloppy' | null) ?? null,
   /** Speeds up waits (bites, pauses). */
   fast: params.has('fast'),
+  /** Pick fight moves automatically. */
+  automove: params.has('automove'),
   seed: params.get('seed') ? Number(params.get('seed')) : null,
 };
 
