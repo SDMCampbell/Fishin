@@ -1,5 +1,5 @@
 {
-  "current_best": 69,
+  "current_best": 70,
   "versions": [
     {
       "version": 0,
@@ -838,6 +838,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "The logo now hangs by its apostrophe from a steel hook on a line running off the top of the screen and sways slowly (static under reduce-motion). The tagline is a taped paper strip instead of floating text, and the cover painting sits in a wood frame with an ink inner line and a brass 'One-Eyed Earl - King of the Lake' plaque. Checked on phone and desktop; smoke tests clean.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 70,
+      "cycle": 12,
+      "title": "Settings made of tackle",
+      "direction": "UI polish",
+      "hypothesis": "Restyling the settings sliders as fishing line with a bobber thumb and the checkboxes as brass toggles removes the last browser-default form controls from the clipboard.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Volume sliders are now a cream fishing line (filled part) over dark line with a red-and-white bobber hanging from it as the thumb (WebKit and Firefox styles); Less shaking and Vibration are pill toggles with a brass knob that springs across and a teal lit track. Tapping a toggle flips and saves, clicking a slider at 25% sets 0.25 and the fill follows; focus rings kept for keyboards.",
       "path": null,
       "date": "2026-12-15"
     }

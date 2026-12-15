@@ -45,9 +45,11 @@ export function openSettings(stage: HTMLElement): void {
   paintOff();
   box.querySelectorAll<HTMLInputElement>('input').forEach(inp => {
     const k = inp.dataset.k as keyof typeof settings;
+    const fill = () => inp.style.setProperty('--v', `${Number(inp.value) * 100}%`);
     if (inp.type === 'checkbox') inp.checked = !!settings[k];
-    else inp.value = String(settings[k]);
+    else { inp.value = String(settings[k]); fill(); }
     inp.addEventListener('input', () => {
+      if (inp.type === 'range') fill();
       (settings as any)[k] = inp.type === 'checkbox' ? inp.checked : Number(inp.value);
       saveSettings();
       if (k === 'sfx') sfx.tap();
