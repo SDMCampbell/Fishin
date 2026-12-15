@@ -1,5 +1,5 @@
 {
-  "current_best": 60,
+  "current_best": 61,
   "versions": [
     {
       "version": 0,
@@ -730,6 +730,18 @@
       "outcome": "kept",
       "featured": false,
       "note": "Compared v54 and v59 in gold, dusk and toxic zones at phone size: the shore now has a BAIT shack, water tower, billboard and outhouse instead of grey blocks, skies have painted cloud banks and a cracked bandaged moon, the foam splash replaces the spiky ring and the rowboat deck has planks, a worm bucket and rope. Main-thread busy time at 4x throttle without WebGL is 30.4% (v54) vs 31.7% (v59), within noise. Published v59 as the single lean build. Remaining old-style art: boat-2, boat-3, lily pads.",
+      "path": null,
+      "date": "2026-12-15"
+    },
+    {
+      "version": 61,
+      "cycle": 11,
+      "title": "Painted jon boat and party barge",
+      "direction": "art (Designer agent)",
+      "hypothesis": "Repainting the two upgraded boats in the rowboat's painterly method keeps the world consistent after a boat upgrade instead of dropping back to flat clip art.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Designer agent rebuilt boat-2 (riveted aluminium chipped back from marsh-green paint, duct-taped dent, red beacon, bench with stickers incl. a tiny cover anglerfish, taped bait cooler with a fish tail, steaming thermos) and boat-3 (mowed astroturf with spill and confetti, sunset-chrome rails with a dead bulb, grumpy tiki torch, sun-faded flamingo with a plaster, hibiscus koozie). Same hull geometry and bow apex; 26.9/28.7 KB after svgo. In-game shots with the boot show all three boats in one family.",
       "path": null,
       "date": "2026-12-15"
     }
