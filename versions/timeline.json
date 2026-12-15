@@ -1,5 +1,5 @@
 {
-  "current_best": 44,
+  "current_best": 45,
   "versions": [
     {
       "version": 0,
@@ -539,6 +539,18 @@
       "featured": false,
       "note": "CSS-only: layered gradients for frets, strings, inlays and grain; ::after nut; brass hit ring; bar lines become steel frets; brass-rimmed meters; plank zone chip. Inlays sat on the pick line at first and looked like notes, so they moved between strings. Also fixed a v42 bug: a regex cleanup left '.zone-dusk .zone-toxic' glued to the base .vignette rule, so the merged vignette/grade/grain layer had not been drawing since v42. It is restored, and 4x-throttled frames still hold 16.7 ms median. Reel playtest is clean on phone and desktop.",
       "path": "versions/v44/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 45,
+      "cycle": 8,
+      "title": "Marge's plank wall and pinned paper tags",
+      "direction": "UI materials (menus)",
+      "hypothesis": "Putting the shop on a plank wall with wares as pinned, slightly crooked paper tags, and making loot cards taped paper and fishing spots pinned notes, will make the between-fight screens feel like places in the world instead of slide grids.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "CSS: shack plank wall (seams, grain, vignette), wood bank and trophy plaques, paper wares, spots and cards with red pins or tape, alternating tilt, tinted rare/epic paper, and a framed card back. Shack, rewards and spots screenshots on phone; no errors. Also the playtest 'auto' scenario now picks a fishing spot after rewards (it used to stall there).",
+      "path": "versions/v45/index.html",
       "date": "2026-12-15"
     }
   ]

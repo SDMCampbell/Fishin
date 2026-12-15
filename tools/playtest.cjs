@@ -87,6 +87,8 @@ const scenarios = {
     await page.waitForSelector('.rewards .card', { timeout: 90000 });
     await sleep(700); await shot('rewards');
     await page.waitForSelector('.rewards', { state: 'detached', timeout: 20000 });
+    await sleep(800);
+    if (await page.$('.spots')) { await shot('spots'); await page.click('.spot:not([disabled])'); }
     await page.waitForSelector('.fight .menu', { timeout: 60000 });
     await sleep(1500); await shot('fight2');
   },

@@ -752,3 +752,25 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 /* zone chip: a plank like the HUD */
 .zone-chip { background: var(--wood-plain); border-radius: 5px 9px 6px 10px; box-shadow: inset 0 2px 0 rgba(255, 220, 170, .2), 0 5px 0 rgba(20, 10, 6, .45); text-shadow: 0 2px 0 var(--ink); rotate: .5deg; }
 .zone-chip .lure { background: rgba(20, 10, 6, .35); }
+/* --- v45 between-fight screens: Marge's plank wall, pinned paper tags ------- */
+:root { --pin: radial-gradient(circle at 40% 35%, #ff9a8a 0 2px, #c8483c 3px 6px, #6a1f18 7px, transparent 8px); }
+.shack { background:
+    radial-gradient(ellipse 90% 80% at 50% 40%, transparent 40%, rgba(20, 10, 6, .65)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(16.66% - 3px), rgba(20, 10, 6, .75) calc(16.66% - 3px) 16.66%),
+    var(--grain), linear-gradient(#6e4428, #5a3620); }
+.shack .bank, .trophies .tro:not(.gold) { background: var(--wood-plain); box-shadow: 0 3px 0 rgba(20, 10, 6, .45); }
+.ware, .spot, .card { background: var(--paper); border-radius: 3px 7px 4px 8px; overflow: visible; }
+.ware.owned { background: radial-gradient(ellipse at 80% 20%, rgba(60, 120, 40, .18), transparent 50%), linear-gradient(#e2f2d0, #bfdca5); }
+.card.rare { background: radial-gradient(ellipse at 80% 20%, rgba(40, 120, 120, .18), transparent 50%), linear-gradient(#e9f6f1, #c4e2da); }
+.card.epic { background: radial-gradient(ellipse at 80% 20%, rgba(200, 100, 20, .2), transparent 50%), linear-gradient(#fff0d6, #f6c48a); }
+.ware::before, .spot::before { content: ''; position: absolute; left: 50%; top: -7px; width: 16px; height: 16px; margin-left: -8px; background: var(--pin); filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, .35)); pointer-events: none; }
+.ware, .spot { position: relative; }
+.ware:nth-child(4n+1), .spot:nth-child(3n+1), .card:nth-child(3n+1) { rotate: -1.2deg; }
+.ware:nth-child(4n+2), .spot:nth-child(3n+2), .card:nth-child(3n+2) { rotate: .8deg; }
+.ware:nth-child(4n+3), .spot:nth-child(3n) { rotate: -.4deg; }
+.ware:nth-child(4n) { rotate: 1.1deg; }
+.card:nth-child(3n) { rotate: 1.4deg; }
+.card::before { content: ''; position: absolute; left: 50%; top: -10px; width: 70px; height: 20px; margin-left: -35px; background: rgba(240, 225, 180, .8); border-left: 2px dashed rgba(0, 0, 0, .12); border-right: 2px dashed rgba(0, 0, 0, .12); rotate: -4deg; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); z-index: 1; pointer-events: none; }
+.card.facedown::before { display: none; }
+.card.facedown { border-radius: 10px; box-shadow: inset 0 0 0 6px #f1ead8, inset 0 0 0 9px var(--ink), 0 6px 0 var(--ink); }
+.card .ribbon { z-index: 2; }
