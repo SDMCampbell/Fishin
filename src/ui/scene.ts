@@ -343,8 +343,9 @@ class Scene {
       frag.appendChild(pt);
       made.push(pt);
     };
-    for (let i = 0; i < n; i++) spawn(`pt-${moveType}`, i, n, moveType === 'hot' ? 70 : 95, moveType === 'hot' ? -50 : 30);
-    const debris = big ? 6 : 3;
+    const fw = moveType === 'fw';
+    for (let i = 0; i < (fw ? 22 : n); i++) spawn(`pt-${moveType}`, i, fw ? 22 : n, moveType === 'hot' ? 70 : fw ? 130 : 95, moveType === 'hot' ? -50 : fw ? 60 : 30);
+    const debris = fw ? 0 : big ? 6 : 3;
     for (let i = 0; i < debris; i++) spawn(`pt-d-${enemyType}`, i, debris, 75, 90);
     this.screenFx.appendChild(frag);
     window.setTimeout(() => made.forEach(el => el.remove()), 800);

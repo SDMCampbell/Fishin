@@ -14,6 +14,19 @@ const MARGE = [
   "Earl's been asking about you. Not nicely.",
 ];
 
+const WINNER = [
+  "Look who it is. The King of the Lake. Your tab's still open, Your Majesty.",
+  "Earl's eyepatch is on my wall now. Don't touch it, it's still damp.",
+  'Earl wants a rematch. He says to bring a bigger banjo.',
+];
+
+function trophies(save: Save): string {
+  const zones = ['The Golden Shallows', 'The Dusk Reeds', 'The Toxic Deep', "Earl's Hole"];
+  const t = [`<span class="tro">${icon('anchor')}Runs: ${save.runs}</span>`, `<span class="tro">${icon('bobber')}Deepest: ${zones[Math.min(3, save.bestZone)]}</span>`];
+  if (save.wins) t.push(`<span class="tro gold">${icon('skull')}Earl beaten ${save.wins === 1 ? 'once' : `${save.wins} times`}</span>`);
+  return save.runs ? `<div class="trophies">${t.join('')}</div>` : '';
+}
+
 export function applyBoat(save: Save): void {
   scene.setBoat(save.upgrades.includes('boat3') ? 3 : save.upgrades.includes('boat2') ? 2 : 1);
 }
@@ -28,6 +41,7 @@ export function showShack(save: Save, opening: string | null = null): Promise<vo
           <div><h2>Marge's Bait &amp; Tackle</h2><p class="marge">&ldquo;${line}&rdquo; <span>&mdash; Marge</span></p></div>
           <div class="bank">${icon('clam')}<b>${save.bank}</b><small>clams in the bank</small></div>
         </div>
+        ${trophies(save)}
         <div class="shelf"></div>
         <div class="shack-foot"><span>Boat upgrades stay forever. Everything else, Marge keeps for the tab.</span><button class="btn" data-go type="button">Cast off</button></div>`;
       const shelf = box.querySelector('.shelf')!;
@@ -54,6 +68,6 @@ export function showShack(save: Save, opening: string | null = null): Promise<vo
       go.addEventListener('click', () => { sfx.tap(); box.remove(); res(); });
       go.focus();
     };
-    render(opening ?? pick(MARGE));
+    render(opening ?? pick(save.wins ? [...MARGE, ...WINNER] : MARGE));
   });
 }

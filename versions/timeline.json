@@ -1,5 +1,5 @@
 {
-  "current_best": 28,
+  "current_best": 29,
   "versions": [
     {
       "version": 0,
@@ -347,6 +347,18 @@
       "featured": false,
       "note": "New ui/ko.ts runs before the blackout card: music fades, the lake tilts 18 degrees and blurs, your arms drop, eyelids close in three flutters with four slowing heartbeats, then 2-3 lines from Marge ('Dale, grab their ankles. No, the OTHER ankles.', with a bleeped one). Respects Less shaking (no tilt) and drunk sway. Losing full run (sloppy autoplay) ends in the blackout card, no errors; frames checked.",
       "path": "versions/v28/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 29,
+      "cycle": 5,
+      "title": "Beating Earl gets fireworks; Marge keeps score",
+      "direction": "narrative beat: winning + meta",
+      "hypothesis": "A victory beat for beating Earl (the sky lifts, the band plays a banjo tag, fireworks go up, KING OF THE LAKE) and a trophy shelf at Marge's (runs, deepest water, times Earl was beaten, plus winner-only Marge lines) will make the win land and give repeat runs something to show.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "ko.ts victory(): earl-dark lifts, original banjo/guitar victory tag, 7 firework bursts (22 colored embers each), title card, then the win screen. Shack shows a trophy strip and three new Marge lines once you've won. Fixed the shack header running under the gear/mute/fullscreen buttons. Screenshots checked, no errors.",
+      "path": "versions/v29/index.html",
       "date": "2026-12-15"
     }
   ]

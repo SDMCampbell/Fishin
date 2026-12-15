@@ -2,7 +2,7 @@
 // voice drifts in over the dark before the blackout card.
 import { audio, sfxOut } from '../audio/audio';
 import { sfx } from '../audio/sfx';
-import { stopMusic } from '../audio/music';
+import { stopMusic, victoryLick } from '../audio/music';
 import { debug, waitScale } from '../debug';
 import { settings } from '../settings';
 import { el } from './lure';
@@ -51,4 +51,27 @@ export async function knockout(): Promise<void> {
   await wait(waitScale(300));
   voice.remove(); lids.remove();
   stage.classList.remove('ko-fall');
+}
+
+/** Beating Earl: the sky clears, the band plays a tag, fireworks go up. */
+export async function victory(): Promise<void> {
+  stopMusic(0.4);
+  const stage = scene.stage;
+  stage.classList.remove('earl-dark');
+  stage.classList.add('dawn');
+  await wait(waitScale(700));
+  victoryLick();
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const bursts = debug.fast ? 2 : 7;
+  for (let i = 0; i < bursts; i++) {
+    const x = W * (0.15 + Math.random() * 0.7), y = H * (0.12 + Math.random() * 0.3);
+    scene.particles(x, y, 'fw', 'none', true);
+    sfx.punch(false);
+    await wait(waitScale(260 + Math.random() * 220));
+  }
+  const card = el('div', 'title-card', 'KING OF THE LAKE<em>One-Eyed Earl floats belly-up, muttering.</em>');
+  stage.appendChild(card);
+  await wait(waitScale(2200));
+  card.remove();
+  stage.classList.remove('dawn');
 }

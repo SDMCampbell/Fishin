@@ -2,7 +2,7 @@
 // bluegrass progressions in G with a banjo forward-roll on top.
 import { audio, musicOut } from './audio';
 import { expose, TEST } from '../debug';
-import { backingBar, bandOutput, CHORDS, Layer, pluck, setBandOutput } from './banjo';
+import { backingBar, bandOutput, CHORDS, Layer, pluck, setBandOutput, strum } from './banjo';
 
 export type Song = 'fight' | 'boss' | 'earl' | 'dock';
 type SongDef = { bpm: number; prog: string[]; layers: Layer[]; roll: number[]; vol: number; lead?: number };
@@ -111,4 +111,15 @@ if (TEST) {
       return Math.sqrt(d.reduce((s, v) => s + v * v, 0) / d.length);
     },
   });
+}
+
+/** A short "we won" banjo tag: run up the G chord, a roll, and a big strum. */
+export function victoryLick(): void {
+  const c = audio();
+  if (!c) return;
+  const t = c.currentTime + 0.08, e = 60 / 150 / 2;
+  const notes = [55, 59, 62, 67, 71, 74, 79, 74, 79, 83];
+  notes.forEach((m, i) => pluck(m, t + i * e, 'banjo', 0.75));
+  strum([43, 50, 55, 59, 62, 67], t + notes.length * e, 'guitar', 0.5, true);
+  strum([55, 59, 62, 67, 71, 79], t + notes.length * e + 0.02, 'banjo', 0.55, true);
 }
