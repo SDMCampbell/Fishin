@@ -1,5 +1,5 @@
 {
-  "current_best": 24,
+  "current_best": 25,
   "versions": [
     {
       "version": 0,
@@ -299,6 +299,18 @@
       "featured": true,
       "note": "Enemies now pick their move a turn ahead (planEnemy); the plate shows 'Next: Tentacle Flurry 5x3 dmg', red and pulsing for big hits. Brace (in the Fight menu): 60% less damage from its next attack, +1 Nerve, and a counter punch (5 + power). First sim version made bracing a trap (15% win vs 30%) because the brace status expired at the end of your own turn; fixed. Now a player who braces against big hits wins 37.5% vs 30% at the same skill. UI tested: intent line on phone, Brace menu, COUNTER! for 9 against Kraken Jr., no errors.",
       "path": "versions/v24/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 25,
+      "cycle": 5,
+      "title": "Knuckles McPinch gets a glow-down",
+      "direction": "visual style: art pass 2",
+      "hypothesis": "Redrawing the flattest enemy (the crab boxer) with the cover's lumpy, asymmetric, painterly layering will make the Dusk Reeds roster look like one artist drew it, and his faces will read at phone size.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "A Designer subagent redrew crab.svg (23 KB, lint ok): swollen bruised eye and bloodshot good eye on short stalks, busted nose, underbite with a snaggle fang instead of the green vent mouth, dented band-aided shell with warts and a barnacle, taped purple gloves with claws poking out, a tarnished championship belt. Talk face swears through a mouthguard; hurt face spits it out. Checked next to the boot and catfish and in the Dusk Reeds scene on phone: reads clearly, no errors.",
+      "path": "versions/v25/index.html",
       "date": "2026-12-15"
     }
   ]

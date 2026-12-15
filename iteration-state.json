@@ -1,29 +1,29 @@
 {
- "project": "FISHIN'",
- "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
- "settings": {
-  "rounds_per_cycle": 6,
-  "cycles_per_run": 6,
-  "viewports": [
-   "phone landscape 844x390",
-   "desktop 1280x800",
-   "portrait 390x844 (rotate prompt only)"
+  "project": "FISHIN'",
+  "goal": "A mobile-first (landscape, tap-only) browser roguelike fishing game in HTML5/TypeScript, seen entirely first-person (only the player's arms). Lure mode: cast, then reel the catch in with a banjo call-and-response tap rhythm whose hit zone grows with upgrades and which gains instruments as run upgrades. Fight mode: Pokemon/Final Fantasy/Undertale-style turn-based combat with clear type strengths and weaknesses, fully animated first-person moves, and an always-available Talk option where gifting items can calm a fish (higher fish HP and worse gifts mean it keeps attacking). Enemies escalate from junk (boot, sponge, starfish) to swearing fish people (every swear bleeped in text and audio) to mutant fish. Between fights: rod upgrades, lures lasting X casts, stats and skills, weapons (fists, beer, brass knuckles, bat, hook sword, guns/explosives), allies (backup fish, net dancer, mermaid). Beer is health plus power with sloppier aim; cigs are energy for specials that cost a bit of health. Boat upgrades persist between runs, everything else resets, with a thematic reason. A full run is beatable in under an hour. Double Fine-style humor; art matches the grumpy anglerfish cover painting.",
+  "settings": {
+    "rounds_per_cycle": 6,
+    "cycles_per_run": 6,
+    "viewports": [
+      "phone landscape 844x390",
+      "desktop 1280x800",
+      "portrait 390x844 (rotate prompt only)"
+    ],
+    "min_directions_per_cycle": 2
+  },
+  "run_number": 1,
+  "run_start_version": 0,
+  "target_version": 36,
+  "last_completed_version": 25,
+  "strongest_version": 25,
+  "in_progress_round": null,
+  "next_round_brief": "v25 strongest. Protect: new crab. Weakness: hits land with a comic word and a number but nothing physical flies; no sparks, scales or teeth. Next: hit particles (sparks for blunt, droplets for sharp/slimy, embers for hot) and a crit flash, sized for phone.",
+  "last_cycle_review": "Cycle 4 (v19-v24): fight/boss/Earl/dock music (v19) filled the silence after the duel; mid-run save with Keep fishing (v20) and the settings sheet with tap-along timing calibration (v21) made the game livable on a phone; the sim learned about boat upgrades and the rebalance (v22) brought fresh runs to ~28% and a full boat to ~74%; profiling removed per-pick layout thrash from the duel (v23); and enemy intent plus Brace/counter (v24) added the first real read-the-enemy decision. Biggest difference: v24 intent+brace (fights became decisions, +7.5 pts win rate for players who use it) and v20 resume. Repetitive: overlay sheets again (settings joins shop/spots/events/tips). More ambitious next: an art pass on the weakest pieces via Designer subagents and real hit particles/juice. Directions tried: audio, structure, accessibility, balance, performance, core fight interaction. Foundation: v24.",
+  "unverified": [
+    "v19: Music mix and feel by ear (can't listen in the test environment)",
+    "v21: Calibration with real Bluetooth audio latency on a phone",
+    "v23: GPU raster cost on a real phone (headless Chromium composites in software)"
   ],
-  "min_directions_per_cycle": 2
- },
- "run_number": 1,
- "run_start_version": 0,
- "target_version": 36,
- "last_completed_version": 24,
- "strongest_version": 24,
- "in_progress_round": null,
- "next_round_brief": "v24 strongest. Cycle 4 review next. Protect: intent + brace, music, resume, settings. Weakness: the weakest art (crab, sponge, net dancer, splash, Bass Boat) looks flatter than the rest, and there are no hit sparks/particles. Next cycle: designer art pass 2 on the weakest pieces, then juice. Cycle 5 plan: Designer art pass 2 (crab, sponge, net dancer, splash, Bass Boat), hit particles and screen juice, haptics on hits/bites, enemy death animations, reward card polish, and a visual-style experiment.",
- "last_cycle_review": "Cycle 4 (v19-v24): fight/boss/Earl/dock music (v19) filled the silence after the duel; mid-run save with Keep fishing (v20) and the settings sheet with tap-along timing calibration (v21) made the game livable on a phone; the sim learned about boat upgrades and the rebalance (v22) brought fresh runs to ~28% and a full boat to ~74%; profiling removed per-pick layout thrash from the duel (v23); and enemy intent plus Brace/counter (v24) added the first real read-the-enemy decision. Biggest difference: v24 intent+brace (fights became decisions, +7.5 pts win rate for players who use it) and v20 resume. Repetitive: overlay sheets again (settings joins shop/spots/events/tips). More ambitious next: an art pass on the weakest pieces via Designer subagents and real hit particles/juice. Directions tried: audio, structure, accessibility, balance, performance, core fight interaction. Foundation: v24.",
- "unverified": [
-  "v19: Music mix and feel by ear (can't listen in the test environment)",
-  "v21: Calibration with real Bluetooth audio latency on a phone",
-  "v23: GPU raster cost on a real phone (headless Chromium composites in software)"
- ],
- "next_run_starting_brief": null,
- "updated": "2026-12-15T08:38:06+00:00"
+  "next_run_starting_brief": null,
+  "updated": "2026-12-15T08:47:18+00:00"
 }
