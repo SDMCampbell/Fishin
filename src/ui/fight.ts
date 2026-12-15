@@ -1,8 +1,8 @@
 // FIGHT MODE: first-person, turn-based. Plays back combat events with animations.
 import { sfx } from '../audio/sfx';
-import { ENEMIES, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
+import { ENEMIES, ItemId, MOVES, TYPE_INFO, WEAPONS } from '../game/data';
 import {
-  Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
+  drink, smoke, Enemy, Ev, hitChance, newEnemy, Player, playerAttack, playerTurnEnd, playerTurnStart,
   enemyTurn, reelBonus, typeMult, weaponMoves,
 } from '../game/combat';
 import { pick } from '../game/rng';
@@ -43,7 +43,10 @@ class FightUI {
     const pips = Array.from({ length: p.maxNerve }, (_, i) => `<i class="${i < p.nerve ? 'on' : ''}"></i>`).join('');
     this.hud.innerHTML = `
       <div class="row">${icon('guts')}<b>GUTS</b><div class="bar hp ${pct < 30 ? 'low' : ''}"><i style="width:${pct}%"></i></div><span>${p.hp}/${p.maxHp}</span></div>
+      <div class="row">${icon('beer')}<b>BUZZ</b><div class="bar buzz ${p.buzz >= 100 ? 'max' : ''}"><i style="width:${p.buzz}%"></i></div><span>${p.buzz >= 100 ? 'HAMMERED' : p.buzz >= 50 ? 'Tipsy' : ''}</span></div>
       <div class="row">${icon('cigs')}<b>NERVE</b><div class="pips">${pips}</div></div>`;
+    const lvl = Math.min(4, Math.floor(p.buzz / 25));
+    scene.stage.dataset.drunk = String(lvl);
   }
 
   renderPlate(e: Enemy): void {
@@ -60,37 +63,76 @@ class FightUI {
     this.narr.classList.remove('in'); void this.narr.offsetWidth; this.narr.classList.add('in');
   }
 
-  /** Show the move buttons and resolve with the chosen move id. */
-  chooseMove(p: Player, e: Enemy): Promise<string> {
+  /** Root menu -> submenus. Resolves with what the player decided to do. */
+  chooseAction(p: Player, e: Enemy): Promise<Action> {
     return new Promise(res => {
-      const moves = weaponMoves(p);
-      this.menu.innerHTML = `<div class="menu-title">${WEAPONS[p.weapon].name}</div>`;
-      const grid = el('div', 'moves', '');
-      for (const m of moves) {
-        const t = TYPE_INFO[m.type];
-        const mult = typeMult(m, e);
-        const afford = p.nerve >= m.nerve && (m.id !== 'flick' || p.items.cig > 0);
-        const eff = mult > 1 ? '<em class="eff good">Super effective</em>' : mult < 1 ? '<em class="eff bad">Weak</em>' : '';
-        const b = el('button', 'btn move', `
-          <span class="mname">${m.name}</span>
-          <span class="minfo"><span class="mtype" style="--c:${t.color}">${icon(t.icon)}${t.label}</span>
-          <span>${m.power}${m.hits ? '×' + m.hits : ''} dmg</span><span>${Math.round(hitChance(p, m) * 100)}%</span>
-          ${m.nerve ? `<span class="cost">${icon('cigs')}${m.nerve}</span>` : ''}</span>${eff}`) as unknown as HTMLButtonElement;
-        b.type = 'button';
-        b.disabled = !afford;
-        b.title = m.desc;
-        b.addEventListener('click', () => { sfx.tap(); this.menu.innerHTML = ''; res(m.id); });
-        grid.appendChild(b);
-      }
-      this.menu.appendChild(grid);
-      (grid.querySelector('button:not([disabled])') as HTMLButtonElement | null)?.focus();
+      const done = (a: Action) => { sfx.tap(); this.menu.innerHTML = ''; window.removeEventListener('keydown', esc); res(a); };
+      const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape' || ev.key === 'Backspace') root(); };
+      window.addEventListener('keydown', esc);
+      const button = (cls: string, html: string, onClick: () => void, disabled = false) => {
+        const b = el('button', `btn ${cls}`, html) as unknown as HTMLButtonElement;
+        b.type = 'button'; b.disabled = disabled;
+        b.addEventListener('click', onClick);
+        return b;
+      };
+      const focusFirst = () => (this.menu.querySelector('button:not([disabled])') as HTMLButtonElement | null)?.focus();
+      const root = () => {
+        this.menu.innerHTML = '';
+        const grid = el('div', 'root-menu', '');
+        grid.append(
+          button('big', `${icon('type-blunt')}Fight`, () => { sfx.tap(); fight(); }),
+          button('big teal', `${icon('beer')}Stash`, () => { sfx.tap(); stash(); }),
+        );
+        this.menu.appendChild(grid);
+        focusFirst();
+      };
+      const back = () => button('ghost back', '&larr; Back', () => { sfx.tap(); root(); });
+      const fight = () => {
+        this.menu.innerHTML = `<div class="menu-title">${WEAPONS[p.weapon].name}</div>`;
+        const grid = el('div', 'moves', '');
+        for (const m of weaponMoves(p)) {
+          const t = TYPE_INFO[m.type];
+          const mult = typeMult(m, e);
+          const afford = p.nerve >= m.nerve && (m.id !== 'flick' || p.items.cig > 0);
+          const eff = mult > 1 ? '<em class="eff good">Super effective</em>' : mult < 1 ? '<em class="eff bad">Weak</em>' : '';
+          const b = button('move', `
+            <span class="mname">${m.name}</span>
+            <span class="minfo"><span class="mtype" style="--c:${t.color}">${icon(t.icon)}${t.label}</span>
+            <span>${m.power}${m.hits ? '\u00d7' + m.hits : ''} dmg</span><span>${Math.round(hitChance(p, m) * 100)}%</span>
+            ${m.nerve ? `<span class="cost">${icon('cigs')}${m.nerve}</span>` : ''}</span>${eff}`, () => done({ kind: 'move', id: m.id }), !afford);
+          b.title = m.desc;
+          grid.appendChild(b);
+        }
+        grid.appendChild(back());
+        this.menu.appendChild(grid);
+        focusFirst();
+      };
+      const stash = () => {
+        this.menu.innerHTML = `<div class="menu-title">Booze &amp; smokes</div>`;
+        const grid = el('div', 'moves', '');
+        grid.append(
+          button('move', `<span class="mname">${icon('beer')} Crack a cold one <b class="count">\u00d7${p.items.beer}</b></span><span class="minfo">+10 Guts, +25 Buzz (more power, worse aim)</span>`, () => done({ kind: 'drink' }), p.items.beer <= 0),
+          button('move', `<span class="mname">${icon('cigs')} Smoke break <b class="count">\u00d7${p.items.cig}</b></span><span class="minfo">+2 Nerve for specials, costs 2 Guts</span>`, () => done({ kind: 'smoke' }), p.items.cig <= 0 || p.nerve >= p.maxNerve),
+          back(),
+        );
+        this.menu.appendChild(grid);
+        focusFirst();
+      };
+      root();
       if (debug.automove) {
-        const best = moves.filter(m => p.nerve >= m.nerve).sort((a, b) => typeMult(b, e) * b.power - typeMult(a, e) * a.power)[0];
-        window.setTimeout(() => { this.menu.innerHTML = ''; res(best.id); }, 250);
+        window.setTimeout(() => {
+          if (p.hp < p.maxHp * 0.4 && p.items.beer > 0) return done({ kind: 'drink' });
+          const moves = weaponMoves(p).filter(m => p.nerve >= m.nerve);
+          if (p.nerve === 0 && p.items.cig > 0 && Math.random() < 0.3) return done({ kind: 'smoke' });
+          const best = moves.sort((a, b) => typeMult(b, e) * b.power - typeMult(a, e) * a.power)[0];
+          done({ kind: 'move', id: best.id });
+        }, 250);
       }
     });
   }
 }
+
+export type Action = { kind: 'move'; id: string } | { kind: 'drink' } | { kind: 'smoke' } | { kind: 'talk'; gift: ItemId | null };
 
 const ui = new FightUI();
 
@@ -117,8 +159,8 @@ export async function runFight(p: Player, key: string, reel: ReelResult): Promis
       if (p.hp <= 0) { result = 'lose'; break; }
       if (!start.skip) {
         ui.narrate(`What will you do?`);
-        const id = await ui.chooseMove(p, e);
-        const evs = playerAttack(p, e, id);
+        const a = await ui.chooseAction(p, e);
+        const evs = a.kind === 'move' ? playerAttack(p, e, a.id) : a.kind === 'drink' ? drink(p) : a.kind === 'smoke' ? smoke(p) : [];
         for (const ev of evs) await play(ev, p, e);
       }
       playerTurnEnd(p);
@@ -251,7 +293,49 @@ async function play(ev: Ev, p: Player, e: Enemy): Promise<void> {
       scene.shake('big'); sfx.bad();
       ui.narrate(`${def.name} is sweating like crazy. Now he's <b>Slimy</b>!`);
       ui.renderPlate(e); await wait(1200); break;
+    case 'drink': {
+      ui.narrate(`You crack a cold one.`);
+      const arm = scene.leftArm('beer', 'drink', 1500);
+      await wait(500); sfx.gulp(); await wait(700);
+      scene.flash('rgba(255,217,138,.45)', 400);
+      if (ev.heal) scene.pop(`+${ev.heal} GUTS`, sr.width * 0.45, sr.height * 0.55, 'heal');
+      scene.pop(`+${ev.buzz} BUZZ`, sr.width * 0.58, sr.height * 0.45, 'small perfect');
+      ui.renderHud(p);
+      await arm;
+      ui.narrate(p.buzz >= 100 ? `You are <b>hammered</b>. Huge swings, terrible aim, and you might trip over your own boat.` : p.buzz >= 50 ? `Feeling <b>loose</b>. Hitting harder, aiming worse.` : `Refreshing. <b>Buzz</b> adds power but hurts your aim.`);
+      await wait(900);
+      break;
+    }
+    case 'smoke': {
+      ui.narrate(`Smoke break.`);
+      const arm = scene.leftArm('cig', 'smoke', 1600);
+      await wait(300); sfx.lighter(); await wait(500);
+      smokePuffs();
+      await wait(500);
+      scene.pop(`+${ev.nerve} NERVE`, sr.width * 0.5, sr.height * 0.45, 'small perfect');
+      if (ev.cost) { scene.pop(`-${ev.cost} GUTS`, sr.width * 0.42, sr.height * 0.6, 'small bad'); sfx.cough(); }
+      ui.renderHud(p);
+      await arm;
+      await wait(400);
+      break;
+    }
+    case 'stumble':
+      ui.narrate(`You're so hammered you trip over the tackle box. Turn lost.`);
+      scene.shake('big'); sfx.bad(); scene.armAnim('recoil', 420);
+      await wait(1200); break;
     default: break;
+  }
+}
+
+function smokePuffs(): void {
+  const sr = scene.stage.getBoundingClientRect();
+  for (let i = 0; i < 7; i++) {
+    const puff = el('div', 'puff', '');
+    puff.style.left = `${sr.width * (0.42 + Math.random() * 0.16)}px`;
+    puff.style.top = `${sr.height * 0.85}px`;
+    puff.style.animationDelay = `${i * 110}ms`;
+    scene.screenFx.appendChild(puff);
+    window.setTimeout(() => puff.remove(), 2600);
   }
 }
 

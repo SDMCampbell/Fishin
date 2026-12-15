@@ -14,12 +14,12 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 2,
-  "strongest_version": 2,
+  "last_completed_version": 3,
+  "strongest_version": 3,
   "in_progress_round": null,
-  "next_round_brief": "v2 strongest. Protect: the PoV punch/lunge feedback and the readable type badges on move buttons. Weakness: beer and cigs aren't usable yet and nerve never refills, so Haymaker is used once and gone; the HUD has no Buzz. Next: a root combat menu with Booze & Smokes (beer = guts + buzz with sloppy aim and screen wobble, cig = nerve for a little guts) using the mirrored left arm.",
+  "next_round_brief": "v3 strongest. Protect: the beer/cig tradeoffs and drunk-vision feedback. Weakness: no way to avoid a fight; every catch must be beaten. Next: an always-available Talk option where you can gift beer, cigs, worms or clams; odds depend on the fish's HP and whether it likes the gift, shown as plain-language odds.",
   "last_cycle_review": null,
   "unverified": [],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T07:12:49+00:00"
+  "updated": "2026-12-15T07:16:14+00:00"
 }

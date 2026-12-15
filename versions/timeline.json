@@ -1,5 +1,5 @@
 {
-  "current_best": 2,
+  "current_best": 3,
   "versions": [
     {
       "version": 0,
@@ -35,6 +35,18 @@
       "featured": true,
       "note": "Turn-based combat arrives: your fist jabs into the screen, the catch lunges at the camera, talks back in speech bubbles, and type badges (Blunt beats Crunchy, Sharp beats Squishy, Hot beats Slimy) show what works. A good reel softens the fish up; a sloppy one gives it the first swing.",
       "path": "versions/v2/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 3,
+      "cycle": 1,
+      "title": "Beer, cigs and drunk vision",
+      "direction": "core-interaction",
+      "hypothesis": "Players can drink for health and power or smoke for special-move Nerve, and can see their aim getting worse as the screen sways and doubles.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A Fight / Stash menu arrives. Beer heals and adds Buzz: more power, worse aim, and the whole lake starts swaying with double vision. At full Buzz you might trip over your own boat. Cigs refill Nerve for specials but cost a little Guts. Your left arm finally shows up to hold them.",
+      "path": "versions/v3/index.html",
       "date": "2026-12-15"
     }
   ]

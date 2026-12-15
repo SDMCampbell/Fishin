@@ -31,15 +31,29 @@ const scenarios = {
   async fight(page, shot) {
     await sleep(400);
     await page.keyboard.press('Enter');
-    await page.waitForSelector('.btn.move', { timeout: 40000 });
+    await page.waitForSelector('.fight .menu button', { timeout: 40000 });
     await sleep(300); await shot('fight-menu');
     let shots = 0;
     for (let i = 0; i < 40; i++) {
-      const state = await page.evaluate(() => document.querySelector('.blackout') ? 'lose' : document.querySelector('.btn.move:not([disabled])') ? 'menu' : document.querySelector('.lane, .prompt') ? 'next' : 'busy');
+      const state = await page.evaluate(() => document.querySelector('.blackout') ? 'lose' : document.querySelector('.fight .menu button:not([disabled])') ? 'menu' : document.querySelector('.lane, .prompt') ? 'next' : 'busy');
       if (state === 'lose' || state === 'next') { await shot('after-fight'); return; }
       if (state === 'menu') { await page.keyboard.press('Enter'); await sleep(450); if (shots++ < 1) await shot('attack'); }
       else { await sleep(300); if (shots === 1 && await page.$('.bubble')) { await shot('enemy-turn'); shots++; } }
     }
+  },
+  async stash(page, shot) {
+    await sleep(400);
+    await page.keyboard.press('Enter');
+    for (let i = 0; i < 3; i++) {
+      await page.waitForSelector('.root-menu button', { timeout: 40000 });
+      await sleep(200);
+      await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+      await sleep(150); if (i === 0) await shot('stash-menu');
+      await page.keyboard.press('Enter');
+      await sleep(900); if (i === 0) await shot('drinking');
+    }
+    await page.waitForSelector('.root-menu button', { timeout: 40000 });
+    await sleep(300); await shot('drunk');
   },
   async run(page, shot) {
     // generic: let the game's own test driver play; it calls window.__fishin.snap(name) for screenshots
