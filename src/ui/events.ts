@@ -10,6 +10,7 @@ import { bleepHtml } from './speech';
 export function playEvent(run: Run, ev: LakeEvent): Promise<void> {
   return new Promise(res => {
     const box = el('div', 'event', `<div class="ev-card"><div class="ev-art"></div><div class="ev-body"><small>On the lake</small><h2>${ev.title}</h2><p>${bleepHtml(ev.text)}</p><div class="ev-choices"></div></div></div>`);
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Something happens on the lake');
     box.querySelector('.ev-art')!.appendChild(artEl(`icons/${ev.icon}`, '', true));
     const ch = box.querySelector('.ev-choices')!;
     sfx.ding();

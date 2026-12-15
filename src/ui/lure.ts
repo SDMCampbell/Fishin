@@ -184,6 +184,7 @@ async function duel(opts: LureOpts, shadow: HTMLDivElement, tx: number, ty: numb
   // DOM
   const lane = el('div', 'lane', '');
   const tag = el('div', 'tag', 'Count in');
+  tag.setAttribute('aria-live', 'assertive');
   const zone = el('div', 'zone', '');
   lane.append(tag, zone);
   const hud = el('div', 'reel-hud', `<span>REEL</span><div class="meter prog"><i></i></div><span>TENSION</span><div class="meter tension"><i></i></div>`);

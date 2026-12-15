@@ -19,6 +19,7 @@ export async function tip(id: string, title: string, html: string): Promise<void
   if (!enabled() || tipsSeen(id)) return;
   store([...load(), id]);
   const box = el('div', 'tip', `<div class="tip-card"><div class="tip-icon">${icon('radio')}</div><div><small>Marge on the CB</small><h3>${title}</h3><p>${html}</p><div class="tip-foot"><button type="button" class="btn small">Got it</button><button type="button" class="btn ghost small skip">Skip all tips</button></div></div></div>`);
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Tip from Marge');
   scene.ui.appendChild(box);
   sfx.ding();
   await new Promise<void>(res => {

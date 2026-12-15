@@ -37,6 +37,7 @@ export function openSettings(stage: HTMLElement): void {
     </div>`);
   stage.appendChild(box);
   open = box;
+  window.addEventListener('keydown', onKey);
   const offEl = box.querySelector('[data-offset]') as HTMLElement;
   const paintOff = () => { offEl.textContent = `${settings.offsetMs > 0 ? '+' : ''}${Math.round(settings.offsetMs)} ms`; };
   paintOff();
@@ -60,7 +61,8 @@ export function openSettings(stage: HTMLElement): void {
   (box.querySelector('input') as HTMLInputElement).focus();
 }
 
-function close(): void { open?.remove(); open = null; }
+function close(): void { open?.remove(); open = null; window.removeEventListener('keydown', onKey); }
+function onKey(e: KeyboardEvent): void { if (e.key === 'Escape') { e.preventDefault(); close(); } }
 
 /** Plays 12 plucks at 100 bpm; the median gap between beat and tap becomes the offset. */
 function calibrate(box: HTMLElement, done: () => void): void {

@@ -14,6 +14,7 @@ const BONUS: Record<string, string> = { clams: '+8 clams floating here', lure: '
 export function chooseSpot(run: Run, spots: Spot[]): Promise<Spot> {
   return new Promise(res => {
     const box = el('div', 'spots', `<h2>Where to?</h2><div class="spot-row"></div>`);
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose where to fish');
     const row = box.querySelector('.spot-row')!;
     for (const s of spots) {
       const b = el('button', `spot ${s.kind}`, '') as unknown as HTMLButtonElement;
@@ -38,6 +39,7 @@ export function chooseSpot(run: Run, spots: Spot[]): Promise<Spot> {
 export function openShop(run: Run): Promise<void> {
   return new Promise(res => {
     const box = el('div', 'spots shop', '');
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Bait shop');
     const render = () => {
       box.innerHTML = `<h2>Bait Shop Dock</h2><p class="hint">${icon('clam')} ${run.player.clams} clams &middot; Guts ${run.player.hp}/${run.player.maxHp} &middot; ${run.player.items.beer} beers &middot; ${run.player.items.cig} cigs${run.lure ? ` &middot; ${LURES[run.lure.id].name}` : ''}</p><div class="spot-row"></div><button class="btn teal" data-leave type="button">Back on the water</button>`;
       const row = box.querySelector('.spot-row')!;

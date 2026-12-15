@@ -14,7 +14,8 @@ const RANK: Record<string, number> = { common: 0, rare: 1, epic: 2 };
 
 export async function chooseReward(run: Run, n = 3): Promise<Reward> {
   const cards = rollRewards(run, n);
-  const box = el('div', 'rewards', `<h2>Pick one</h2><div class="cards"></div><p class="hint">${icon('clam')} ${run.player.clams} clams &middot; Guts ${run.player.hp}/${run.player.maxHp}</p>`);
+  const box = el('div', 'rewards', `<h2>Pick one</h2><div class="cards"></div><p class="hint">${icon('clam')} ${run.player.clams} clams &middot;
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Pick a reward'); Guts ${run.player.hp}/${run.player.maxHp}</p>`);
   const row = box.querySelector('.cards')!;
   scene.ui.appendChild(box);
   sfx.ding();

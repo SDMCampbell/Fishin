@@ -1,5 +1,5 @@
 {
-  "current_best": 31,
+  "current_best": 32,
   "versions": [
     {
       "version": 0,
@@ -383,6 +383,18 @@
       "featured": false,
       "note": "Poster bob + pulsing lure glow placed on the cover's light bulb, logo letters drop in with a stagger (screen readers get one aria-label), a 3-note banjo pickup and strum on Cast off / Keep fishing. All off under Less shaking. Phone and desktop screenshots checked, no errors.",
       "path": "versions/v31/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 32,
+      "cycle": 6,
+      "title": "Accessibility pass",
+      "direction": "accessibility",
+      "hypothesis": "Auditing every screen for unnamed controls, small tap targets and keyboard reach, and labelling the overlays, will make the game usable with a keyboard and readable by a screen reader where it can be (everything except the rhythm itself).",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Audit script over title, settings, spots, fight menus and talk: every control has a name and is at least 40 px; tab order runs menu then corner buttons. Added role=dialog + labels to rewards, events, tips, shack, spots and the bait shop; the duel's 'Their lick / Your turn' tag is announced; Escape closes settings. Auto playtest passes.",
+      "path": "versions/v32/index.html",
       "date": "2026-12-15"
     }
   ]

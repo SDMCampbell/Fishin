@@ -34,6 +34,7 @@ export function applyBoat(save: Save): void {
 export function showShack(save: Save, opening: string | null = null): Promise<void> {
   return new Promise(res => {
     const box = el('div', 'shack', '');
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', "Marge's Bait and Tackle");
     scene.ui.appendChild(box);
     const render = (line: string) => {
       box.innerHTML = `

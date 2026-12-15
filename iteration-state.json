@@ -14,17 +14,18 @@
   "run_number": 1,
   "run_start_version": 0,
   "target_version": 36,
-  "last_completed_version": 31,
-  "strongest_version": 31,
+  "last_completed_version": 32,
+  "strongest_version": 32,
   "in_progress_round": null,
-  "next_round_brief": "v31 strongest. Next: accessibility pass (keyboard focus order through every overlay, aria labels on icon-only buttons, contrast of small text, tap targets >= 44 px).",
+  "next_round_brief": "v32 strongest. Next: play a whole run at real speed (no fast mode) at phone size with sloppy-but-decent autoplay and automove, measure the actual run length against the one-hour goal, and fix anything that drags or breaks.",
   "last_cycle_review": "Cycle 5 (v25-v30): a Designer redrew the crab (v25); hits throw type-coded particles (v26); loot cards deal face down and flip rarest-last (v27); losing became a knockout with Marge's voice in the dark (v28); beating Earl got fireworks and a banjo tag, and Marge's shack a trophy strip (v29); haptics everywhere (v30). Biggest difference: v26 particles (every hit now reads physically and teaches types) and v28 knockout (dying is funny now). Repetitive: lots of small juice rounds; the art pass only covered one asset. More ambitious next: real-speed end-to-end verification, accessibility, and polish of first impressions (title screen). Directions tried: visual style (art), juice, narrative beats, meta display, haptics. Foundation: v30.",
   "unverified": [
     "v19: Music mix and feel by ear (can't listen in the test environment)",
     "v21: Calibration with real Bluetooth audio latency on a phone",
     "v23: GPU raster cost on a real phone (headless Chromium composites in software)",
-    "v30: How the patterns feel on a real Android phone (iOS Safari ignores vibrate)"
+    "v30: How the patterns feel on a real Android phone (iOS Safari ignores vibrate)",
+    "v32: Real screen reader run (VoiceOver/TalkBack)"
   ],
   "next_run_starting_brief": null,
-  "updated": "2026-12-15T09:01:01+00:00"
+  "updated": "2026-12-15T09:05:37+00:00"
 }
