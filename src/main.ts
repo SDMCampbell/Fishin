@@ -1,3 +1,4 @@
+import { startAmbient } from './ui/ambient';
 import './styles.css';
 import { knockout, victory } from './ui/ko';
 import { initSettings } from './ui/settingsPanel';
@@ -154,6 +155,7 @@ function runLabel(r: Run): string {
 async function main(): Promise<void> {
   const app = document.getElementById('app')!;
   scene.mount(app);
+  startAmbient();
   mountCorner(scene.stage);
   initSettings();
   const save = loadSave();

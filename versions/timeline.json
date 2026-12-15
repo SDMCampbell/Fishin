@@ -1,5 +1,5 @@
 {
-  "current_best": 40,
+  "current_best": 41,
   "versions": [
     {
       "version": 0,
@@ -491,6 +491,18 @@
       "featured": false,
       "note": "Tried a flipped reflection, contact shadow, ripple rings and a lapping-water band, but the boat bow hides that whole strip, so they were cut, since they added DOM cost for no visible gain. Kept: a mask that fades the bottom 18% so water shows through, a per-zone drop-shadow rim light from the sun side, and a squash/stretch churn on the foam. Fight playtest is clean on phone and desktop; the desktop shot shows the sock's base tinted by water and lit on the right.",
       "path": "versions/v40/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 41,
+      "cycle": 7,
+      "title": "The lake is never still",
+      "direction": "ambient life",
+      "hypothesis": "Small unscripted life (sunbeam motes, dusk fireflies, toxic spores, fish plips and jumpers, a dragonfly that hovers by) will make the world feel alive between player actions instead of a frozen backdrop.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "New src/ui/ambient.ts: 14 motes per zone (they hang in the sun column at gold, blink as fireflies at dusk, drift as spores in the toxic zone); plip rings on the water every 2-5 s, sized by perspective and kept clear of the enemy, with 30% of them a small fish arc; a WAAPI dragonfly every 9-17 s that pauses mid-air (not in the toxic zone). Everything is skipped under reduce-motion or a hidden tab. A first pass was too small to see, so I enlarged it. Screenshots show the dragonfly, rings and fireflies; reel test is clean.",
+      "path": "versions/v41/index.html",
       "date": "2026-12-15"
     }
   ]
