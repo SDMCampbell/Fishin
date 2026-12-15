@@ -61,9 +61,7 @@ class Scene {
           </div>
           <div class="layer boat"></div>
         </div>
-        <div class="grade"></div>
         <div class="vignette"></div>
-        <div class="grain"></div>
         <svg class="line-layer" aria-hidden="true"><path class="fishing-line" d=""/></svg>
         <div class="arm arm-l hidden"></div>
         <div class="arm arm-r hidden"></div>

@@ -49,7 +49,7 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 .zone-toxic .sun-glint { background: radial-gradient(ellipse 260px 24px at 520px 200px, rgba(183, 227, 106, .35), transparent 70%); }
 @keyframes glint { from { opacity: .7; } to { opacity: 1; } }
 .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 85% at 50% 45%, transparent 55%, rgba(44, 34, 43, .55)); }
-.zone-toxic .vignette { background: radial-gradient(ellipse 70% 80% at 50% 45%, transparent 45%, rgba(10, 25, 15, .7)); }
+.zone-toxic .vignette { --vig: radial-gradient(ellipse 70% 80% at 50% 45%, transparent 45%, rgba(10, 25, 15, .7)); }
 
 /* --- enemy ---------------------------------------------------------- */
 .enemy-slot { position: absolute; left: 0; top: 0; width: 1040px; height: 450px; pointer-events: none; }
@@ -424,7 +424,7 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 #stage::before { top: 0; } #stage::after { bottom: 0; }
 #stage.cinema::before, #stage.cinema::after { height: 12%; }
 #stage.earl-dark #world .sky, #stage.earl-dark #world .shore { filter: brightness(.45) saturate(.8); }
-#stage.earl-dark .vignette { background: radial-gradient(ellipse 60% 70% at 50% 45%, transparent 35%, rgba(5, 10, 8, .85)); }
+#stage.earl-dark .vignette { --vig: radial-gradient(ellipse 60% 70% at 50% 45%, transparent 35%, rgba(5, 10, 8, .85)); }
 .enemy.rise { animation: rise 2.2s cubic-bezier(.3, .1, .3, 1) both; }
 @keyframes rise { 0% { transform: translateY(220px) scale(.9); filter: brightness(.1); } 40% { transform: translateY(120px); filter: brightness(.2); } 100% { transform: none; filter: none; } }
 .enemy.enemy-earl::before { content: ''; position: absolute; left: -10%; top: -20%; width: 70%; height: 70%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 217, 138, .55), transparent 65%); mix-blend-mode: screen; animation: glint 1.4s ease-in-out infinite alternate; pointer-events: none; }
@@ -626,22 +626,20 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 #stage.gl .water .art svg > path:nth-of-type(1), #stage.gl .water .art svg > path:nth-of-type(2), #stage.gl .water .art svg > path:nth-of-type(3) { display: none; }
 #stage.gl .sun-glint { display: none; }
 /* --- v38 atmosphere: haze, sunlight, grading, grain ------------------------ */
-.layer.haze { background: linear-gradient(to bottom, transparent 96px, var(--haze, rgba(255, 230, 180, .0)) 150px, var(--haze, rgba(255, 230, 180, .35)) 186px, transparent 200px); }
-.zone-gold { --haze: rgba(255, 228, 176, .42); --sun-x: 685px; --sun-y: 135px; --bloom: rgba(255, 214, 140, .55); --ray: rgba(255, 236, 190, .16); }
-.zone-dusk { --haze: rgba(206, 160, 214, .38); --sun-x: 771px; --sun-y: 58px; --bloom: rgba(230, 190, 240, .32); --ray: rgba(235, 210, 255, .07); }
-.zone-toxic { --haze: rgba(190, 230, 120, .3); --sun-x: 289px; --sun-y: 69px; --bloom: rgba(190, 240, 110, .3); --ray: rgba(200, 255, 140, .08); }
-.layer.sunlight { mix-blend-mode: screen; overflow: hidden; }
+.layer.haze { top: 150px; bottom: auto; height: 56px; background: linear-gradient(to bottom, transparent, var(--haze, rgba(255, 230, 180, .35)) 62%, var(--haze, rgba(255, 230, 180, .35)) 72%, transparent); }
+.zone-gold { --haze: rgba(255, 228, 176, .24); --sun-x: 685px; --sun-y: 135px; --bloom: rgba(255, 214, 140, .55); --ray: rgba(255, 236, 190, .16); }
+.zone-dusk { --haze: rgba(206, 160, 214, .2); --sun-x: 771px; --sun-y: 58px; --bloom: rgba(230, 190, 240, .32); --ray: rgba(235, 210, 255, .07); }
+.zone-toxic { --haze: rgba(190, 230, 120, .18); --sun-x: 289px; --sun-y: 69px; --bloom: rgba(190, 240, 110, .3); --ray: rgba(200, 255, 140, .08); }
+.layer.sunlight { overflow: hidden; }
 .sunlight i { position: absolute; left: var(--sun-x); top: var(--sun-y); border-radius: 50%; pointer-events: none; }
 .sunlight .bloom { width: 560px; height: 380px; margin: -190px 0 0 -280px; background: radial-gradient(closest-side, var(--bloom), transparent); animation: bloompulse 6s ease-in-out infinite alternate; }
-.sunlight .rays { width: 1400px; height: 1400px; margin: -700px 0 0 -700px; background: repeating-conic-gradient(from 0deg, var(--ray) 0deg 4deg, transparent 4deg 13deg, var(--ray) 13deg 15deg, transparent 15deg 27deg); -webkit-mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 75%); mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 75%); animation: raysturn 90s linear infinite; }
+.sunlight .rays { width: 1000px; height: 1000px; margin: -500px 0 0 -500px; background: repeating-conic-gradient(from 0deg, var(--ray) 0deg 4deg, transparent 4deg 13deg, var(--ray) 13deg 15deg, transparent 15deg 27deg); -webkit-mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 75%); mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .5) 35%, transparent 75%); }
 @keyframes bloompulse { from { opacity: .75; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
 @keyframes raysturn { to { transform: rotate(360deg); } }
 /* one light for the whole frame: warm from above, cool shadow below */
-.grade { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: linear-gradient(to bottom, rgba(255, 214, 150, .55), rgba(255, 214, 150, .1) 45%, rgba(40, 60, 90, .35) 100%); }
-.zone-dusk .grade { background: linear-gradient(to bottom, rgba(210, 150, 230, .45), rgba(120, 90, 160, .1) 45%, rgba(20, 20, 50, .5)); }
-.zone-toxic .grade { background: linear-gradient(to bottom, rgba(180, 240, 110, .35), rgba(90, 140, 60, .1) 45%, rgba(10, 30, 20, .55)); }
-.vignette { background: radial-gradient(ellipse 80% 90% at 50% 42%, transparent 50%, rgba(60, 30, 45, .28) 75%, rgba(30, 18, 28, .62)); }
-.grain { position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.5%20%200%200%200%200%20.45%20%200%200%200%200%20.4%20%200%200%200%20.9%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E"); background-size: 220px 220px; }
+.zone-dusk .zone-toxic .vignette { --vig: radial-gradient(ellipse 80% 90% at 50% 42%, transparent 50%, rgba(60, 30, 45, .28) 75%, rgba(30, 18, 28, .62)); --grade: linear-gradient(to bottom, rgba(255, 214, 150, .14), transparent 40%, transparent 60%, rgba(30, 45, 80, .2)); background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.5%20%200%200%200%200%20.45%20%200%200%200%200%20.4%20%200%200%200%20.13%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27220%27%20height%3D%27220%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E") 0 0 / 220px 220px, var(--vig), var(--grade); }
+.zone-dusk .vignette { --grade: linear-gradient(to bottom, rgba(200, 140, 230, .14), transparent 40%, transparent 60%, rgba(20, 20, 50, .3)); }
+.zone-toxic .vignette { --grade: linear-gradient(to bottom, rgba(180, 240, 110, .1), transparent 40%, transparent 60%, rgba(10, 30, 20, .32)); }
 #stage.reduce-motion .sunlight i { animation: none; }
 /* --- v39 camera: the world rolls and heaves around the boat --------------- */
 .cam { position: absolute; left: 0; top: 0; width: 1040px; height: 450px; transform-origin: 520px 250px; will-change: transform; }
@@ -655,7 +653,6 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 @keyframes churn { from { scale: 1 1; translate: 0 0; } to { scale: 1.05 .92; translate: 0 3px; } }
 #stage.reduce-motion .enemy-splash { animation: none; }
 /* --- v41 ambient life ------------------------------------------------------ */
-.motes { mix-blend-mode: screen; }
 .motes i { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: radial-gradient(circle, var(--mote, #fff3c8) 30%, transparent 70%); box-shadow: 0 0 10px 4px var(--mote-glow, rgba(255, 230, 160, .55)); animation-name: motedrift, motetw; animation-timing-function: ease-in-out, ease-in-out; animation-iteration-count: infinite, infinite; animation-direction: alternate, alternate; }
 .zone-dusk .motes i { --mote: #e9ff8a; --mote-glow: rgba(210, 255, 90, .7); }
 .zone-toxic .motes i { --mote: #b8ff6a; --mote-glow: rgba(150, 255, 80, .55); width: 7px; height: 7px; }

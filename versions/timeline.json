@@ -1,5 +1,5 @@
 {
-  "current_best": 41,
+  "current_best": 42,
   "versions": [
     {
       "version": 0,
@@ -503,6 +503,18 @@
       "featured": false,
       "note": "New src/ui/ambient.ts: 14 motes per zone (they hang in the sun column at gold, blink as fireflies at dusk, drift as spores in the toxic zone); plip rings on the water every 2-5 s, sized by perspective and kept clear of the enemy, with 30% of them a small fish arc; a WAAPI dragonfly every 9-17 s that pauses mid-air (not in the toxic zone). Everything is skipped under reduce-motion or a hidden tab. A first pass was too small to see, so I enlarged it. Screenshots show the dragonfly, rings and fireflies; reel test is clean.",
       "path": "versions/v41/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 42,
+      "cycle": 7,
+      "title": "Cycle 7 review: one light, half the overdraw",
+      "direction": "review + performance",
+      "hypothesis": "Running the cycle-7 world changes side by side with v36, plus a 4x-throttled frame check, will show what to keep and whether the new atmosphere costs too much on phones.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Before/after vs v36: the water has depth and the frame has a light source. Fixed the haze washing out the shore cabins by narrowing it to a band at the horizon. Perf: v38's stack of full-screen layers dropped 4x-throttled frames from 16.7 to 33 ms. I merged grade+vignette+grain into one normal-blend layer, removed the blend modes, shrank the haze box and froze the ray rotation (the main cost), and frames are back to 16.7 ms median (GL 16.7/50 p95). Dusk water horizon toned down, and each zone's glitter column now sits under its sun or moon.",
+      "path": "versions/v42/index.html",
       "date": "2026-12-15"
     }
   ]

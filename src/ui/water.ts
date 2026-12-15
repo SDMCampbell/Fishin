@@ -10,8 +10,8 @@ const hex = (h: string): RGB => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 1
 type Palette = { haze: string; near: string; mid: string; deep: string; light: string; ink: string; shore: string; sun: string; sunX: number; sunAmt: number };
 const PALETTES: Record<Zone, Palette> = {
   gold: { haze: '#cfe6d2', near: '#7fb5ae', mid: '#468187', deep: '#2b4955', light: '#e9f6e4', ink: '#24313d', shore: '#3a4f4c', sun: '#ffe6a6', sunX: 0.67, sunAmt: 1 },
-  dusk: { haze: '#c7a6d6', near: '#7c7fa8', mid: '#4b5b82', deep: '#262c4a', light: '#f1d0e6', ink: '#1c1a2c', shore: '#2c2a40', sun: '#f6b8c8', sunX: 0.4, sunAmt: 0.55 },
-  toxic: { haze: '#dfe6b0', near: '#6f9a56', mid: '#3d6b45', deep: '#1d3328', light: '#d9f59a', ink: '#14201a', shore: '#22302a', sun: '#b7e36a', sunX: 0.5, sunAmt: 0.8 },
+  dusk: { haze: '#9c88b8', near: '#7c7fa8', mid: '#4b5b82', deep: '#262c4a', light: '#f1d0e6', ink: '#1c1a2c', shore: '#2c2a40', sun: '#f3e2c8', sunX: 0.74, sunAmt: 0.5 },
+  toxic: { haze: '#dfe6b0', near: '#6f9a56', mid: '#3d6b45', deep: '#1d3328', light: '#d9f59a', ink: '#14201a', shore: '#22302a', sun: '#b7e36a', sunX: 0.28, sunAmt: 0.75 },
 };
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
