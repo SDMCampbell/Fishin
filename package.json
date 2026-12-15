@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "snapshot": "node tools/snapshot.mjs",
     "site": "node tools/site.mjs",
-    "sim": "esbuild tools/sim.ts --bundle --platform=node --outfile=/tmp/fishin-sim.cjs --log-level=warning && node /tmp/fishin-sim.cjs"
+    "sim": "esbuild tools/sim.ts --bundle --platform=node --outfile=/tmp/fishin-sim.cjs --log-level=warning && node /tmp/fishin-sim.cjs",
+    "art:opt": "svgo --config tools/svgo.config.cjs -r -f src/art -q && node tools/check-svg.cjs src/art/*/*.svg"
   },
   "devDependencies": {
     "@fontsource/fredoka": "^5.1.0",

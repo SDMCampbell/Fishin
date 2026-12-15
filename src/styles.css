@@ -1,6 +1,7 @@
-@import '@fontsource/luckiest-guy/latin-400.css';
-@import '@fontsource/fredoka/latin-500.css';
-@import '@fontsource/fredoka/latin-700.css';
+/* WOFF2 only (every browser that runs this game supports it); halves the inlined font weight */
+@font-face { font-family: 'Luckiest Guy'; font-style: normal; font-display: swap; font-weight: 400; src: url('../node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-style: normal; font-display: swap; font-weight: 500; src: url('../node_modules/@fontsource/fredoka/files/fredoka-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-style: normal; font-display: swap; font-weight: 700; src: url('../node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2') format('woff2'); }
 
 :root {
   --ink: #2c222b;
@@ -614,7 +615,7 @@ body { font-family: var(--body); color: var(--cream); user-select: none; -webkit
 /* title polish */
 .title .poster { position: relative; animation: posterIn .8s cubic-bezier(.3, 1.4, .5, 1), posterBob 5s ease-in-out .8s infinite; }
 @keyframes posterBob { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-6px); } }
-.title .lure-glow { position: absolute; left: 11.5%; top: 35%; width: 16%; aspect-ratio: 1; margin: -8% 0 0 -8%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 250, 200, .95) 0 12%, rgba(255, 217, 138, .55) 30%, transparent 70%); mix-blend-mode: screen; animation: lureglow 2.2s ease-in-out infinite; pointer-events: none; }
+.title .lure-glow { position: absolute; left: 19.3%; top: 33.6%; width: 16%; aspect-ratio: 1; margin: -8% 0 0 -8%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 250, 200, .95) 0 12%, rgba(255, 217, 138, .55) 30%, transparent 70%); mix-blend-mode: screen; animation: lureglow 2.2s ease-in-out infinite; pointer-events: none; }
 @keyframes lureglow { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
 .logo b { display: inline-block; font-weight: inherit; animation: logodrop .6s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.25s + var(--i) * .07s); }
 @keyframes logodrop { from { transform: translateY(-80%) rotate(-12deg); opacity: 0; } }

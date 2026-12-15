@@ -1,5 +1,5 @@
 {
-  "current_best": 33,
+  "current_best": 34,
   "versions": [
     {
       "version": 0,
@@ -407,6 +407,18 @@
       "featured": false,
       "note": "Real-speed run, phone 844x390, perfect reels + auto moves: zone 1 (4 catches + boss) took 3.4 min, no console errors, ended in a blackout in zone 2 at 5.8 min (the auto-move picker is weak, not a game bug). With human menu time that projects to roughly 25-35 minutes for a full win, inside the hour. Added time on the water: tracked across save/resume, shown on the end screen ('4:14 on the water'), in Keep fishing's label, and as Fastest win at Marge's.",
       "path": "versions/v33/index.html",
+      "date": "2026-12-15"
+    },
+    {
+      "version": 34,
+      "cycle": 6,
+      "title": "A quarter lighter to download",
+      "direction": "performance: load size",
+      "hypothesis": "Dropping the duplicate WOFF font copies, running svgo over all 68 SVGs and re-encoding the cover as WebP will cut the single-file build substantially with no visible change, so the game opens faster on a phone connection.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "1.24 MB -> 945 KB raw, 453 KB -> 307 KB gzipped (-32%). Fonts: own @font-face with WOFF2 only (-82 KB). Art: svgo with cleanupIds/collapseGroups/mergePaths off, 1-decimal precision: 793 KB -> 635 KB, renders pixel-identical (max 136 of 578k pixels differ >40/255, all in filename labels), ids and face classes unchanged, lint ok. Cover: 95 KB JPEG -> 54 KB WebP. Also moved the title's lure glow onto the cover's light bulb. Added npm run art:opt and a STYLE.md note. Reel and fight playtests pass on phone and desktop.",
+      "path": "versions/v34/index.html",
       "date": "2026-12-15"
     }
   ]

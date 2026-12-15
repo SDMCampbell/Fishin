@@ -57,3 +57,6 @@ an attitude and a stupid detail you notice on the second look.
 - Lint: `node tools/check-svg.cjs path/*.svg` must print `ok` for every file.
 - Do at least two look-and-fix passes per asset. Fix anything that looks like clip-art,
   flat, symmetrical, generic, broken or off-palette. The bar is "would sit next to the cover".
+
+## After adding or changing art
+Run `npm run art:opt` (svgo with ids, classes and groups preserved, 1-decimal precision), then lint. It cut the art by ~20% with pixel-identical renders.

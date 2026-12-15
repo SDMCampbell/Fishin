@@ -1,4 +1,4 @@
-import cover from '../assets/cover.jpg';
+import cover from '../assets/cover.webp';
 import { audio, unlockAudio } from '../audio/audio';
 import { pluck, strum } from '../audio/banjo';
 
